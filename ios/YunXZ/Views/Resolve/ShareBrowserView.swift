@@ -123,7 +123,7 @@ struct ShareBrowserView: View {
             .font(.footnote)
             .foregroundStyle(Color.ink2)
             Text(headline)
-                .font(.system(.title, weight: .bold, design: .rounded))
+                .font(.title.weight(.bold))
                 .foregroundStyle(Color.ink)
                 .lineLimit(3)
                 .fixedSize(horizontal: false, vertical: true)

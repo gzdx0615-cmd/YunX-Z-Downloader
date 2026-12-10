@@ -187,7 +187,7 @@ struct VideoResultView: View {
 
             if !result.title.isEmpty {
                 Text(result.title)
-                    .font(.system(.title2, weight: .bold, design: .rounded))
+                    .font(.title2.weight(.bold))
                     .foregroundStyle(Color.ink)
                     .textSelection(.enabled)
                     .fixedSize(horizontal: false, vertical: true)

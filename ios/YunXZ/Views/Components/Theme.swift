@@ -112,28 +112,32 @@ enum Motion {
 // MARK: - 字体
 
 extension Font {
-    /// 兼容旧调用：统一映射到 SF Pro，跟随动态字号
+    /// 兼容旧调用：统一映射到 SF Pro 语义字号，跟随动态字号。
+    /// 注意：SwiftUI 没有 `system(size:weight:design:relativeTo:)` 重载，
+    /// `system(_ style:weight:design:)` 也不接受 design 之外的 size 语义混用；
+    /// 这里只用绝对稳定的「语义字号 + modifier」组合，避免重载歧义。
     static func serif(_ size: CGFloat, relativeTo style: Font.TextStyle = .title2) -> Font {
-        .system(size: size, weight: .semibold, design: .default, relativeTo: style)
+        Font.system(style).weight(.semibold)
     }
 
     /// typography.md › Using system fonts：系统字体自带动态字号与粗细
-    static let pageTitle = Font.system(.largeTitle, weight: .bold, design: .default)
-    static let cardTitle = Font.system(.title3, weight: .semibold, design: .default)
+    static let pageTitle = Font.largeTitle.weight(.bold)
+    static let cardTitle = Font.title3.weight(.semibold)
     /// 链接、提取码、直链、哈希、分支名这类「原样照抄」的字符串。数字不用它：等宽字体排中文字距很松
-    static let mono = Font.system(.footnote, design: .monospaced)
-    static let monoSmall = Font.system(.caption, design: .monospaced)
+    static let mono = Font.footnote.monospaced()
+    static let monoSmall = Font.caption.monospaced()
     /// 大小、速度、时长、计数：系统字体 + 等宽数字（变化时不跳动），和中文排在一起字距正常
     static let figures = Font.footnote.monospacedDigit()
     static let figuresSmall = Font.caption.monospacedDigit()
 
     // MARK: 重做：清晰的字号阶梯
-    // design: .rounded 让数字有「仪表读数」的气质，与正文 SF Pro 拉开层次；全部跟随动态字号
-    static let metric = Font.system(.largeTitle, weight: .bold, design: .rounded).monospacedDigit()
-    static let metricSmall = Font.system(.title2, weight: .semibold, design: .rounded).monospacedDigit()
-    static let data = Font.system(.body, weight: .semibold, design: .rounded).monospacedDigit()
+    // 语义字号 + 等宽数字，让读数有「仪表」气质并与正文拉开层次；全部跟随动态字号。
+    // 不用 `system(_:weight:design:)`：该重载在部分 SDK 上会与 `system(size:)` 产生歧义。
+    static let metric = Font.largeTitle.weight(.bold).monospacedDigit()
+    static let metricSmall = Font.title2.weight(.semibold).monospacedDigit()
+    static let data = Font.body.weight(.semibold).monospacedDigit()
     /// 眉题：分组上方的小号标签，字距拉开
-    static let eyebrow = Font.system(.caption2, weight: .bold, design: .default)
+    static let eyebrow = Font.caption2.weight(.bold)
 }
 
 enum Typeface {
@@ -511,7 +515,7 @@ struct PageHeading: View {
                 .foregroundStyle(Color.accentColor)
                 .kerning(1)
             Text(title)
-                .font(.system(.largeTitle, weight: .bold, design: .rounded))
+                .font(.largeTitle.weight(.bold))
                 .foregroundStyle(Color.ink)
             if let subtitle {
                 Text(subtitle).font(.subheadline).foregroundStyle(Color.ink2)
