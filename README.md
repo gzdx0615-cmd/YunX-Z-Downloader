@@ -1,9 +1,13 @@
 <div align="center">
-<img src="desktop/src/main/resources/icon.png" width="100" alt="YunX-Z" />
+<img src="desktop/src/main/resources/icon.png" width="100" alt="云析 YunX-Z" />
 
-# YunX-Z · macOS 下载工具
+# 云析 YunX-Z · 多平台解析下载工具
 
-网盘、视频作品、GitHub、磁力 / BT / ed2k 下载工具。
+<p>
+<img alt="license" src="https://img.shields.io/badge/license-AGPL--3.0-2E7D4F"> <img alt="macOS" src="https://img.shields.io/badge/macOS-12.0%2B-000000"> <img alt="iOS" src="https://img.shields.io/badge/iOS%20%2FiPadOS-17.0%2B-3B54C8"> <img alt="platforms" src="https://img.shields.io/badge/platforms-68-6C4BC4">
+</p>
+
+macOS 与 iOS / iPadOS 双端：网盘、视频作品、GitHub、磁力 / BT / ed2k 解析下载。
 
 </div>
 
@@ -142,6 +146,8 @@ iOS / iPadOS 端为未签名 IPA：从 [iOS 最新版 Release（ios-v2.0.1）](h
 Linux 可验证 Kotlin/JVM 编译、数据库迁移、下载器与本地桥接测试。
 Mac 启动界面和钥匙串兼容测试已经 CI 验证；JCEF 登录、JavaFX 解码、Dock/菜单栏实际交互、Gopeed 下载及用户机器上的安装仍需逐项实测。
 各平台线上解析与实际下载需要可用链接，部分需要本人登录账号；本次没有使用用户的账号。
+
+iOS / iPadOS 端在云端 macOS runner 上编译通过（`BUILD SUCCEEDED`），产物为 arm64 未签名 IPA，`UIDeviceFamily` 含 iPhone 与 iPad；2.0 起内置 CloudnKit 解析内核，具备真实解析、下载、HLS 合并、网盘与音频保存能力。由于本地无 Xcode / iOS SDK，真机行为（分享扩展跳转、灵动岛、各平台实际解析结果）仍需装机验证。
 
 ## 开源协议
 
