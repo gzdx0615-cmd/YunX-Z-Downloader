@@ -1,0 +1,845 @@
+{
+  "": {
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/master.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Download/DownloadEngine.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DownloadEngine.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DownloadEngine.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DownloadEngine~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DownloadEngine.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Download/DownloadModels.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DownloadModels.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DownloadModels.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DownloadModels~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DownloadModels.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Download/HLSTransfer.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HLSTransfer.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HLSTransfer.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HLSTransfer~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HLSTransfer.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Download/MKVRemuxer.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MKVRemuxer.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MKVRemuxer.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MKVRemuxer~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MKVRemuxer.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Download/MSESegments.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MSESegments.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MSESegments.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MSESegments~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MSESegments.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Download/MediaProbe.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MediaProbe.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MediaProbe.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MediaProbe~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MediaProbe.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Download/RangeTransfer.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RangeTransfer.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RangeTransfer.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RangeTransfer~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RangeTransfer.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Download/RateLimiter.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RateLimiter.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RateLimiter.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RateLimiter~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RateLimiter.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Download/RetryPolicy.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RetryPolicy.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RetryPolicy.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RetryPolicy~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RetryPolicy.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Download/StreamingSession.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/StreamingSession.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/StreamingSession.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/StreamingSession~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/StreamingSession.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Download/TSRemuxer.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TSRemuxer.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TSRemuxer.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TSRemuxer~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TSRemuxer.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/GitHub/GitHub.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GitHub.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GitHub.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GitHub~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GitHub.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Aliyun.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Aliyun.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Aliyun.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Aliyun~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Aliyun.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/AliyunDrive.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/AliyunDrive.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/AliyunDrive.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/AliyunDrive~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/AliyunDrive.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Baidu.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Baidu.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Baidu.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Baidu~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Baidu.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/BaiduOffline.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BaiduOffline.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BaiduOffline.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BaiduOffline~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BaiduOffline.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/C139.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/C139.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/C139.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/C139~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/C139.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Cloud189.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Cloud189.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Cloud189.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Cloud189~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Cloud189.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Cloud189Drive.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Cloud189Drive.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Cloud189Drive.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Cloud189Drive~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Cloud189Drive.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/CtFile.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CtFile.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CtFile.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CtFile~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CtFile.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/DriveManager.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DriveManager.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DriveManager.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DriveManager~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DriveManager.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Dropbox.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Dropbox.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Dropbox.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Dropbox~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Dropbox.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/GoogleDrive.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GoogleDrive.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GoogleDrive.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GoogleDrive~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GoogleDrive.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/GoogleDriveAPI.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GoogleDriveAPI.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GoogleDriveAPI.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GoogleDriveAPI~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GoogleDriveAPI.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/GuangYa.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GuangYa.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GuangYa.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GuangYa~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GuangYa.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/GuangYaOffline.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GuangYaOffline.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GuangYaOffline.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GuangYaOffline~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/GuangYaOffline.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/ILanzou.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ILanzou.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ILanzou.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ILanzou~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ILanzou.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Lanzou.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Lanzou.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Lanzou.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Lanzou~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Lanzou.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/OneDrive.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OneDrive.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OneDrive.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OneDrive~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OneDrive.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/OneDriveGraph.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OneDriveGraph.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OneDriveGraph.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OneDriveGraph~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OneDriveGraph.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Pan115.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan115.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan115.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan115~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan115.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Pan115Offline.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan115Offline.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan115Offline.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan115Offline~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan115Offline.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Pan123.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan123.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan123.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan123~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan123.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Pan123Offline.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan123Offline.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan123Offline.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan123Offline~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Pan123Offline.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/PasswordLogin.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PasswordLogin.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PasswordLogin.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PasswordLogin~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PasswordLogin.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/PikPak.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PikPak.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PikPak.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PikPak~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PikPak.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/PikPakDrive.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PikPakDrive.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PikPakDrive.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PikPakDrive~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PikPakDrive.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/QuarkFamily.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkFamily.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkFamily.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkFamily~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkFamily.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/QuarkKouling.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkKouling.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkKouling.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkKouling~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkKouling.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/QuarkOffline.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkOffline.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkOffline.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkOffline~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/QuarkOffline.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/ShareLinkParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareLinkParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareLinkParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareLinkParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareLinkParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/ShareModels.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareModels.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareModels.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareModels~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareModels.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/ShareResolver.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareResolver.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareResolver.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareResolver~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ShareResolver.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Upload/EC115.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/EC115.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/EC115.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/EC115~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/EC115.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Upload/UploadSupport.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UploadSupport.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UploadSupport.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UploadSupport~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UploadSupport.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/WebDAV.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WebDAV.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WebDAV.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WebDAV~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WebDAV.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/Xunlei.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Xunlei.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Xunlei.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Xunlei~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Xunlei.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/XunleiKouling.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XunleiKouling.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XunleiKouling.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XunleiKouling~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XunleiKouling.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Share/XunleiOffline.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XunleiOffline.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XunleiOffline.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XunleiOffline~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XunleiOffline.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/CookieUtil.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CookieUtil.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CookieUtil.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CookieUtil~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CookieUtil.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/CredentialRenewal.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CredentialRenewal.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CredentialRenewal.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CredentialRenewal~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CredentialRenewal.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/Crypto.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Crypto.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Crypto.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Crypto~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Crypto.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/DeviceFingerprint.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DeviceFingerprint.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DeviceFingerprint.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DeviceFingerprint~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DeviceFingerprint.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/FileNames.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/FileNames.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/FileNames.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/FileNames~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/FileNames.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/Gzip.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Gzip.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Gzip.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Gzip~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Gzip.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/HTTPClient.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HTTPClient.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HTTPClient.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HTTPClient~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HTTPClient.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/Hashing.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Hashing.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Hashing.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Hashing~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Hashing.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/JSON.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/JSON.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/JSON.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/JSON~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/JSON.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/Log.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Log.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Log.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Log~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Log.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/NetworkProxy.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/NetworkProxy.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/NetworkProxy.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/NetworkProxy~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/NetworkProxy.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/OAuth.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OAuth.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OAuth.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OAuth~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OAuth.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/Rx.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Rx.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Rx.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Rx~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Rx.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/Secp256k1.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Secp256k1.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Secp256k1.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Secp256k1~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Secp256k1.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/UpdateChecker.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UpdateChecker.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UpdateChecker.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UpdateChecker~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UpdateChecker.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Support/UpdatePackage.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UpdatePackage.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UpdatePackage.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UpdatePackage~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/UpdatePackage.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Torrent/Bencode.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Bencode.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Bencode.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Bencode~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/Bencode.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Torrent/PeerDiscovery.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PeerDiscovery.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PeerDiscovery.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PeerDiscovery~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PeerDiscovery.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Torrent/PeerWire.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PeerWire.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PeerWire.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PeerWire~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PeerWire.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Torrent/TorrentInfo.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentInfo.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentInfo.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentInfo~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentInfo.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Torrent/TorrentNetwork.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentNetwork.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentNetwork.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentNetwork~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentNetwork.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Torrent/TorrentStorage.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentStorage.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentStorage.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentStorage~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentStorage.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Torrent/TorrentSwarm.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentSwarm.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentSwarm.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentSwarm~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentSwarm.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Torrent/TorrentTransfer.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentTransfer.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentTransfer.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentTransfer~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TorrentTransfer.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/CollectionProgress.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CollectionProgress.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CollectionProgress.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CollectionProgress~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CollectionProgress.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/HLSVariants.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HLSVariants.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HLSVariants.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HLSVariants~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HLSVariants.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/PageMediaScanner.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PageMediaScanner.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PageMediaScanner.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PageMediaScanner~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PageMediaScanner.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/AcFunParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/AcFunParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/AcFunParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/AcFunParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/AcFunParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/BangumiParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BangumiParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BangumiParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BangumiParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BangumiParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/BilibiliArticle.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliArticle.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliArticle.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliArticle~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliArticle.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/BilibiliCollections.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliCollections.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliCollections.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliCollections~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliCollections.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/BilibiliParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BilibiliParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/BlueskyParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BlueskyParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BlueskyParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BlueskyParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/BlueskyParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/CctvParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CctvParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CctvParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CctvParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CctvParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/CoolapkParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CoolapkParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CoolapkParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CoolapkParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CoolapkParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/DailymotionParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DailymotionParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DailymotionParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DailymotionParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DailymotionParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/DomesticParserSupport.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DomesticParserSupport.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DomesticParserSupport.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DomesticParserSupport~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DomesticParserSupport.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/DoubanParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DoubanParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DoubanParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DoubanParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DoubanParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/DouyinParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DouyinParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DouyinParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DouyinParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DouyinParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/DouyinProfile.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DouyinProfile.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DouyinProfile.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DouyinProfile~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/DouyinProfile.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/FacebookParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/FacebookParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/FacebookParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/FacebookParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/FacebookParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/HaokanParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HaokanParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HaokanParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HaokanParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HaokanParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/HuoshanParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HuoshanParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HuoshanParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HuoshanParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HuoshanParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/HuyaParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HuyaParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HuyaParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HuyaParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/HuyaParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/ImgurParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ImgurParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ImgurParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ImgurParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ImgurParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/InstagramParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/InstagramParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/InstagramParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/InstagramParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/InstagramParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/IxiguaParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/IxiguaParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/IxiguaParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/IxiguaParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/IxiguaParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/KgeParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KgeParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KgeParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KgeParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KgeParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/KuaishouParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KuaishouParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KuaishouParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KuaishouParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KuaishouParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/KuaishouProfile.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KuaishouProfile.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KuaishouProfile.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KuaishouProfile~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/KuaishouProfile.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/LishipinParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/LishipinParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/LishipinParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/LishipinParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/LishipinParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/LvzhouParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/LvzhouParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/LvzhouParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/LvzhouParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/LvzhouParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/MediumParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MediumParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MediumParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MediumParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MediumParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/MeipaiParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MeipaiParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MeipaiParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MeipaiParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/MeipaiParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/OverseasAccount.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OverseasAccount.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OverseasAccount.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OverseasAccount~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OverseasAccount.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/OverseasVariants.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OverseasVariants.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OverseasVariants.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OverseasVariants~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/OverseasVariants.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/PinterestParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PinterestParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PinterestParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PinterestParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PinterestParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/PipigaoxiaoParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PipigaoxiaoParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PipigaoxiaoParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PipigaoxiaoParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PipigaoxiaoParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/PipixParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PipixParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PipixParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PipixParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PipixParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/PixivParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PixivParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PixivParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PixivParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/PixivParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/ProfileCollections.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ProfileCollections.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ProfileCollections.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ProfileCollections~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ProfileCollections.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/RedditParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RedditParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RedditParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RedditParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/RedditParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/SnapchatParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SnapchatParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SnapchatParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SnapchatParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SnapchatParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/SoundCloudParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SoundCloudParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SoundCloudParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SoundCloudParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SoundCloudParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/ThreadsParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ThreadsParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ThreadsParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ThreadsParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ThreadsParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/TiebaParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TiebaParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TiebaParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TiebaParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TiebaParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/TikTokParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TikTokParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TikTokParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TikTokParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TikTokParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/ToutiaoParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ToutiaoParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ToutiaoParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ToutiaoParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ToutiaoParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/TumblrParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TumblrParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TumblrParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TumblrParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TumblrParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/TwitchParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TwitchParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TwitchParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TwitchParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TwitchParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/TwitterParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TwitterParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TwitterParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TwitterParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/TwitterParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/VimeoParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VimeoParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VimeoParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VimeoParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VimeoParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/WeiboParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeiboParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeiboParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeiboParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeiboParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/WeishiParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeishiParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeishiParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeishiParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeishiParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/WeixinParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeixinParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeixinParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeixinParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WeixinParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/WxChannelsCrypto.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WxChannelsCrypto.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WxChannelsCrypto.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WxChannelsCrypto~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WxChannelsCrypto.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/WxChannelsParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WxChannelsParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WxChannelsParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WxChannelsParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/WxChannelsParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/XiaoheiheParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XiaoheiheParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XiaoheiheParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XiaoheiheParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XiaoheiheParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/XiaohongshuParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XiaohongshuParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XiaohongshuParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XiaohongshuParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XiaohongshuParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/XinpianchangParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XinpianchangParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XinpianchangParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XinpianchangParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/XinpianchangParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/YouTubeCollections.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeCollections.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeCollections.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeCollections~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeCollections.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/YouTubeParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/YouTubeSignature.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeSignature.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeSignature.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeSignature~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeSignature.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/YouTubeSolverScripts.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeSolverScripts.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeSolverScripts.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeSolverScripts~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/YouTubeSolverScripts.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/ZhihuParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ZhihuParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ZhihuParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ZhihuParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ZhihuParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/Parsers/ZuiyouParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ZuiyouParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ZuiyouParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ZuiyouParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/ZuiyouParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/SubtitleConverter.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SubtitleConverter.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SubtitleConverter.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SubtitleConverter~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/SubtitleConverter.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/VideoHTTP.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoHTTP.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoHTTP.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoHTTP~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoHTTP.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/VideoLinkParser.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoLinkParser.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoLinkParser.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoLinkParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoLinkParser.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/VideoModels.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoModels.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoModels.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoModels~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoModels.swiftdeps"
+  },
+  "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/Sources/CloudnKit/Video/VideoParseService.swift": {
+    "dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoParseService.d",
+    "object": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoParseService.swift.o",
+    "swiftmodule": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoParseService~partial.swiftmodule",
+    "swift-dependencies": "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/VideoParseService.swiftdeps"
+  }
+}

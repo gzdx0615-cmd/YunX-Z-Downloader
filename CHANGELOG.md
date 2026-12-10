@@ -17,7 +17,7 @@
 - 新增 X（Twitter）公开帖子视频、动图、原图解析及浏览器快捷下载入口。
 - 提供 Apple Silicon 与 Intel 的 DMG / PKG，加入原生测试、打包后启动检查与 SHA-256 校验。
 
-安装包与验证记录见 [Release](https://github.com/gzdx0615-cmd/YunX-mod-macOS/releases/tag/v1.3.5-beta1) 和 [验证说明](docs/VALIDATION.md)。本版本仍为 Beta，未签名、未公证；线上平台受接口、账号权限和网络环境影响。
+安装包与验证记录见 [Release](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/v1.3.5-beta1) 和 [验证说明](docs/VALIDATION.md)。本版本仍为 Beta，未签名、未公证；线上平台受接口、账号权限和网络环境影响。
 
 ## 1.3.4-x-beta.1 · 2026-11-30
 

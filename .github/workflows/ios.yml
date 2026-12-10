@@ -1,0 +1,200 @@
+name: Build & Release iOS IPA
+
+# 云端 macOS runner 编译「云析 YunX-Z」未签名 IPA（iOS + iPadOS 通用）。
+# 工程位于 ios/ 子目录；标签统一使用 ios-v* 前缀，与 macOS 的 v* 版本线互不干扰。
+# 注意：不能在 job 级设置 defaults.run.working-directory: ios ——
+# checkout 之前 ios/ 目录尚不存在，会导致 shell 无法启动。故按步骤单独指定。
+on:
+  push:
+    tags: ["ios-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要发布的标签（如 ios-v1.0.0）；标签不存在时在当前提交上创建"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build unsigned IPA & publish
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Resolve tag
+        id: tag
+        run: echo "tag=${{ github.event.inputs.tag || github.ref_name }}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check out tag
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.tag.outputs.tag }}"
+          [[ "$TAG" =~ ^ios-v[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+            echo "::error::标签格式必须是 ios-vX.Y.Z，当前为 $TAG"; exit 1; }
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then git checkout -q "$TAG"; fi
+          echo "TARGET_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "构建 $TAG @ $(git rev-parse --short HEAD)"
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Check version consistency
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.tag.outputs.tag }}"
+          VERSION=$(grep -m1 'MARKETING_VERSION' YunXZ.xcodeproj/project.pbxproj | sed -E 's/.*= *([^;]+);/\1/' | tr -d ' ')
+          echo "tag=$TAG marketing=$VERSION"
+          [ "ios-v$VERSION" = "$TAG" ] || {
+            echo "::error::标签 $TAG 与 MARKETING_VERSION $VERSION 不一致（应为 ios-v$VERSION）"; exit 1; }
+
+      - name: Build unsigned IPA (iOS + iPadOS)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          TAG="${{ steps.tag.outputs.tag }}"
+          xcodebuild -project YunXZ.xcodeproj -scheme YunXZ -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -40
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
+          [ -n "$APP" ] || { echo "::error::未找到 Release-iphoneos/*.app"; exit 1; }
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry "YunX-Z-iOS-$TAG.ipa" Payload
+          shasum -a 256 "YunX-Z-iOS-$TAG.ipa" | tee SHA256SUMS.txt
+          ls -lh "YunX-Z-iOS-$TAG.ipa"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YunX-Z-iOS-IPA
+          path: |
+            ios/YunX-Z-iOS-*.ipa
+            ios/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Generate altstore source
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.tag.outputs.tag }}"
+          VERSION="${TAG#ios-v}"
+          BUILD=$(grep -m1 'CURRENT_PROJECT_VERSION' YunXZ.xcodeproj/project.pbxproj | sed -E 's/.*= *([^;]+);/\1/' | tr -d ' ')
+          IPA="YunX-Z-iOS-$TAG.ipa"
+          SHA=$(awk '{print $1}' SHA256SUMS.txt)
+          SIZE=$(stat -f%z "$IPA")
+          DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          python3 - "$VERSION" "$BUILD" "$DATE" "$TAG" "$IPA" "$SHA" "$SIZE" <<'PY'
+          import json, os, sys
+          version, build, date, tag, ipa, sha, size = sys.argv[1:8]
+          repo = os.environ.get('GH_REPO', 'gzdx0615-cmd/YunX-Z-Downloader')
+          source = {
+              "name": "云析 YunX-Z 侧载源",
+              "identifier": "com.yunxz.source",
+              "apps": [{
+                  "name": "云析 YunX-Z",
+                  "bundleIdentifier": "com.yunxz.ios",
+                  "developerName": "gzdx0615-cmd",
+                  "localizedDescription": "云析 YunX-Z 的 iOS / iPadOS 端。这是一个练手项目：用真实项目测试 skill、换一套自己喜欢的界面（SwiftUI，按 Apple Human Interface Guidelines 制作），并加入自用的真 MP3 保存功能。解析与下载内核来自开源项目 Cloudn（github.com/mengangs/Cloudn，AGPL-3.0，作者 mengangs），界面与音频功能是本项目的改造。支持浅色/深色/跟随系统、Dynamic Type 与减弱动态效果，同一份包适配 iPhone 与 iPad，最低 iOS 17.0。需要登录或签名校验的内容不做破解，解析失败会说明原因。",
+                  "versions": [{
+                      "version": version,
+                      "buildVersion": build,
+                      "date": date,
+                      "localizedDescription": "沿用 Cloudn 内核（平台适配器 / 隐藏浏览器 / HLS 合并 / 登录态 / 网盘）；X 优先用云析原解析方式再回落。新增 LAME 真 MP3 编码。界面按 Apple HIG 重做，新增分享扩展与 Live Activity。",
+                      "downloadURL": f"https://github.com/{repo}/releases/download/{tag}/{ipa}",
+                      "size": int(size),
+                      "sha256": sha,
+                      "minOSVersion": "17.0",
+                  }],
+              }],
+          }
+          with open("altstore.json", "w", encoding="utf-8") as f:
+              json.dump(source, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print("altstore.json written")
+          PY
+
+      - name: Publish release
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.tag.outputs.tag }}"
+          NOTES="$RUNNER_TEMP/release-notes.md"
+          cat > "$NOTES" <<EOF
+          ## 云析 YunX-Z（iOS / iPadOS）$TAG
+
+          <img src="https://raw.githubusercontent.com/$GH_REPO/main/ios/docs/images/hero.png" alt="云析 YunX-Z" width="100%">
+
+          先说清楚：这是一个**练手项目**——拿真实项目测试 skill、给自己换一套喜欢的界面（SwiftUI，按 Apple HIG 制作），并加入自己会用到的**保存为音频（真 MP3）**功能。
+          解析与下载内核来自开源项目 [Cloudn](https://github.com/mengangs/Cloudn)（AGPL-3.0，作者 mengangs），本项目在其基础上重做界面并改造；完整致谢见 App 内「我的 › 开源许可」。
+
+          ### 2.0 的核心变化
+
+          - **完整解析内核**：内置 CloudnKit，覆盖 video / share 两大类平台适配器；X/Twitter 优先走云析原有的解析方式，失败自动回落到内核与网页嗅探。
+          - **抖音等 JS 挑战页**：隐藏 WebView + JS 注入，拿到真实数据接口，去水印下载。
+          - **HLS（m3u8）**：解析 master playlist、分片并发下载、AES-128 解密、TS 重封装为 MP4——不再直接报「不支持」。
+          - **网盘与登录态**：网盘浏览 / 转存 / 上传，Keychain 保存 Cookie 与账号，需要登录的平台能用登录态解析。
+          - **真正的 MP3**：新增 LAME 编码器，把音轨真实编码为 MP3（不是改后缀的 M4A）；在解析结果页与设置里可选码率。
+          - **批量 / 多画质 / 合集**：一次解析多画质可选、合集批量下载、后台传输与 Live Activity。
+          - **Apple 规范**：四 Tab、深浅色随系统、Dynamic Type、减弱动态效果、点击区 ≥ 44pt，HIG 审查报告见仓库 \`docs/HIG_REVIEW_2.0.md\`。
+
+          ### 装之前要知道
+
+          能解析：直链、网页暴露的媒体、GitHub raw、常见 CDN，以及已实现适配器的平台（X、抖音、B 站等）。
+          **需要登录、付费或签名校验的内容不做破解**；解析不出来会给出具体原因，不假装成功。
+
+          ### 安装
+
+          1. 下载下方未签名 IPA（\`YunX-Z-iOS-$TAG.ipa\`）。
+          2. 用 Sideloadly 填自己的 Apple ID 重签安装，或 AltStore / SideStore / TrollStore。免费账号签名 7 天。
+          3. 也可添加侧载源：\`https://raw.githubusercontent.com/$GH_REPO/main/ios/altstore.json\`
+          （Release 为 prerelease，\`releases/latest\` 会跳过，故走仓库固定路径。）
+
+          ### 规格
+
+          | 项 | 值 |
+          | --- | --- |
+          | Bundle ID | \`com.yunxz.ios\` |
+          | 系统要求 | iOS / iPadOS 17.0+ |
+          | 设备 | iPhone 与 iPad 通用（同一包） |
+          | 架构 | arm64 |
+          | 签名 | 未签名，需自签侧载 |
+          | 校验 | \`SHA256SUMS.txt\` |
+
+          完整说明见 [\`ios/README.md\`](https://github.com/$GH_REPO/blob/main/ios/README.md)，HIG 审查见 [\`HIG_REVIEW_2.0.md\`](https://github.com/$GH_REPO/blob/main/ios/docs/HIG_REVIEW_2.0.md)。
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "YunX-Z-iOS-$TAG.ipa" SHA256SUMS.txt altstore.json --clobber
+            gh release edit "$TAG" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" "YunX-Z-iOS-$TAG.ipa" SHA256SUMS.txt altstore.json \
+              --target "$TARGET_SHA" --title "云析 YunX-Z iOS ${TAG#ios-v}" \
+              --prerelease --notes-file "$NOTES"
+          fi
+
+      # Release 是 prerelease，releases/latest 会跳过它，导致 AltStore 源地址 404。
+      # 故把 altstore.json 同步到仓库固定路径 main:ios/altstore.json，供长期稳定引用。
+      - name: Sync altstore source to main
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.tag.outputs.tag }}"
+          CONTENT=$(base64 -i altstore.json | tr -d '\n')
+          SHA=$(gh api "repos/$GH_REPO/contents/ios/altstore.json?ref=main" --jq .sha 2>/dev/null || true)
+          set -- -X PUT "repos/$GH_REPO/contents/ios/altstore.json" \
+                 -f message="chore(ios): 更新侧载源至 $TAG [skip ci]" \
+                 -f content="$CONTENT" -f branch=main
+          if [ -n "${SHA:-}" ]; then set -- "$@" -f sha="$SHA"; fi
+          gh api "$@" >/dev/null
+          echo "已同步 ios/altstore.json 到 main"

@@ -5,10 +5,10 @@
 日期：2026-11-30。
 
 - 构建源码：`b15de0d77b38e101b613995004e154f50a1d2d4f`。
-- [双架构原生构建](https://github.com/gzdx0615-cmd/YunX-mod-macOS/actions/runs/46341059149)：Apple Silicon 与 Intel 均通过测试、DMG / PKG 打包、DMG 安装、系统图标比例检查和安装后启动检查。
+- [双架构原生构建](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/actions/runs/46341059149)：Apple Silicon 与 Intel 均通过测试、DMG / PKG 打包、DMG 安装、系统图标比例检查和安装后启动检查。
 - 在 128 像素画布中，两种架构的系统图标宽高均为 102 像素，Finder 对照为 104 像素；原始 1024 图标底板为 824 像素，四周各 100 像素透明边距。ICNS 提供 16–1024 像素及 Retina 档位。
 - 本地 Linux 的 MP3 转换已用真实合成视频/音轨验证，可解码播放；无音轨视频不会生成伪 MP3。旧任务数据库迁移及音频导出设置重开保留测试通过。未使用私人抖音账号进行线上内容验收。
-- [发布文件](https://github.com/gzdx0615-cmd/YunX-mod-macOS/releases/tag/v1.3.6-beta1) 包含安装包、启动截图、系统图标及尺寸报告和校验清单。
+- [发布文件](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/v1.3.6-beta1) 包含安装包、启动截图、系统图标及尺寸报告和校验清单。
 - 原生测试每架构 106 项：104 通过、0 失败、2 跳过。跳过项为可选 X 线上测试与缺少 FFmpeg 环境的 MP3 转换测试；MP3 真实转换在本地 Linux 完成验证。
 - 本轮原生构建机为 macOS 15；没有将其描述为在用户的 macOS 27 设备上完成逐项手工验收。
 
@@ -17,9 +17,9 @@
 日期：2026-11-30。
 
 - 构建源码：`48caf53fc3decbfe47478072365963be7785b9eb`。该提交随已发布版本标签保留，用于对应安装包的实际构建来源。
-- [macOS 原生构建](https://github.com/gzdx0615-cmd/YunX-mod-macOS/actions/runs/46335645485)：Apple Silicon 与 Intel 各 104 项测试，103 通过、0 失败、1 项可选线上测试跳过。Mac 钥匙串兼容与往返测试已执行。
+- [macOS 原生构建](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/actions/runs/46335645485)：Apple Silicon 与 Intel 各 104 项测试，103 通过、0 失败、1 项可选线上测试跳过。Mac 钥匙串兼容与往返测试已执行。
 - 两种架构均完成 DMG / PKG 打包；打包应用连续启动检查通过，启动截图已核对。
-- [发布文件](https://github.com/gzdx0615-cmd/YunX-mod-macOS/releases/tag/v1.3.5-beta1)：两种架构安装包、启动截图与 SHA256SUMS；六项文件摘要与 GitHub 发布资产摘要一致。
+- [发布文件](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/v1.3.5-beta1)：两种架构安装包、启动截图与 SHA256SUMS；六项文件摘要与 GitHub 发布资产摘要一致。
 - X 公开帖子解析与 MP4 CDN 数据读取经独立线上测试通过；离线用例覆盖链接识别、媒体选择、清晰度、图集、错误响应和 Cookie 隔离。
 
 ## 自动化覆盖

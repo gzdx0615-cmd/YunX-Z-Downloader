@@ -17,8 +17,8 @@ macOS 构建不需要 Windows 的 C++、Inno Setup 或 PowerShell 工具链。
 ## 命令
 
 ```bash
-git clone https://github.com/gzdx0615-cmd/YunX-mod-macOS.git
-cd YunX-mod-macOS
+git clone https://github.com/gzdx0615-cmd/YunX-Z-Downloader.git
+cd YunX-Z-Downloader
 
 ./gradlew :desktop:run        # 编译并启动开发版
 ./gradlew :desktop:test       # 运行桌面测试

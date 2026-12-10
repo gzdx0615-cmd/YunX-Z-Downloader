@@ -89,10 +89,10 @@ YunX-Z 是一款持续完善的 macOS 下载工具，由 [gzdx0615-cmd](https://
 **AltStore / SideStore 软件源**（推荐，可跟随更新）：
 
 ```
-https://raw.githubusercontent.com/gzdx0615-cmd/YunX-mod-macOS/main/ios/altstore.json
+https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altstore.json
 ```
 
-**直接装 IPA**：从 [ios-v 系列 Release](https://github.com/gzdx0615-cmd/YunX-mod-macOS/releases?q=ios-v) 下载 `YunX-Z-iOS-ios-v2.0.0.ipa`，用 Sideloadly 填入自己的 Apple ID 重签安装（免费账号签名 7 天有效）。
+**直接装 IPA**：从 [iOS 最新版 Release（ios-v2.0.1）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.0.1) 下载 `YunX-Z-iOS-ios-v2.0.1.ipa`，用 Sideloadly 填入自己的 Apple ID 重签安装（免费账号签名 7 天有效）。
 
 > iOS 包标记为 `Pre-release`，不会出现在 Release 列表的「Latest」位置；侧载源因此走仓库固定路径，而非 `releases/latest`（后者会跳过 prerelease 并返回 404）。
 
@@ -131,7 +131,9 @@ git tag ios-v2.0.0 && git push origin ios-v2.0.0
 
 ## 安装包下载
 
-[YunX-Z v1.3.6-beta1 测试版](https://github.com/gzdx0615-cmd/YunX-mod-macOS/releases/tag/v1.3.6-beta1)：M 系列 Mac 选择 `arm64.dmg`，Intel Mac 选择 `x86_64.dmg`。
+[YunX-Z v1.3.6-beta1 测试版](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/v1.3.6-beta1)：M 系列 Mac 选择 `arm64.dmg`，Intel Mac 选择 `x86_64.dmg`。
+
+iOS / iPadOS 端为未签名 IPA：从 [iOS 最新版 Release（ios-v2.0.1）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.0.1) 下载 `YunX-Z-iOS-ios-v2.0.1.ipa`，用 AltStore / SideStore / Sideloadly 安装到 iOS 17+ 设备；或在 AltStore 中添加侧载源 `https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altstore.json`。同一个包同时适配 iPhone 与 iPad，校验值见 Release 内的 `SHA256SUMS.txt`。
 
 2026-11-30 的两种 Mac 架构构建均完成原生测试、从 DMG 安装和启动检查。系统读取的图标在 128 像素画布上为 102 像素，对照 Finder 的 104 像素，比例检查通过。截图、图标报告与 SHA-256 随 Release 提供；X 公开视频解析及视频数据读取另经线上测试。
 
