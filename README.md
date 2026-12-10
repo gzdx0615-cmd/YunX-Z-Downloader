@@ -48,6 +48,72 @@ YunX-Z 是一款持续完善的 macOS 下载工具，由 [gzdx0615-cmd](https://
 
 使用 X 自己的公开 syndication 接口，不使用第三方解析站，也不向媒体 CDN 转发账号 Cookie。部分帖子在公开接口中不可见；私密、登录受限、直播和外部站点视频暂不支持。接口变化或限流可能影响可用性。
 
+## iOS / iPadOS 端
+
+除 macOS 客户端外，本仓库还包含一套独立的 iOS / iPadOS 端，位于 [`ios/`](ios/README.md)。
+
+<img src="ios/docs/images/hero.png" alt="云析 YunX-Z · iOS / iPadOS" width="100%">
+
+粘贴一个链接，剩下的交给云析：**解析直链、真实下载、存入相册与「文件」、随时打开**。界面用 SwiftUI 按 [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) 从零实现，组件全部真实可交互，没有用静态图片伪造效果。
+
+| 项 | 值 |
+| --- | --- |
+| 版本 | **2.0.0 (build 1)**，iOS / iPadOS 端 2.0 内核版（完整解析引擎） |
+| 系统要求 | iOS / iPadOS **17.0+**，同一个 IPA 同时适配 iPhone 与 iPad |
+| 界面框架 | SwiftUI + Observation，无第三方依赖 |
+| 平台覆盖 | 47 视频 + 18 网盘 + 3 工具，共 **68** 个平台 |
+| 包信息 | `com.yunxz.ios` · arm64 · `UIDeviceFamily = 1,2` · 未签名 IPA |
+| 分发方式 | 自签侧载（AltStore / SideStore / Sideloadly / TrollStore） |
+
+### 2.0 内核版：这一版能做什么
+
+2.0 把解析与下载内核整个换成 Cloudn 的完整实现，界面仍按 Apple HIG 用 SwiftUI 制作：
+
+- **完整解析内核**：内置 CloudnKit，59 个平台专用适配器 + 隐藏 WebView/JS 嗅探；X/Twitter 优先走云析原有 syndication 接口，失败自动回落。
+- **HLS / m3u8**：master playlist、分片并发下载、AES-128 解密、TS 重封装 MP4。
+- **网盘与登录态**：网盘浏览/转存/上传，Keychain 保存 Cookie 与账号。
+- **批量 / 多画质 / 合集 / Live Activity**。
+- **真实下载**：`URLSession` 传输，落盘 `Documents/Downloads`；暂停可续传，并发 2。
+- **真实存相册**：视频/图片下载完成后经 `PHPhotoLibrary`（仅「添加」权限）写入；失败会写明原因，可手动补存。
+- **「文件」App 可见**：`UIFileSharingEnabled` + `LSSupportsOpeningDocumentsInPlace`，文件在「我的 iPhone › 云析」下。
+- **App 内能打开**：「已下载文件」页把磁盘上的每个文件列出来，`QLPreviewController` 预览/播放，右滑导出，左滑删除。
+- **记录能删干净**：解析记录单条删/全清；下载记录左滑删、清空已完成/全部，删除时会问「保留文件还是连文件一起删」。
+- **真正的 MP3**：每个视频平台都可「仅保存音频」，先抽完整音轨再用 **LAME** 真实编码为 MP3（可选码率），不是改后缀。
+
+### 边界（重要）
+
+能解析的是直链、网页中暴露的媒体（`og:video` / `<video>` / `<source>`）、GitHub raw 与常见 CDN。**抖音 / 小红书 / B 站等分享页、多数网盘分享链接需要登录态或签名，不做破解**——这类链接会明确给出失败原因，而不是假装成功。
+
+### 安装
+
+**AltStore / SideStore 软件源**（推荐，可跟随更新）：
+
+```
+https://raw.githubusercontent.com/gzdx0615-cmd/YunX-mod-macOS/main/ios/altstore.json
+```
+
+**直接装 IPA**：从 [ios-v 系列 Release](https://github.com/gzdx0615-cmd/YunX-mod-macOS/releases?q=ios-v) 下载 `YunX-Z-iOS-ios-v2.0.0.ipa`，用 Sideloadly 填入自己的 Apple ID 重签安装（免费账号签名 7 天有效）。
+
+> iOS 包标记为 `Pre-release`，不会出现在 Release 列表的「Latest」位置；侧载源因此走仓库固定路径，而非 `releases/latest`（后者会跳过 prerelease 并返回 404）。
+
+### 文档
+
+| 文档 | 内容 |
+| --- | --- |
+| [`ios/README.md`](ios/README.md) | iOS 端完整说明：能力矩阵、链路、存储位置、平台清单、设计 token、构建与发版 |
+| [`ios/docs/ARCHITECTURE.md`](ios/docs/ARCHITECTURE.md) | 技术架构、数据流、状态管理、已踩过的坑 |
+| [`ios/docs/DESIGN_REVIEW.md`](ios/docs/DESIGN_REVIEW.md) | HIG 审查报告，含实测对比度与逐条修复记录 |
+
+### 发版
+
+IPA 由 [iOS 打包工作流](.github/workflows/ios.yml)在 GitHub 的 macOS runner 上编译，标签用 `ios-v*` 前缀，与 macOS 的 `v*` 版本线互不影响；标签必须严格等于 `ios-v` + `MARKETING_VERSION`，否则第一步即报错退出。
+
+```bash
+git tag ios-v2.0.0 && git push origin ios-v2.0.0
+```
+
+产物：`YunX-Z-iOS-ios-v2.0.0.ipa` + `SHA256SUMS.txt` + `altstore.json`（同步到 `main:ios/altstore.json` 供 AltStore 长期引用）。
+
 ## 构建
 
 要求 macOS 12+、对应架构的 JDK 17。Apple Silicon 和 Intel 安装包须在相应架构上分别构建。
