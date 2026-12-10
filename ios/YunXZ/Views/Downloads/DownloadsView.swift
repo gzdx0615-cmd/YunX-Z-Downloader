@@ -67,21 +67,25 @@ struct DownloadsView: View {
     private func row(_ item: DownloadItem, inset: CGFloat = 0) -> some View {
         let on = selection.contains(item.id)
         let save = selecting ? nil : saveAction(item)
-        return HStack(spacing: 12) {
+        return HStack(spacing: 0) {
+            // 签名元素：每张任务卡左侧一条状态轨，颜色即状态
+            StatusRail(state: railState(item))
+                .padding(.trailing, Space.md)
             if selecting {
                 SelectMark(on: on).transition(.move(edge: .leading).combined(with: .opacity))
+                    .padding(.trailing, Space.sm)
             }
             DownloadRow(item: item, refreshing: refreshing.contains(item.id), showsControl: !selecting, save: save)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
-        .background(on ? Color.claySoft.opacity(0.5) : Color.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .padding(.horizontal, Space.md)
+        .padding(.vertical, Space.md)
+        .background(on ? Color.accentColor.opacity(0.12) : Color.surface, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .strokeBorder(on ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.hairline), lineWidth: on ? 1.5 : 1)
+            RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
+                .strokeBorder(on ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(Color.hairline.opacity(0.5)), lineWidth: on ? 1.5 : 0.5)
         }
-        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         .onTapGesture { selecting ? toggle([item.id]) : primaryAction(item) }
         // 读屏：整张卡片读成一项，多选时报「已选定」
         .accessibilityElement(children: .combine)
@@ -107,6 +111,17 @@ struct DownloadsView: View {
         .listRowInsets(EdgeInsets(top: 4, leading: 16 + inset, bottom: 4, trailing: 16))
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)
+    }
+
+    /// 任务状态映射到状态轨颜色；失败优先于其它，进行中含排队与合并
+    private func railState(_ item: DownloadItem) -> StatusRail.State {
+        switch item.status {
+        case .completed: return .done
+        case .failed: return .failed
+        case .paused: return .paused
+        case .queued: return .queued
+        case .running, .merging: return .active
+        }
     }
 
     /// 已完成任务行尾的「保存」：图片 / 视频保存到相册，其他文件保存到「文件」；多文件种子（目录）不给
@@ -605,7 +620,10 @@ private struct SummaryCard: View {
         let total = active.reduce(Int64(0)) { $0 + max(0, $1.totalBytes) }
         let received = active.reduce(Int64(0)) { $0 + $1.receivedBytes }
         let done = items.filter { $0.status == .completed }
-        VStack(alignment: .leading, spacing: 12) {
+        let failed = items.filter { $0.status == .failed }.count
+        VStack(alignment: .leading, spacing: Space.lg) {
+            // 眉题把这张卡的角色说清楚：不是装饰，是全局状态读数
+            SectionLabel(title: "传输概览", trailing: "共 \(items.count) 个任务")
             if active.isEmpty {
                 HStack(alignment: .firstTextBaseline) {
                     Text(items.contains { $0.status == .failed } ? "有任务未完成" : "全部完成")
@@ -617,30 +635,44 @@ private struct SummaryCard: View {
                         .foregroundStyle(Color.ink2)
                 }
             } else {
+                // 速度作为唯一的大数字，用圆体等宽数字，读数气质
                 HStack(alignment: .firstTextBaseline) {
                     Text(ByteFormat.speed(speed))
-                        .font(.serif(26, relativeTo: .title))
+                        .font(.metric)
                         .foregroundStyle(Color.ink)
                         .contentTransition(.numericText())
-                        .animation(.snappy, value: speed)
+                        .animation(Motion.quick, value: speed)
                     Spacer()
                     VStack(alignment: .trailing, spacing: 2) {
                         let eta = speed > 0 && total > received ? Humanize.eta(Double(total - received) / speed) : ""
-                        Text(eta.isEmpty ? "\(active.count) 个进行中" : eta).font(.subheadline.weight(.medium)).foregroundStyle(Color.ink)
+                        Text(eta.isEmpty ? "\(active.count) 个进行中" : eta)
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
                         if !eta.isEmpty { Text("\(active.count) 个进行中").font(.caption).foregroundStyle(Color.ink3) }
                     }
                 }
                 Sparkline(values: sampler.samples)
-                    .frame(height: 40)
+                    .frame(height: 36)
                 if total > 0 {
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: Space.sm) {
                         ProgressLine(value: Double(received) / Double(total))
-                        Text("\(ByteFormat.string(received)) / \(ByteFormat.string(total))").font(.figuresSmall).foregroundStyle(Color.ink3)
+                        Text("\(ByteFormat.string(received)) / \(ByteFormat.string(total))")
+                            .font(.figuresSmall).foregroundStyle(Color.ink3)
                     }
                 }
             }
+            // 四个指标一屏读全：进行中 / 已完成 / 失败 / 队列
+            HStack(spacing: 0) {
+                MetricBlock(value: "\(active.filter { $0.status == .running }.count)", label: "进行中", tint: .statusActive)
+                Divider().frame(height: 28)
+                MetricBlock(value: "\(done.count)", label: "已完成", tint: .statusDone)
+                Divider().frame(height: 28)
+                MetricBlock(value: "\(failed)", label: "失败", tint: failed > 0 ? .statusFailed : nil)
+                Divider().frame(height: 28)
+                MetricBlock(value: "\(active.filter { $0.status == .queued }.count)", label: "排队")
+            }
+            .padding(.top, Space.sm)
         }
-        .padding(16)
+        .padding(Space.lg)
         .card()
     }
 }

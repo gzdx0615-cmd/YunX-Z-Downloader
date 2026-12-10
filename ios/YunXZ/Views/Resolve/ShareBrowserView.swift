@@ -112,7 +112,7 @@ struct ShareBrowserView: View {
                     Text("·")
                     if model.loginExpired {
                         Button { presentLogin() } label: {
-                            Text("登录已失效 · 重新登录").foregroundStyle(Color.clayInk)
+                            Text("登录已失效 · 重新登录").foregroundStyle(Color.statusWarn)
                         }
                         .buttonStyle(.plain)
                     } else {
@@ -123,12 +123,16 @@ struct ShareBrowserView: View {
             .font(.footnote)
             .foregroundStyle(Color.ink2)
             Text(headline)
-                .font(.pageTitle)
+                .font(.system(.title, weight: .bold, design: .rounded))
                 .foregroundStyle(Color.ink)
                 .lineLimit(3)
+                .fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
             if !summary.isEmpty {
-                Text(summary).font(.figuresSmall).foregroundStyle(Color.ink3)
+                HStack(spacing: Space.md) {
+                    IconView(.squareGrid, size: 12).foregroundStyle(Color.accentColor)
+                    Text(summary).font(.figuresSmall).foregroundStyle(Color.ink2)
+                }
             }
         }
         .padding(.horizontal, 4)

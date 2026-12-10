@@ -42,8 +42,8 @@ struct ResolveView: View {
     @AppStorage(Clipboard.handledChangeKey) private var handledChange = -1
     @FocusState private var focused: Bool
     @Environment(\.dynamicTypeSize) private var typeSize
-    /// 收藏卡片宽度随字号放大（最宽 260），大字号下标题不会只剩一个字
-    @ScaledMetric(relativeTo: .subheadline) private var bookmarkWidth: CGFloat = 124
+    /// 支持平台图标墙默认收起，点开才展开（HIG 渐进披露）
+    @State private var showSupport = false
 
     init() {}
 
@@ -88,16 +88,17 @@ struct ResolveView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: Space.xxl) {
+                    controlDeck
                     if isFirstRun { firstRunCard }
                     if !app.batchJobs.isEmpty { batchSection }
                     if !app.bookmarks.bookmarks.isEmpty { bookmarkSection }
                     if !app.bookmarks.history.isEmpty { historySection }
                     supportFooter
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 24)
+                .padding(.horizontal, Space.lg)
+                .padding(.top, Space.sm)
+                .padding(.bottom, Space.xxl)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .readableWidth()
             }
@@ -123,6 +124,7 @@ struct ResolveView: View {
             // 输入框浮在底部：提示出现在它上方
             .liftsToast()
             .navigationTitle("解析")
+            .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $shareModel) { ShareBrowserView(model: $0) }
             // 离开分享页（返回或换了一个分享）：清掉预览 / 复制直链留下的临时转存
             .onChange(of: shareModel) { old, new in
@@ -190,6 +192,7 @@ struct ResolveView: View {
                     showBookmarks = false
                 }
                 .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
             }
         }
         .sensoryFeedback(.selection, trigger: detectionKey) { _, new in !new.isEmpty }
@@ -316,7 +319,7 @@ struct ResolveView: View {
             }
         }
         .buttonBorderShape(.capsule)
-        .tint(Self.pasteTint)
+        .tint(Color.accentColor)
         .controlSize(.small)
     }
 
@@ -460,6 +463,28 @@ struct ResolveView: View {
         }
     }
 
+    // MARK: 控制台首屏
+
+    /// 顶部控制台：一句点题 + 三个指标。把「状态」放到首屏，而不是让用户先滚动
+    private var controlDeck: some View {
+        let active = app.downloads.activeCount
+        let done = app.downloads.items.filter { $0.status == .completed }.count
+        return VStack(alignment: .leading, spacing: Space.lg) {
+            PageHeading(eyebrow: "YunX · 解析工作台", title: "把链接交给云析",
+                        subtitle: "网盘分享、短视频、GitHub、磁力 — 粘贴即可")
+            HStack(spacing: 0) {
+                MetricBlock(value: "\(active)", label: "进行中", tint: active > 0 ? Color.statusActive : nil)
+                Divider().frame(height: 30)
+                MetricBlock(value: "\(done)", label: "已完成")
+                Divider().frame(height: 30)
+                MetricBlock(value: "\(app.bookmarks.bookmarks.count)", label: "收藏")
+            }
+            .padding(Space.lg)
+            .card()
+        }
+        .appearIn(0)
+    }
+
     // MARK: 首次使用
 
     /// 还没有任何收藏、最近记录与批量任务
@@ -467,26 +492,45 @@ struct ResolveView: View {
         app.batchJobs.isEmpty && app.bookmarks.bookmarks.isEmpty && app.bookmarks.history.isEmpty
     }
 
-    /// 首次打开：告诉用户第一步做什么（下方输入框旁就是「粘贴」）
+    /// 首次打开：三步走，结构本身就是引导（HIG layout.md › progressive disclosure）
     private var firstRunCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("粘贴一个链接").font(.cardTitle).foregroundStyle(Color.ink)
-            Text("网盘分享、短视频、网页视频、GitHub 或磁力链接都可以。复制后点下方的「粘贴」，云析会自动识别并解析。")
-                .font(.subheadline)
-                .foregroundStyle(Color.ink2)
-                .fixedSize(horizontal: false, vertical: true)
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                IconView(.share, size: 14).foregroundStyle(Color.ink3)
-                Text("在其他 App 里点「分享」→ 云析 也能直接打开")
-                    .font(.footnote)
-                    .foregroundStyle(Color.ink3)
-                    .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: Space.md) {
+            SectionLabel(title: "三步开始")
+            HStack(alignment: .top, spacing: Space.md) {
+                stepBadge("1")
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("复制一个链接").font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
+                    Text("网盘分享、短视频、GitHub 或磁力都可以").font(.footnote).foregroundStyle(Color.ink2)
+                }
+            }
+            HStack(alignment: .top, spacing: Space.md) {
+                stepBadge("2")
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("在下方粘贴").font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
+                    Text("云析自动识别来源，无需选择平台").font(.footnote).foregroundStyle(Color.ink2)
+                }
+            }
+            HStack(alignment: .top, spacing: Space.md) {
+                stepBadge("3")
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("预览并下载").font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
+                    Text("逐条选择清晰度，或直接存到网盘").font(.footnote).foregroundStyle(Color.ink2)
+                }
             }
         }
-        .padding(18)
+        .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
-        .accessibilityElement(children: .combine)
+        .appearIn(1)
+    }
+
+    private func stepBadge(_ text: String) -> some View {
+        Text(text)
+            .font(.data)
+            .foregroundStyle(Color.accentColor)
+            .frame(width: 26, height: 26)
+            .background(Color.accentColor.opacity(0.12), in: Circle())
+            .accessibilityHidden(true)
     }
 
     // MARK: 剪贴板
@@ -515,7 +559,7 @@ struct ResolveView: View {
             .labelStyle(.titleOnly)
             .buttonBorderShape(.capsule)
             // 系统粘贴按钮的文字固定是白色：深色模式下墨色是浅色，换成深暖灰，否则看不清（对比度不足时系统也会拒绝粘贴）
-            .tint(Self.pasteTint)
+            .tint(Color.accentColor)
             .controlSize(.small)
             Button { markClipboardHandled() } label: {
                 IconView(.close, size: 12).frame(width: 36, height: 44).contentShape(Rectangle()).foregroundStyle(Color.ink3)
@@ -527,8 +571,6 @@ struct ResolveView: View {
         .padding(.vertical, 10)
         .card()
     }
-
-    private static let pasteTint = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: 0x57524A) : UIColor(hex: 0x1F1E1B) })
 
     private func markClipboardHandled() {
         handledChange = UIPasteboard.general.changeCount
@@ -587,38 +629,39 @@ struct ResolveView: View {
     // MARK: 收藏与最近
 
     private var bookmarkSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Space.md) {
             HStack {
                 SectionLabel(title: "收藏")
+                Spacer(minLength: Space.sm)
                 Button("全部") { showBookmarks = true }.font(.subheadline).buttonStyle(TextLinkButtonStyle())
             }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
-                    ForEach(app.bookmarks.bookmarks.prefix(12)) { b in
-                        Button { open(text: b.text) } label: {
-                            VStack(alignment: .leading, spacing: 14) {
-                                markView(for: b.text, size: 22)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(b.title).font(.subheadline.weight(.medium)).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
-                                        .foregroundStyle(Color.ink)
-                                    Text(b.source).font(.caption).foregroundStyle(Color.ink2).lineLimit(1)
-                                }
+            // 两列网格：标题能排两行，长名字不再被横滑卡片截成一个字
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: Space.md), GridItem(.flexible(), spacing: Space.md)],
+                      spacing: Space.md) {
+                ForEach(Array(app.bookmarks.bookmarks.prefix(6).enumerated()), id: \.element.id) { index, b in
+                    Button { open(text: b.text) } label: {
+                        HStack(spacing: Space.md) {
+                            markView(for: b.text, size: 20)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(b.title).font(.subheadline.weight(.semibold)).lineLimit(2)
+                                    .foregroundStyle(Color.ink)
+                                Text(b.source).font(.caption).foregroundStyle(Color.ink2).lineLimit(1)
                             }
-                            .frame(width: min(bookmarkWidth, 260), alignment: .leading)
-                            .padding(12)
-                            .card()
+                            Spacer(minLength: 0)
                         }
-                        .buttonStyle(.plain)
-                        .contextMenu {
-                            Button(role: .destructive) { app.bookmarks.remove([b.id]) } label: {
-                                Label { Text("取消收藏") } icon: { Image(icon: .trash) }
-                            }
+                        .padding(Space.md)
+                        .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+                        .card()
+                    }
+                    .buttonStyle(.plain)
+                    .appearIn(index)
+                    .contextMenu {
+                        Button(role: .destructive) { app.bookmarks.remove([b.id]) } label: {
+                            Label { Text("取消收藏") } icon: { Image(icon: .trash) }
                         }
                     }
                 }
-                .padding(.horizontal, 16)
             }
-            .padding(.horizontal, -16)
         }
     }
 
@@ -709,19 +752,38 @@ struct ResolveView: View {
         }
     }
 
-    /// 支持的平台：一排图标，不写长段文字
+    /// 支持平台：默认只给一行摘要，点开才展开图标墙（渐进披露，首屏不再被图标占满）
     private var supportFooter: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            // 网盘一组、视频平台一组，都按每行 10 个排：各行列对齐，窄屏也不溢出
-            glyphRows(SharePlatform.allCases.map(PlatformMark.share), prefix: "s")
-            glyphRows(VideoPlatform.allCases.map(PlatformMark.video) + [.github], prefix: "v")
-            Text("以及任意 http(s) 下载直链与 m3u8").font(.caption)
+        VStack(alignment: .leading, spacing: Space.md) {
+            Button {
+                withAnimation(Motion.standard) { showSupport.toggle() }
+            } label: {
+                HStack(spacing: Space.sm) {
+                    IconView(.sparkles, size: 15).foregroundStyle(Color.accentColor)
+                    Text("支持 \(SharePlatform.allCases.count) 个网盘 · \(VideoPlatform.allCases.count) 个视频平台")
+                        .font(.footnote.weight(.medium)).foregroundStyle(Color.ink2)
+                    Spacer(minLength: 0)
+                    IconView(.chevronRight, size: 12)
+                        .foregroundStyle(Color.ink3)
+                        .rotationEffect(.degrees(showSupport ? 90 : 0))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("支持平台，点按\(showSupport ? "收起" : "展开")详情")
+
+            if showSupport {
+                VStack(alignment: .leading, spacing: Space.md) {
+                    // 网盘一组、视频平台一组，都按每行 10 个排：各行列对齐，窄屏也不溢出
+                    glyphRows(SharePlatform.allCases.map(PlatformMark.share), prefix: "s")
+                    glyphRows(VideoPlatform.allCases.map(PlatformMark.video) + [.github], prefix: "v")
+                    Text("以及任意 http(s) 下载直链与 m3u8").font(.caption)
+                }
+                .foregroundStyle(Color.ink3)
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
         }
-        .foregroundStyle(Color.ink3)
-        .padding(.horizontal, 4)
-        .padding(.top, 6)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("支持 \(SharePlatform.allCases.count) 个网盘、\(VideoPlatform.allCases.count) 个视频平台、GitHub 与下载直链")
+        .padding(.horizontal, Space.sm)
     }
 
     // MARK: 动作
@@ -980,26 +1042,36 @@ private struct HistoryRow: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 12) {
+            HStack(spacing: 0) {
+                // 签名元素：状态轨把「这条记录下载到哪了」变成可扫读的颜色
+                StatusRail(state: railState)
+                    .padding(.trailing, Space.md)
                 if let mark = ResolveView.mark(for: item.text) {
                     PlatformTile(mark: mark, size: 36)
                 } else {
-                    RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.fillMuted).frame(width: 36, height: 36)
-                        .overlay { IconView(.link, size: 18).foregroundStyle(Color.ink) }
+                    RoundedRectangle(cornerRadius: Radius.control, style: .continuous).fill(Color.recess).frame(width: 36, height: 36)
+                        .overlay { IconView(.link, size: 18).foregroundStyle(Color.ink2) }
                 }
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 3) {
                     Text(item.title).font(.body).lineLimit(typeSize.isAccessibilitySize ? 3 : 1).foregroundStyle(Color.ink)
                     Text("\(item.source) · \(item.createdAt.formatted(.relative(presentation: .named)))")
                         .font(.caption).foregroundStyle(Color.ink2).lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
                 }
+                .padding(.leading, Space.md)
                 Spacer(minLength: 0)
                 trailing
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 11)
+            .padding(.horizontal, Space.md)
+            .padding(.vertical, Space.md)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+
+    /// 有下载进度时按完成度着色；没有就保持中性
+    private var railState: StatusRail.State {
+        guard let progress else { return .idle }
+        return progress.done == progress.total ? .done : .active
     }
 
     @ViewBuilder

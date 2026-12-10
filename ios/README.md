@@ -332,39 +332,42 @@
 
 ## 10. 设计：HIG 落地细节
 
-这一节写给想看实现的人。设计审查记录在 [`docs/HIG_REVIEW_2.0.md`](docs/HIG_REVIEW_2.0.md)。
+这一节写给想看实现的人。设计审查记录在 [`docs/HIG_REVIEW_2.0.md`](docs/HIG_REVIEW_2.0.md)。2.1 起界面重构为**系统语义色 + SF Pro + SF Symbols + 单一可切换强调色**；3.0 在此基础上做了「传输控制台」深度重做——统一的间距/圆角/动效刻度、语义状态色与 `StatusRail` 状态轨、逐屏重排的信息架构与卡片列表，功能与导航结构不变。
 
 **结构与层级**
-标签栏只做导航；新增内容用 push，临时结果用 sheet；危险操作用 `confirmationDialog` / 红色按钮并二次确认。
+标签栏只做导航，三个标签用 SF Symbols 填充变体；新增内容用 push，临时结果用 sheet，可调整高度的 sheet 带拖拽指示器；危险操作用 `confirmationDialog` / 红色按钮并二次确认。
 
 **排版**
-标题用系统衬线（`design: .serif`）建立语气，正文全部走语义字号：`.largeTitle / .title2 / .body / .callout / .footnote / .caption`，数字用等宽数字（`.monospacedDigit()`），进度和体积不会跳动。
+全部使用 SF Pro 与系统文本样式：`.largeTitle / .title2 / .body / .callout / .footnote / .caption`。不再加载内置衬线字体；数字用等宽数字（`.monospacedDigit()`），进度和体积不会跳动。
 
 **颜色**
-14 个语义色 token，每个都有浅色与深色两个取值，全部通过 `Color(light:dark:)` 动态解析，没有一处写死 `Color.black` / `Color.white`：
+背景、分隔线和状态优先使用系统语义色（`systemGroupedBackground` / `secondarySystemGroupedBackground` / `separator` / `systemGreen` / `systemRed`），自动适配深浅色与「增强对比」。两级文字因为系统 `secondaryLabel` 在分组底色上不足 4.5:1，改用可测量的自定义动态色：
 
-| token | 浅色 | 深色 | 用途 |
-| --- | --- | --- | --- |
-| `paper` | `#F7F6F2` | `#111216` | 页面底 |
-| `card` | `#FFFFFF` | `#1C1D22` | 卡片 |
-| `fill` | `#ECEAE4` | `#2A2B31` | 输入框 / 弱填充 |
-| `hairline` | `#DEDCD4` | `#34353C` | 1pt 分隔线 |
-| `ink` / `ink2` / `ink3` | `#17181B` / `#55565E` / `#6C6D75` | `#F4F4F6` / `#B6B7BE` / `#9697A0` | 三级文字 |
-| `accent` | `#3B54C8` | `#9BAEFF` | 主操作 |
-| `audio` / `audioSoft` | `#6C4BC4` / `#EFE9FB` | `#C0A8FF` / `#332A4A` | 音频语义 |
-| `success` / `warning` / `danger` | `#2E7D4F` / `#A8621A` / `#B3372E` | `#7FD9A0` / `#F0B46A` / `#F08A80` | 状态 |
-| `track` | `#D8D6CE` | `#3A3B43` | 轨道 |
+| token | 浅色 | 深色 | 对比度（浅 / 深） | 用途 |
+| --- | --- | --- | --- | --- |
+| `paper` | `systemGroupedBackground` | 同左 | — | 页面底 |
+| `surface` | `secondarySystemGroupedBackground` | 同左 | — | 卡片 / 分组行 |
+| `fillMuted` | `tertiarySystemGroupedBackground` | 同左 | — | 输入框 / 弱填充 |
+| `hairline` / `divider` / `track` | `separator` / `opaqueSeparator` / `tertiarySystemFill` | 同左 | — | 分隔线与进度轨 |
+| `ink` | `label` | 同左 | — | 正文 |
+| `ink2` | `#4B5563` | `#C7CBD1` | 6.77:1 / 8.56:1 | 次级文字 |
+| `ink3` | `#5B6473` | `#A8B0BC` | 5.35:1 / 6.37:1 | 三级文字 |
+| `clayInk` / `claySoft` | 用户强调色 / 12% 淡底 | 同左 | 默认 5.20:1 / 7.56:1 | 主操作、选中态 |
+| `onInk` | `#FFFFFF` | `#10141C` | 5.81:1 / 10.01:1 | 实心底上的前景 |
 
-强调色上的文字颜色是**算出来的**而不是写死的：浅色 `#3B54C8` 上白字 6.39:1，深色 `#9BAEFF` 上深墨字 8.36:1——早期版本用平均亮度判断，深色模式下只有 2.1:1，已修。
+默认强调色为靛蓝（浅 `#2C5FCC` / 深 `#9CC0FF`），设置页仍可切换墨蓝、苔绿等五种主题色与自定义色。强调色上的文字颜色按 WCAG 对比度算出，不写死。
+
+**图标**
+界面图标 40 个全部映射到 SF Symbols，随动态字号、深浅色与减弱动态效果自动适配；平台品牌图标仍用项目自绘资源，保持识别度。
 
 **间距与圆角**
-8pt 网格：`4 / 8 / 12 / 16 / 24 / 32`。圆角分三档：卡片 18、瓦片 14、胶囊 22；输入框与瓦片同为 14，视觉上是一套。
+8pt 网格：`4 / 8 / 12 / 16 / 24 / 32`。卡片 18、瓦片 14、主按钮 14；输入框保持系统圆角，控件与内容靠系统材质区分而不是暖色描边。
 
 **动效**
 内容入场用真弹簧（`.spring(response:dampingFraction:)`），带 60 ms 递进延迟；`reduceMotion` 打开时全部降级为静态。
 
 **无障碍**
-可点区域不小于 44pt（`hitArea()` 扩展）；图标按钮都有 `accessibilityLabel`；状态用「文字 + 图标」双通道表达，不只靠颜色；iOS 的 Dynamic Type 全档位跟随。
+可点区域不小于 44pt（`expandedHitArea()` 扩展）；图标按钮都有 `accessibilityLabel`；状态用「文字 + 图标」双通道表达，不只靠颜色；iOS 的 Dynamic Type 全档位跟随。
 
 **深浅色**
 默认**跟随系统**（HIG dark-mode.md 不建议 App 内独立开关），但仍提供「跟随系统 / 浅色 / 深色」三态，满足手动指定需求。

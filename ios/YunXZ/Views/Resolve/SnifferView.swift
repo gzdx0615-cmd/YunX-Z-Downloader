@@ -109,8 +109,16 @@ struct SnifferView: View {
                         .accessibilityLabel("更多")
                     }
                 }
-                .sheet(isPresented: $browser.showingList) { mediaList.presentationDetents([.medium, .large]) }
-                .sheet(isPresented: $browser.showingRecorder) { recorderSheet.presentationDetents([.medium, .large]) }
+                .sheet(isPresented: $browser.showingList) {
+                    mediaList
+                        .presentationDetents([.medium, .large])
+                        .presentationDragIndicator(.visible)
+                }
+                .sheet(isPresented: $browser.showingRecorder) {
+                    recorderSheet
+                        .presentationDetents([.medium, .large])
+                        .presentationDragIndicator(.visible)
+                }
         }
         // 第一次发现媒体时轻提示一下（底部按钮由灰变亮）
         .sensoryFeedback(.success, trigger: browser.medias.isEmpty) { wasEmpty, isEmpty in wasEmpty && !isEmpty }

@@ -3,11 +3,21 @@ import CloudnKit
 import SwiftUI
 import UIKit
 
-// MARK: - 色彩：纸与陶土
+// MARK: - 色彩：系统语义色 + 单一强调色
+//
+// 依据 Apple HIG：
+// - color.md › Best practices：优先系统语义色，避免硬编码系统色值，深浅色与增强对比都要成立
+// - accessibility.md › Vision：17pt 以下文字 4.5:1，18pt 以上或粗体 3:1
+// - dark-mode.md › Dark Mode colors：自定义色必须提供明暗两套取值
+// 界面不再使用暖纸/衬线/陶土模板色；强调色由用户在设置里选择，默认靛蓝。
 
 /// 浅色 / 深色两套取值的动态颜色
 private func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
-    Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
+    dynamic(UIColor(hex: light), UIColor(hex: dark))
+}
+
+private func dynamic(_ light: UIColor, _ dark: UIColor) -> Color {
+    Color(UIColor { $0.userInterfaceStyle == .dark ? dark : light })
 }
 
 extension UIColor {
@@ -16,65 +26,122 @@ extension UIColor {
                   blue: CGFloat(hex & 0xFF) / 255, alpha: alpha)
     }
 
-    /// 正文墨色（给 UIKit 视图用，取值与 Color.ink 一致）
-    static let cloudnInk = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: 0xEDEAE3) : UIColor(hex: 0x1F1E1B) }
+    /// 正文色（给亮度比较用，取值与 Color.ink 一致）
+    static let cloudnInk = UIColor.label
 }
 
 extension Color {
-    /// 页面底色
-    static let paper = dynamic(0xF7F5EF, 0x161513)
-    /// 卡片
-    static let surface = dynamic(0xFFFEFB, 0x23221F)
+    /// 页面底色：分组列表的系统底层背景
+    static let paper = Color(uiColor: .systemGroupedBackground)
+    /// 卡片 / 分组行：系统抬升背景
+    static let surface = Color(uiColor: .secondarySystemGroupedBackground)
     /// 图标底、输入框底等弱填充
-    static let fillMuted = dynamic(0xEFEBE2, 0x2E2C28)
-    /// 1pt 细线
-    static let hairline = dynamic(0xE3DED3, 0x3A3833)
-    /// 卡片内分隔线（比外框更淡）
-    static let divider = dynamic(0xECE8DE, 0x302E2A)
-    /// 进度条 / 进度环的底轨：比细线深一级，在卡片上看得出来；强调色进度对它仍有 3:1 以上
-    static let track = dynamic(0xD6CFC2, 0x4A4740)
-    static let ink = dynamic(0x1F1E1B, 0xEDEAE3)
-    static let ink2 = dynamic(0x66625A, 0xA8A397)
-    /// 三级文字：对纸色、卡片底的对比度在两种外观下都不低于 4.5:1
-    static let ink3 = dynamic(0x736E66, 0x8F8A80)
-    /// 视频平台图标底（陶土浅）
-    static let claySoft = dynamic(0xF2E2D7, 0x3A2A22)
-    static let clayInk = dynamic(0x8E3F22, 0xF0A383)
-    /// 滑动操作按钮的底色：系统在上面画白字，深浅色下都要够深（clayInk / ink2 在深色下偏浅，白字看不清）
-    static let swipeDestructive = dynamic(0x8E3F22, 0x9A4A2A)
-    static let swipeNeutral = dynamic(0x66625A, 0x5A554C)
-    static let swipePositive = dynamic(0x3F7D52, 0x3E7350)
-    static let success = dynamic(0x3F7D52, 0x7FB38E)
+    static let fillMuted = Color(uiColor: .tertiarySystemGroupedBackground)
+    /// 1pt 细线：系统分隔符（随增强对比自动变化）
+    static let hairline = Color(uiColor: .separator)
+    /// 卡片内分隔线
+    static let divider = Color(uiColor: .opaqueSeparator)
+    /// 进度条 / 进度环底轨
+    static let track = Color(uiColor: .tertiarySystemFill)
+    static let ink = Color(uiColor: .label)
+    /// 次级文字：#4B5563 / #C7CBD1，对分组底色 6.77:1 / 8.56:1
+    /// 系统 secondaryLabel 在分组底色上不足 4.5:1，故这里给可测量的自定义动态色
+    static let ink2 = dynamic(0x4B5563, 0xC7CBD1)
+    /// 三级文字：#5B6473 / #A8B0BC，对分组底色 5.35:1 / 6.37:1
+    static let ink3 = dynamic(0x5B6473, 0xA8B0BC)
+    /// 强调色淡底：只用于选中态、媒体标记，不承载正文
+    static let claySoft = Color.accentColor.opacity(0.12)
+    /// 强调色文字 / 图标：跟随用户选择的主题色
+    static let clayInk = Color.accentColor
+    /// 画在系统 label 色实心底上的前景（Toast、选中筛选项）
+    static let onInk = dynamic(0xFFFFFF, 0x10141C)
+    /// 滑动操作：系统语义色，不自定义红绿
+    static let swipeDestructive = Color(uiColor: .systemRed)
+    static let swipeNeutral = Color(uiColor: .systemGray)
+    static let swipePositive = Color(uiColor: .systemGreen)
+    static let success = Color(uiColor: .systemGreen)
+
+    // MARK: 重做：统一的语义状态色
+    // 一种颜色只表达一种状态；四处（列表、筛选、汇总、卡片轨）共用同一套，扫一眼就能读出全局状态
+    /// 进行中 / 主操作：跟随用户强调色
+    static let statusActive = Color.accentColor
+    /// 完成：系统绿
+    static let statusDone = Color(uiColor: .systemGreen)
+    /// 失败：系统红
+    static let statusFailed = Color(uiColor: .systemRed)
+    /// 暂停 / 排队：系统灰
+    static let statusIdle = Color(uiColor: .systemGray)
+    /// 提醒（失效、需登录）：系统橙
+    static let statusWarn = Color(uiColor: .systemOrange)
+    /// 凹陷底面（徽章、图标井、未选中筛选）
+    static let recess = Color(uiColor: .tertiarySystemGroupedBackground)
+    /// 卡片下的极淡投影，替代满屏 1pt 描边
+    static let panelShadow = Color(UIColor { $0.userInterfaceStyle == .dark
+        ? UIColor(white: 0, alpha: 0.25)
+        : UIColor(white: 0.08, alpha: 0.06) })
+}
+
+// MARK: - 重做：8pt 网格 / 圆角 / 动效刻度
+//
+// 全 App 所有边距只允许取 Space 里的值，避免各处 10/11/13/14 混用造成节奏不一。
+enum Space {
+    static let xs: CGFloat = 4
+    static let sm: CGFloat = 8
+    static let md: CGFloat = 12
+    static let lg: CGFloat = 16
+    static let xl: CGFloat = 20
+    static let xxl: CGFloat = 24
+    static let xxxl: CGFloat = 32
+}
+
+enum Radius {
+    static let control: CGFloat = 10
+    static let card: CGFloat = 16
+    static let panel: CGFloat = 22
+    static let capsule: CGFloat = 999
+}
+
+/// 动效统一从这几个刻度取：短促、可取消；各组件自行响应「减弱动态效果」
+enum Motion {
+    static let quick = Animation.snappy(duration: 0.2)
+    static let standard = Animation.spring(response: 0.35, dampingFraction: 0.82)
+    static let entrance = Animation.spring(response: 0.45, dampingFraction: 0.86)
+    static let stagger: Double = 0.045
 }
 
 // MARK: - 字体
 
 extension Font {
-    /// 衬线标题（内置思源宋体子集，跟随动态字号）
+    /// 兼容旧调用：统一映射到 SF Pro，跟随动态字号
     static func serif(_ size: CGFloat, relativeTo style: Font.TextStyle = .title2) -> Font {
-        .custom(Typeface.serifName, size: size, relativeTo: style)
+        .system(size: size, weight: .semibold, design: .default, relativeTo: style)
     }
 
-    static let pageTitle = Font.serif(30, relativeTo: .largeTitle)
-    static let cardTitle = Font.serif(19, relativeTo: .title3)
+    /// typography.md › Using system fonts：系统字体自带动态字号与粗细
+    static let pageTitle = Font.system(.largeTitle, weight: .bold, design: .default)
+    static let cardTitle = Font.system(.title3, weight: .semibold, design: .default)
     /// 链接、提取码、直链、哈希、分支名这类「原样照抄」的字符串。数字不用它：等宽字体排中文字距很松
     static let mono = Font.system(.footnote, design: .monospaced)
     static let monoSmall = Font.system(.caption, design: .monospaced)
     /// 大小、速度、时长、计数：系统字体 + 等宽数字（变化时不跳动），和中文排在一起字距正常
     static let figures = Font.footnote.monospacedDigit()
     static let figuresSmall = Font.caption.monospacedDigit()
+
+    // MARK: 重做：清晰的字号阶梯
+    // design: .rounded 让数字有「仪表读数」的气质，与正文 SF Pro 拉开层次；全部跟随动态字号
+    static let metric = Font.system(.largeTitle, weight: .bold, design: .rounded).monospacedDigit()
+    static let metricSmall = Font.system(.title2, weight: .semibold, design: .rounded).monospacedDigit()
+    static let data = Font.system(.body, weight: .semibold, design: .rounded).monospacedDigit()
+    /// 眉题：分组上方的小号标签，字距拉开
+    static let eyebrow = Font.system(.caption2, weight: .bold, design: .default)
 }
 
 enum Typeface {
-    static let serifName = "NotoSerifSC-SemiBold"
-
-    /// 导航栏标题也用衬线
+    /// 交还系统默认导航栏字体（SF Pro + Dynamic Type）
     static func applyNavigationBarFonts() {
-        guard let large = UIFont(name: serifName, size: 30), let inline = UIFont(name: serifName, size: 17) else { return }
-        let metrics = UIFontMetrics(forTextStyle: .largeTitle)
         let bar = UINavigationBar.appearance()
-        bar.largeTitleTextAttributes = [.font: metrics.scaledFont(for: large)]
-        bar.titleTextAttributes = [.font: UIFontMetrics(forTextStyle: .headline).scaledFont(for: inline)]
+        bar.largeTitleTextAttributes = nil
+        bar.titleTextAttributes = nil
     }
 }
 
@@ -84,11 +151,74 @@ enum Icon: String {
     case link, arrowUp = "arrow-up", plus, paste, download, folder, file, video, image, music, archive, doc, text, cloud, star
     case save, user, gear, search, clock, check, checkCircle = "check-circle", chevronRight = "chevron-right", pause, play
     case close, trash, lock, refresh, pencil, folderPlus = "folder-plus", move, share, eye, warning, filter, branch, tag, more, magnet
+    case sparkles, bolt, wave, arrowUpRight = "arrow-up-right", dotGrid = "dot-grid", squareGrid = "square-grid", list
+}
+
+extension Icon {
+    /// sf-symbols.md › Weights and scales：SF Symbols 与 SF Pro 同字重，自动适配动态字号、深浅色与减弱动态效果。
+    /// 保留少量自绘资源名作兜底（新增符号在旧系统不可用时）
+    var symbolName: String? {
+        switch self {
+        case .link: return "link"
+        case .arrowUp: return "arrow.up"
+        case .plus: return "plus"
+        case .paste: return "doc.on.doc"
+        case .download: return "square.and.arrow.down"
+        case .folder: return "folder"
+        case .file: return "doc"
+        case .video: return "video"
+        case .image: return "photo"
+        case .music: return "music.note"
+        case .archive: return "archivebox"
+        case .doc: return "doc.text"
+        case .text: return "text.alignleft"
+        case .cloud: return "cloud"
+        case .star: return "star"
+        case .save: return "square.and.arrow.down.on.square"
+        case .user: return "person.crop.circle"
+        case .gear: return "gearshape"
+        case .search: return "magnifyingglass"
+        case .clock: return "clock"
+        case .check: return "check"
+        case .checkCircle: return "checkmark.circle"
+        case .chevronRight: return "chevron.right"
+        case .pause: return "pause"
+        case .play: return "play"
+        case .close: return "xmark"
+        case .trash: return "trash"
+        case .lock: return "lock"
+        case .refresh: return "arrow.clockwise"
+        case .pencil: return "pencil"
+        case .folderPlus: return "folder.badge.plus"
+        case .move: return "arrow.up.and.down.and.arrow.left.and.right"
+        case .share: return "square.and.arrow.up"
+        case .eye: return "eye"
+        case .warning: return "exclamationmark.triangle"
+        case .filter: return "line.3.horizontal.decrease"
+        case .branch: return "arrow.triangle.branch"
+        case .tag: return "tag"
+        case .more: return "ellipsis"
+        case .magnet: return "magnet"
+        case .sparkles: return "sparkles"
+        case .bolt: return "bolt"
+        case .wave: return "waveform.path.ecg"
+        case .arrowUpRight: return "arrow.up.right"
+        case .dotGrid: return "square.grid.2x2"
+        case .squareGrid: return "square.grid.3x3"
+        case .list: return "list.bullet"
+        }
+    }
 }
 
 extension Image {
-    /// 应用内线性图标（模板渲染，跟随前景色）
-    init(icon: Icon) { self.init("i.\(icon.rawValue)") }
+    /// 应用内图标：优先 SF Symbols，必要时回落到自绘资源
+    init(icon: Icon) {
+        if let name = icon.symbolName {
+            self.init(systemName: name)
+        } else {
+            self.init("i.\(icon.rawValue)")
+        }
+    }
 }
 
 /// 统一尺寸的线性图标
@@ -183,12 +313,13 @@ extension Label where Title == Text, Icon == Image {
 // MARK: - 卡片与列表
 
 extension View {
-    /// 卡片：暖白底 + 1pt 细线
-    func card(radius: CGFloat = 16, padding: CGFloat? = nil) -> some View {
+    /// 卡片：抬升底色 + 极淡阴影，轻于描边；颜色/圆角走统一刻度
+    func card(radius: CGFloat = Radius.card, padding: CGFloat? = nil) -> some View {
         self
             .padding(padding ?? 0)
             .background(Color.surface, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .overlay { RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(Color.hairline, lineWidth: 1) }
+            .overlay { RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(Color.hairline.opacity(0.5), lineWidth: 0.5) }
+            .shadow(color: Color.panelShadow, radius: 6, y: 2)
     }
 
     /// List / Form 放到纸色底上
@@ -295,40 +426,147 @@ struct RowDivider: View {
     }
 }
 
-/// 分组标题（小号次要色）
+/// 分组眉题：小号大写次要色，用字距拉开，作为一组内容的标签
 struct SectionLabel: View {
     let title: String
     var trailing: String?
 
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
-            Spacer()
-            if let trailing { Text(trailing).font(.caption).foregroundStyle(Color.ink2) }
+            Text(title.uppercased())
+                .font(.eyebrow)
+                .foregroundStyle(Color.ink3)
+                .kerning(0.8)
+            Spacer(minLength: Space.sm)
+            if let trailing { Text(trailing).font(.figuresSmall).foregroundStyle(Color.ink3) }
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Space.sm)
     }
+}
+
+// MARK: - 重做：签名组件
+//
+// 这一组是本次界面重做的核心语汇：状态轨、指标块、眉题标题、入场动效。
+// 目标是把「状态」变成最响亮的信息，其余退到安静的灰度层级。
+
+/// 状态轨：卡片左侧一条 3pt 竖轨，颜色即状态。扫一眼列表就知道哪些在跑、哪些完成、哪些卡住。
+struct StatusRail: View {
+    enum State {
+        case active, done, failed, paused, queued, idle
+    }
+    let state: State
+
+    var body: some View {
+        Capsule()
+            .fill(color)
+            .frame(width: 3)
+    }
+
+    private var color: Color {
+        switch state {
+        case .active: return .statusActive
+        case .done: return .statusDone
+        case .failed: return .statusFailed
+        case .paused, .queued: return .statusIdle
+        case .idle: return .divider
+        }
+    }
+}
+
+/// 指标块：一个大数 + 一个标签，用于解析页/下载页的概览带
+struct MetricBlock: View {
+    let value: String
+    let label: String
+    var tint: Color? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(value)
+                .font(.metricSmall)
+                .foregroundStyle(tint ?? Color.ink)
+                .contentTransition(.numericText())
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Text(label.uppercased())
+                .font(.eyebrow)
+                .foregroundStyle(Color.ink3)
+                .kerning(0.5)
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// 眉题 + 大标题：替换首屏里"衬线大标题"，用于解析/下载/我的页顶部
+struct PageHeading: View {
+    let eyebrow: String
+    let title: String
+    var subtitle: String? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(eyebrow.uppercased())
+                .font(.eyebrow)
+                .foregroundStyle(Color.accentColor)
+                .kerning(1)
+            Text(title)
+                .font(.system(.largeTitle, weight: .bold, design: .rounded))
+                .foregroundStyle(Color.ink)
+            if let subtitle {
+                Text(subtitle).font(.subheadline).foregroundStyle(Color.ink2)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// 内容入场：轻微上移淡入，按序号递进；减弱动态效果时直接静态呈现
+struct AppearIn: ViewModifier {
+    let index: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var appeared = false
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(reduceMotion || appeared ? 1 : 0)
+            .offset(y: reduceMotion || appeared ? 0 : 12)
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(Motion.entrance.delay(Double(index) * Motion.stagger)) { appeared = true }
+            }
+    }
+}
+
+extension View {
+    /// 列表/网格逐项入场的统一入口
+    func appearIn(_ index: Int) -> some View { modifier(AppearIn(index: index)) }
 }
 
 // MARK: - 按钮
 
-/// 主按钮（实心胶囊）/ 次按钮（细线胶囊）
+/// 主按钮（系统强调色实底）/ 次按钮（抬升背景 + 细线）
+/// layout.md › Visual hierarchy：控件与内容区分靠系统材质，不再用暖色胶囊
 struct PillButtonStyle: ButtonStyle {
     enum Kind { case primary, secondary, dark }
     var kind: Kind = .primary
-    var height: CGFloat = 48
+    var height: CGFloat = 44
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.body.weight(kind == .secondary ? .medium : .semibold))
             .padding(.horizontal, 20)
             .frame(minHeight: height)
-            .modifier(OnAccentForeground(fallback: kind == .secondary ? Color.ink : (kind == .dark ? Color.paper : nil)))
-            .background(background, in: Capsule())
-            .overlay { if kind == .secondary { Capsule().strokeBorder(Color.hairline, lineWidth: 1) } }
-            // 矮胶囊（30pt 的「登录」等）点按区域补到 44pt
+            .modifier(OnAccentForeground(fallback: kind == .secondary ? Color.ink : (kind == .dark ? Color.onInk : nil)))
+            .background(background, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .overlay {
+                if kind == .secondary {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color.hairline, lineWidth: 1)
+                }
+            }
+            // 矮按钮（30pt 的「登录」等）点按区域补到 44pt
             .expandedHitArea(max(0, (44 - height) / 2))
-            .modifier(PressScale(pressed: configuration.isPressed, scale: 0.96))
+            .modifier(PressScale(pressed: configuration.isPressed, scale: 0.98))
             .opacity(configuration.isPressed ? 0.9 : 1)
             .modifier(DimWhenDisabled())
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: configuration.isPressed)
@@ -457,7 +695,7 @@ private struct DimWhenDisabled: ViewModifier {
     }
 }
 
-/// 筛选胶囊
+/// 筛选胶囊：选中态用强调色实底（一种颜色=一个动作），未选中用凹陷底，层级一眼可分
 struct FilterChip: View {
     let title: String
     let selected: Bool
@@ -466,16 +704,17 @@ struct FilterChip: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.footnote)
+                .font(.subheadline.weight(selected ? .semibold : .medium))
                 .lineLimit(1)
                 .fixedSize()
-                .padding(.horizontal, 14)
-                .padding(.vertical, 6)
-                .frame(minHeight: 32)
-                .foregroundStyle(selected ? Color.paper : Color.ink)
-                .background(selected ? Color.ink : Color.clear, in: Capsule())
-                .overlay { if !selected { Capsule().strokeBorder(Color.hairline, lineWidth: 1) } }
-                .expandedHitArea(6)
+                .padding(.horizontal, Space.md)
+                .frame(minHeight: 36)
+                .modifier(OnAccentForeground(fallback: selected ? nil : Color.ink2))
+                .background(
+                    (selected ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(Color.recess)),
+                    in: Capsule()
+                )
+                .expandedHitArea(Space.sm)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])

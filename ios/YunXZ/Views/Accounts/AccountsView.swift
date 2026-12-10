@@ -59,9 +59,10 @@ struct AccountsView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: Space.xxl) {
+                    accountHeading
                     if app.accounts.accounts.isEmpty { loginIntro }
-                    VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: Space.md) {
                         SectionLabel(title: "网盘", trailing: loggedInSummary)
                         // 辅助字号下一行一张，网盘名与容量不被截断
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: typeSize.isAccessibilitySize ? 1 : 2),
@@ -103,10 +104,11 @@ struct AccountsView: View {
                     .foregroundStyle(Color.ink3)
                     .padding(.horizontal, 4)
                 }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 24)
+                .padding(.horizontal, Space.lg)
+                .padding(.bottom, Space.xxl)
                 .readableWidth()
             }
+            .navigationBarTitleDisplayMode(.inline)
             .background(Color.paper)
             .onChange(of: loggedKinds) { old, new in
                 // 自定义过显示哪些：新登录的平台自动显示，免得登录完找不到
@@ -167,6 +169,25 @@ struct AccountsView: View {
         }
     }
 
+    /// 「我的」页眉：把登录状态做成一眼可读的指标
+    private var accountHeading: some View {
+        let driveCount = AccountKind.allCases.filter { $0.isDrive && app.accounts.accounts[$0] != nil }.count
+        let videoCount = AccountKind.allCases.filter { !$0.isDrive && app.accounts.accounts[$0] != nil }.count
+        return VStack(alignment: .leading, spacing: Space.lg) {
+            PageHeading(eyebrow: "YunX · 账户", title: "我的", subtitle: "凭据只保存在本机钥匙串")
+            HStack(spacing: 0) {
+                MetricBlock(value: "\(driveCount)", label: "网盘已登录", tint: driveCount > 0 ? .statusDone : nil)
+                Divider().frame(height: 30)
+                MetricBlock(value: "\(videoCount)", label: "平台已登录", tint: videoCount > 0 ? .statusDone : nil)
+                Divider().frame(height: 30)
+                MetricBlock(value: "\(app.accounts.accounts.count)", label: "账户总数")
+            }
+            .padding(Space.lg)
+            .card()
+        }
+        .appearIn(0)
+    }
+
     /// 网盘卡片：点按进入我的网盘（未登录则去登录），长按管理账号
     private func driveTile(_ kind: AccountKind) -> some View {
         let account = app.accounts.accounts[kind]
@@ -176,43 +197,46 @@ struct AccountsView: View {
         return Menu {
             accountMenu(kind)
         } label: {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    PlatformTile(mark: .account(kind), size: 34, dimmed: account == nil)
-                    Spacer()
-                    if account != nil {
-                        statusDot(kind)
+            HStack(spacing: 0) {
+                // 状态轨：已登录绿、失效橙、未登录中性
+                StatusRail(state: account == nil ? .idle : (expired ? .failed : .done))
+                    .padding(.trailing, Space.md)
+                VStack(alignment: .leading, spacing: Space.md) {
+                    HStack {
+                        PlatformTile(mark: .account(kind), size: 32, dimmed: account == nil)
+                        Spacer()
+                        if account != nil { statusDot(kind) }
                     }
-                }
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(kind.displayName).font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink).lineLimit(1)
-                    if account != nil, expired {
-                        Text("登录已失效，点按重新登录").font(.caption).foregroundStyle(Color.clayInk).lineLimit(1)
-                    } else if let account {
-                        let count = app.accounts.count(for: kind)
-                        Text(account.nickname + (count > 1 ? " 等 \(count) 个" : ""))
-                            .font(.caption).foregroundStyle(Color.ink2).lineLimit(1)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(kind.displayName).font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink).lineLimit(1)
+                        if account != nil, expired {
+                            Text("登录已失效，点按重新登录").font(.caption).foregroundStyle(Color.statusWarn).lineLimit(1)
+                        } else if let account {
+                            let count = app.accounts.count(for: kind)
+                            Text(account.nickname + (count > 1 ? " 等 \(count) 个" : ""))
+                                .font(.caption).foregroundStyle(Color.ink2).lineLimit(1)
+                        } else {
+                            Text("未登录").font(.caption).foregroundStyle(Color.ink3)
+                        }
+                    }
+                    if let quota, quota.total > 0 {
+                        VStack(alignment: .leading, spacing: Space.sm) {
+                            ProgressLine(value: min(1, Double(quota.used) / Double(quota.total)))
+                            Text("\(ByteFormat.string(quota.used)) / \(ByteFormat.string(quota.total))")
+                                .font(.figuresSmall).foregroundStyle(Color.ink3).lineLimit(1).minimumScaleFactor(0.8)
+                                .contentTransition(.numericText())
+                        }
+                        .animation(Motion.quick, value: quota)
                     } else {
-                        Text("未登录").font(.caption).foregroundStyle(Color.ink3)
+                        Text(account == nil ? "点按登录" : " ").font(.caption).foregroundStyle(Color.ink3)
                     }
-                }
-                if let quota, quota.total > 0 {
-                    VStack(alignment: .leading, spacing: 4) {
-                        ProgressLine(value: min(1, Double(quota.used) / Double(quota.total)))
-                        Text("\(ByteFormat.string(quota.used)) / \(ByteFormat.string(quota.total))")
-                            .font(.figuresSmall).foregroundStyle(Color.ink3).lineLimit(1).minimumScaleFactor(0.8)
-                            .contentTransition(.numericText())
-                    }
-                    .animation(.snappy, value: quota)
-                } else {
-                    Text(account == nil ? "点按登录" : " ").font(.caption).foregroundStyle(Color.ink3)
                 }
             }
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Space.md)
+            .frame(maxWidth: .infinity, minHeight: 132, alignment: .leading)
             .card()
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         } primaryAction: {
             if account == nil || expired {
                 app.accounts.pendingAdd = nil
@@ -230,16 +254,19 @@ struct AccountsView: View {
     /// 视频平台：一行一个，右侧是登录状态 / 登录键
     private func videoRow(_ kind: AccountKind) -> some View {
         let account = app.accounts.accounts[kind]
-        return HStack(spacing: 12) {
+        let expired = app.accounts.isExpired(kind)
+        return HStack(spacing: 0) {
+            StatusRail(state: account == nil ? .idle : (expired ? .failed : .done))
+                .padding(.trailing, Space.md)
             PlatformTile(mark: .account(kind), size: 32, dimmed: account == nil)
             VStack(alignment: .leading, spacing: 2) {
                 Text(kind.displayName).font(.subheadline.weight(.medium)).foregroundStyle(Color.ink)
-                let expired = app.accounts.isExpired(kind)
                 Text(account.map { expired ? "登录已失效 · \($0.nickname)" : "已登录 · \($0.nickname)" } ?? kind.benefit)
                     .font(.caption)
-                    .foregroundStyle(account == nil ? Color.ink3 : (expired ? Color.clayInk : Color.success))
+                    .foregroundStyle(account == nil ? Color.ink3 : (expired ? Color.statusWarn : Color.statusDone))
                     .lineLimit(1)
             }
+            .padding(.leading, Space.md)
             Spacer(minLength: 0)
             if account == nil {
                 Menu { loginOptions(kind) } label: {
@@ -295,12 +322,12 @@ struct AccountsView: View {
             }
             .padding(14)
             // 和旁边的网盘卡片同高
-            .frame(maxWidth: .infinity, minHeight: 140)
+            .frame(maxWidth: .infinity, minHeight: 132)
             .overlay {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(Color.hairline, style: StrokeStyle(lineWidth: 1.2, dash: [5, 4]))
+                RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
+                    .strokeBorder(Color.hairline, style: StrokeStyle(lineWidth: 1, dash: [5, 4]))
             }
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         }
         .buttonStyle(.plain)
     }
@@ -361,8 +388,8 @@ struct AccountsView: View {
     private func statusDot(_ kind: AccountKind) -> some View {
         let expired = app.accounts.isExpired(kind)
         Circle()
-            .fill(app.accounts.checking.contains(kind) ? Color.ink3 : (expired ? Color.clayInk : Color.success))
-            .frame(width: 7, height: 7)
+            .fill(app.accounts.checking.contains(kind) ? Color.ink3 : (expired ? Color.statusWarn : Color.statusDone))
+            .frame(width: 8, height: 8)
             .accessibilityLabel(expired ? "登录已失效" : "已登录")
     }
 

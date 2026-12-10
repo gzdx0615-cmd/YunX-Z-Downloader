@@ -9,15 +9,15 @@ extension View {
             if let t = toast.wrappedValue {
                 HStack(spacing: 10) {
                     IconView(t.isError ? .warning : .check, size: 18)
-                        .foregroundStyle(Color.claySoft)
+                        .foregroundStyle(Color.onInk)
                     Text(t.message)
                         .font(.subheadline)
-                        .foregroundStyle(Color.paper)
+                        .foregroundStyle(Color.onInk)
                         .multilineTextAlignment(.leading)
                 }
                 .padding(.horizontal, 18)
                 .padding(.vertical, 13)
-                .background(Color.ink, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .background(Color.ink, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .floatingShadow()
                 .padding(.horizontal, 24)
                 .padding(.bottom, 64 + lift)

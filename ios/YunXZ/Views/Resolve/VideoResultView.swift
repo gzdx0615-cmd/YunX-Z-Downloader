@@ -187,9 +187,10 @@ struct VideoResultView: View {
 
             if !result.title.isEmpty {
                 Text(result.title)
-                    .font(.serif(22, relativeTo: .title2))
+                    .font(.system(.title2, weight: .bold, design: .rounded))
                     .foregroundStyle(Color.ink)
                     .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 4)
             }
             if !result.author.isEmpty {
@@ -229,11 +230,11 @@ struct VideoResultView: View {
 
     private var cover: some View {
         Button { play(videos[0]) } label: {
-            Color.fillMuted
+            Color.recess
                 .aspectRatio(16 / 10, contentMode: .fit)
                 .overlay { RemoteImage(url: result.cover, headers: videos[0].headers) }
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .overlay { RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.hairline, lineWidth: 1) }
+                .clipShape(RoundedRectangle(cornerRadius: Radius.panel, style: .continuous))
+                .overlay { RoundedRectangle(cornerRadius: Radius.panel, style: .continuous).strokeBorder(Color.hairline.opacity(0.6), lineWidth: 0.5) }
                 .overlay(alignment: .bottomLeading) {
                     HStack(spacing: 6) {
                         Image(icon: .play).resizable().scaledToFit().frame(width: 13, height: 13)

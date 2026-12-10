@@ -55,7 +55,9 @@ struct RootView: View {
         // 首次启动先看完须知，再提示更新（两个 sheet 不能同时弹）
         .sheet(item: Binding(get: { model.settings.acceptedNotice ? model.availableUpdate : nil },
                              set: { model.availableUpdate = $0 })) {
-            UpdateSheet(release: $0).presentationDetents([.medium, .large])
+            UpdateSheet(release: $0)
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
         }
     }
 }
@@ -92,9 +94,10 @@ struct AppTabView<Resolve: View, Me: View>: View {
         }
     }
 
-    private var resolveLabel: some View { Label { Text("解析") } icon: { Image(icon: .link) } }
-    private var downloadsLabel: some View { Label { Text("下载") } icon: { Image(icon: .download) } }
-    private var meLabel: some View { Label { Text("我的") } icon: { Image(icon: .user) } }
+    /// tab-bars.md › Best practices：单字标签 + SF Symbols 填充变体，随动态字号与深浅色自动适配
+    private var resolveLabel: some View { Label("解析", systemImage: "link") }
+    private var downloadsLabel: some View { Label("下载", systemImage: "tray.and.arrow.down.fill") }
+    private var meLabel: some View { Label("我的", systemImage: "person.crop.circle.fill") }
 }
 
 /// 首次启动的使用须知
@@ -104,28 +107,28 @@ struct NoticeSheet: View {
     var body: some View {
         // 内容放进滚动视图：大字号、横屏或小屏上也能滚到底；「我已了解」固定在底部，始终点得到
         ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
+            VStack(alignment: .leading, spacing: Space.xl) {
                 Image("Logo")
                     .resizable()
-                    .frame(width: 64, height: 64)
-                    .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
-                    .overlay { RoundedRectangle(cornerRadius: 15, style: .continuous).strokeBorder(Color.hairline, lineWidth: 1) }
-                    .padding(.top, 48)
-                Text("使用前请了解")
-                    .font(.pageTitle)
-                    .foregroundStyle(Color.ink)
+                    .frame(width: 72, height: 72)
+                    .clipShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+                    .overlay { RoundedRectangle(cornerRadius: Radius.card, style: .continuous).strokeBorder(Color.hairline.opacity(0.6), lineWidth: 0.5) }
+                    .shadow(color: Color.panelShadow, radius: 8, y: 3)
+                    .padding(.top, 40)
+                PageHeading(eyebrow: "欢迎使用云析", title: "使用前请了解", subtitle: "几件事先说清楚，用起来更安心")
+
                 VStack(alignment: .leading, spacing: 0) {
-                    NoticeRow(icon: .link, title: "能做什么", text: "粘贴网盘分享、短视频或 GitHub 链接，浏览内容并直接下载。")
-                    RowDivider(leading: 50)
-                    NoticeRow(icon: .lock, title: "凭据在哪", text: "登录凭据只保存在本机钥匙串，只发给对应平台，不经过任何第三方服务器。")
-                    RowDivider(leading: 50)
-                    NoticeRow(icon: .warning, title: "使用边界", text: "仅供个人学习与技术交流。请只解析你有权访问的内容，遵守各平台服务条款与当地法律。")
+                    NoticeRow(icon: .bolt, tint: .statusActive, title: "能做什么", text: "粘贴网盘分享、短视频或 GitHub 链接，浏览内容并直接下载。")
+                    RowDivider(leading: 52)
+                    NoticeRow(icon: .lock, tint: .statusDone, title: "凭据在哪", text: "登录凭据只保存在本机钥匙串，只发给对应平台，不经过任何第三方服务器。")
+                    RowDivider(leading: 52)
+                    NoticeRow(icon: .warning, tint: .statusWarn, title: "使用边界", text: "仅供个人学习与技术交流。请只解析你有权访问的内容，遵守各平台服务条款与当地法律。")
                 }
                 .card()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 24)
-            .padding(.bottom, 16)
+            .padding(.horizontal, Space.xl)
+            .padding(.bottom, Space.lg)
             .readableWidth()
         }
         .safeAreaInset(edge: .bottom) {
@@ -146,16 +149,18 @@ struct NoticeSheet: View {
 
 private struct NoticeRow: View {
     let icon: Icon
+    var tint: Color = .accentColor
     let title: String
     let text: String
 
     var body: some View {
-        HStack(alignment: .top, spacing: 14) {
-            IconView(icon, size: 20)
-                .foregroundStyle(Color.clayInk)
-                .frame(width: 22)
+        HStack(alignment: .top, spacing: Space.md) {
+            IconView(icon, size: 19)
+                .foregroundStyle(tint)
+                .frame(width: 24, height: 24)
+                .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                 .padding(.top, 1)
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Space.xs) {
                 Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
                 Text(text)
                     .font(.footnote)
@@ -163,6 +168,6 @@ private struct NoticeRow: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(14)
+        .padding(Space.md)
     }
 }

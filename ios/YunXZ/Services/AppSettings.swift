@@ -273,13 +273,13 @@ extension AppSettings {
 extension AppSettings {
     /// 预设主题色：每个都有深色模式下提亮的一份，避免深底上看不见
     static let accentPresets: [(name: String, hex: String, dark: String)] = [
-        ("陶土", "", ""), ("墨蓝", "3D5A80", "8FB3D9"), ("苔绿", "4F6F52", "8DB596"),
+        ("靛蓝", "", ""), ("墨蓝", "3D5A80", "8FB3D9"), ("苔绿", "4F6F52", "8DB596"),
         ("赭石", "A0682A", "D9A066"), ("葡萄", "6E4E7E", "B596C4"), ("墨黑", "2B2A27", "E6E1D6")
     ]
 
-    /// 当前强调色（浅色 / 深色各一份）；未自定义时是资源里的陶土色
+    /// 当前强调色（浅色 / 深色各一份）；未自定义时是资源里的靛蓝
     var accentUIColor: UIColor {
-        Self.accentUIColor(hex: accentHex) ?? UIColor(named: "AccentColor") ?? UIColor(red: 0.71, green: 0.33, blue: 0.18, alpha: 1)
+        Self.accentUIColor(hex: accentHex) ?? UIColor(named: "AccentColor") ?? UIColor(red: 0x2C / 255, green: 0x5F / 255, blue: 0xCC / 255, alpha: 1)
     }
 
     /// 某个主题色（RRGGBB）实际用的浅色 / 深色两份；hex 为空或格式不对返回 nil（用资源里的陶土色）。
@@ -296,11 +296,11 @@ extension AppSettings {
         return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
     }
 
-    /// 浅色模式用的强调色：逐步向黑色混合，直到对浅色纸底（#F7F5EF）的对比度达到 4.5:1；本来就够深的原样返回
+    /// 浅色模式用的强调色：逐步向黑色混合，直到对系统分组底色（#F2F2F7）的对比度达到 4.5:1；本来就够深的原样返回
     static func lightModeVariant(of color: UIColor) -> UIColor {
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
         guard color.getRed(&r, green: &g, blue: &b, alpha: &a) else { return color }
-        let paper = luminance(0xF7 / 255, 0xF5 / 255, 0xEF / 255)
+        let paper = luminance(0xF2 / 255, 0xF2 / 255, 0xF7 / 255)
         var t: CGFloat = 0
         while t < 0.9 {
             let (mr, mg, mb) = (r * (1 - t), g * (1 - t), b * (1 - t))
@@ -312,11 +312,11 @@ extension AppSettings {
         return UIColor(red: r * 0.1, green: g * 0.1, blue: b * 0.1, alpha: a)
     }
 
-    /// 深色模式用的强调色：逐步向白色混合，直到对深色卡片底（#23221F）的对比度达到 4.5:1；本来就够亮的原样返回
+    /// 深色模式用的强调色：逐步向白色混合，直到对系统抬升背景（#2C2C2E）的对比度达到 4.5:1；本来就够亮的原样返回
     static func darkModeVariant(of color: UIColor) -> UIColor {
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
         guard color.getRed(&r, green: &g, blue: &b, alpha: &a) else { return color }
-        let surface = luminance(0x23 / 255, 0x22 / 255, 0x1F / 255)
+        let surface = luminance(0x2C / 255, 0x2C / 255, 0x2E / 255)
         var t: CGFloat = 0
         while t < 0.9 {
             let (mr, mg, mb) = (r + (1 - r) * t, g + (1 - g) * t, b + (1 - b) * t)
