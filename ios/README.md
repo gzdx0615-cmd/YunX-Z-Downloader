@@ -7,7 +7,7 @@
 # 云析 YunX-Z · iOS / iPadOS
 
 <p>
-<img alt="version" src="https://img.shields.io/badge/version-2.0.1%20(3)-3B54C8"> <img alt="platform" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-000000"> <img alt="swift" src="https://img.shields.io/badge/SwiftUI-%40Observable-6C4BC4"> <img alt="license" src="https://img.shields.io/badge/license-AGPL--3.0-2E7D4F">
+<img alt="version" src="https://img.shields.io/badge/version-2.0.1%20(4)-3B54C8"> <img alt="platform" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-000000"> <img alt="swift" src="https://img.shields.io/badge/SwiftUI-%40Observable-6C4BC4"> <img alt="license" src="https://img.shields.io/badge/license-AGPL--3.0-2E7D4F">
 </p>
 
 **粘贴一个链接，剩下的交给云析。**
@@ -53,7 +53,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 版本 | `2.0.1`（build `3`） |
+| 版本 | `2.0.1`（build `4`） |
 | Bundle ID | `com.yunxz.ios` |
 | 系统要求 | iOS / iPadOS 17.0+ |
 | 设备 | iPhone 与 iPad 通用 |
@@ -74,7 +74,7 @@
 | 网页媒体解析 | ✅ | `og:video`、`twitter:player:stream`、`<video src>`、`<source src>`、内嵌 JSON 里的媒体地址 |
 | 真实下载 | ✅ | `URLSessionDownloadTask` 传输，落盘 `Documents/Downloads` |
 | 暂停 / 续传 | ✅ | `cancel(byProducingResumeData:)`，拿不到续传数据时退化为重下 |
-| 并发控制 | ✅ | 队列上限 2 个同时下载，其余排队 |
+| 并发控制 | ✅ | 默认 3 个同时下载，设置里可调 1–5，其余排队 |
 | 进度真实性 | ✅ | 进度来自 `didWriteData` 的真实字节数，不靠定时器假装 |
 | 存入相册 | ✅ | 视频/图片下载完成后经 `PHPhotoLibrary`（仅「添加」权限）写入 |
 | 「文件」App 可见 | ✅ | `UIFileSharingEnabled` + `LSSupportsOpeningDocumentsInPlace` |
@@ -448,6 +448,17 @@ https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altsto
 
 推荐 Sideloadly：把 IPA 拖进去，填自己的 Apple ID，它会自动重签并安装。免费账号签名 **7 天**有效，到期需重签。
 
+> **自签报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!` / 安装报 `MissingBundleExecutable`？**
+> 这是 `ios-v2.0.0` 的包缺少 `CFBundleExecutable` 导致的，换用 **v2.0.1 及以上**即可。校验手上的 IPA：
+>
+> ```bash
+> unzip -p YunX-Z-iOS-ios-v2.0.1.ipa Payload/YunXZ.app/Info.plist \
+>   | plutil -extract CFBundleExecutable raw -o -
+> # 应输出 YunXZ
+> ```
+>
+> 发版流水线现在会在打包后运行 `scripts/validate-ipa.sh`，字段缺失或没展开就直接失败，不会再放出这种包。
+
 ### 方式三：自己编译
 
 见下一节。
@@ -550,22 +561,22 @@ shasum -a 256 YunX-Z-iOS-ios-v2.0.1.ipa
 - 不内置任何平台的破解逻辑：抖音、小红书、B 站分享页、多数网盘分享链接无法解析。
 - 磁力 / BT 只在目录里占位，没有实现。
 - 仅简体中文；未做本地化。
-- 后台下载未开启 `URLSession` background session：切到后台过久，下载可能被系统暂停（回来可续传）。
+- 后台下载已接入 `URLSession` background session：普通文件切后台由系统续传；m3u8 与分轨视频仍需留在前台。
 
 **后续可能做**
 
 - 各平台分享页的「短链展开 + 页面内媒体兜底」增强；
 - background session 与「下载完成」本地通知；
-- 音频码率可选（当前固定 AAC 高质量）；
+- 音频码率已可选（128 / 192 / 320 kbps，LAME 真 MP3）；
 - 解析记录按平台分组、批量重下。
 
 ---
 
 ## 18. 版本与历史说明
 
-本目录当前版本为 **`2.0.1`（build 3）**：
+本目录当前版本为 **`2.0.1`（build 4）**：
 
-- 版本号 `2.0.1`（build `3`）对应 IPA 里真实的 `CFBundleShortVersionString` / `CFBundleVersion`，与安装后「我的 › 关于」里显示的一致；
+- 版本号 `2.0.1`（build `4`）对应 IPA 里真实的 `CFBundleShortVersionString` / `CFBundleVersion`，与安装后「我的 › 关于」里显示的一致；
 - 早前的 iOS 迭代提交已在仓库历史中合并为一次提交，旧的 `ios-v1.0.0` / `ios-v1.0.1` 标签与发布记录已移除；
 - 当前 iOS 发布线：`ios-v2.0.0`（首个内核版）与 `ios-v2.0.1`（补齐分享扩展与 Live Activity，当前最新）。
 

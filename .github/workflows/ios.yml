@@ -72,6 +72,8 @@ jobs:
           mkdir -p Payload
           cp -R "$APP" Payload/
           zip -qry "YunX-Z-iOS-$TAG.ipa" Payload
+          # 防止再次产出「自签时报 MissingBundleExecutable」的包（ios-v2.0.0 就栽在这里）
+          bash scripts/validate-ipa.sh "YunX-Z-iOS-$TAG.ipa"
           shasum -a 256 "YunX-Z-iOS-$TAG.ipa" | tee SHA256SUMS.txt
           ls -lh "YunX-Z-iOS-$TAG.ipa"
 

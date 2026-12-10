@@ -350,7 +350,7 @@ private fun FactChip(text: String) {
 private fun GitHubCard() {
     Card(
         onClick = {
-            DesktopActions.openUrl("https://github.com/gzdx0615-cmd/YunX-mod-macOS")
+            DesktopActions.openUrl("https://github.com/gzdx0615-cmd/YunX-Z-Downloader")
         },
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
@@ -385,7 +385,7 @@ private fun GitHubCard() {
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "github.com/gzdx0615-cmd/YunX-mod-macOS",
+                    text = "github.com/gzdx0615-cmd/YunX-Z-Downloader",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -595,7 +595,7 @@ private fun TermsPage() {
             icon = Icons.Outlined.Code,
             title = "开源协议",
             paragraphs = listOf(
-                "本项目基于 GNU AGPL-3.0 协议开源，源码公开于 github.com/gzdx0615-cmd/YunX-mod-macOS。"
+                "本项目基于 GNU AGPL-3.0 协议开源，源码公开于 github.com/gzdx0615-cmd/YunX-Z-Downloader。"
             )
         )
 

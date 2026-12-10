@@ -1,4 +1,0 @@
-module CloudnKit {
-    header "/Users/mumu/WorkBuddy/2026-12-10-13-44-19/YunX-Z-Downloader/ios/CloudnKit/.build/x86_64-apple-macosx/debug/CloudnKit.build/CloudnKit-Swift.h"
-    requires objc
-}

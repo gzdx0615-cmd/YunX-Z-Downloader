@@ -10,12 +10,12 @@
       "versions": [
         {
           "version": "2.0.1",
-          "buildVersion": "3",
-          "date": "2026-12-10T02:31:03Z",
+          "buildVersion": "4",
+          "date": "2026-12-10T03:23:31Z",
           "localizedDescription": "沿用 Cloudn 内核（平台适配器 / 隐藏浏览器 / HLS 合并 / 登录态 / 网盘）；X 优先用云析原解析方式再回落。新增 LAME 真 MP3 编码。界面按 Apple HIG 重做，新增分享扩展与 Live Activity。",
           "downloadURL": "https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/download/ios-v2.0.1/YunX-Z-iOS-ios-v2.0.1.ipa",
-          "size": 9183049,
-          "sha256": "69326cafb0bd8be156c41d44043be3a53540728b30d63654fb8f84efa524af28",
+          "size": 9183193,
+          "sha256": "a0709ca0a8d5d4fb4fc3d3d4248b41a3abb08ef5f49adc421082cba9c8583cd8",
           "minOSVersion": "17.0"
         }
       ]

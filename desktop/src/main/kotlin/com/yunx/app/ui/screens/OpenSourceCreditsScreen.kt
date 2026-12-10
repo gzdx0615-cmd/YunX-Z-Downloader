@@ -32,7 +32,7 @@ fun OpenSourceCreditsScreen(onBack: () -> Unit) {
             SourceCredit("CYQawa · YunX", "原始 Android 项目", "https://github.com/CYQawa/YunX")
             SourceCredit("tidain · YunX-Desktop", "Windows 桌面实现与功能来源", "https://github.com/tidain/YunX-Desktop")
             SourceCredit("QYss777 · YunX-macOS", "macOS 移植基础", "https://github.com/QYss777/YunX-macOS")
-            SourceCredit("gzdx0615-cmd · YunX-Z", "桌面功能补齐与 macOS 深度适配，新增 X 解析，持续维护与版本发布", "https://github.com/gzdx0615-cmd/YunX-mod-macOS")
+            SourceCredit("gzdx0615-cmd · YunX-Z", "桌面功能补齐与 macOS 深度适配，新增 X 解析，持续维护与版本发布", "https://github.com/gzdx0615-cmd/YunX-Z-Downloader")
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("版权与 GNU AGPL-3.0", style = MaterialTheme.typography.titleMedium)
@@ -40,7 +40,7 @@ fun OpenSourceCreditsScreen(onBack: () -> Unit) {
                         "Windows 来源版权声明：Copyright (C) 2026 tidain。其他来源以原仓库声明为准。\n" +
                         "本分支及其修改遵循 GNU AGPL-3.0，完整对应源码可通过上方仓库获取。")
                     Text("本软件按现状提供，不作任何担保。使用与分发权利、义务及免责范围以完整许可证为准。")
-                    TextButton(onClick = { DesktopActions.openUrl("https://github.com/gzdx0615-cmd/YunX-mod-macOS/blob/main/LICENSE") }) {
+                    TextButton(onClick = { DesktopActions.openUrl("https://github.com/gzdx0615-cmd/YunX-Z-Downloader/blob/main/LICENSE") }) {
                         Text("查看完整 AGPL-3.0 许可证")
                     }
                 }

@@ -58,20 +58,23 @@ YunX-Z 是一款持续完善的 macOS 下载工具，由 [gzdx0615-cmd](https://
 
 <img src="ios/docs/images/hero.png" alt="云析 YunX-Z · iOS / iPadOS" width="100%">
 
-粘贴一个链接，剩下的交给云析：**解析直链、真实下载、存入相册与「文件」、随时打开**。界面用 SwiftUI 按 [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) 从零实现，组件全部真实可交互，没有用静态图片伪造效果。
+粘贴一个链接，剩下的交给云析：**解析直链、真实下载、存入相册与「文件」、随时打开**。
+
+这套 iOS 端是拿来**练手**的：用真实项目测试 skill、给自己换一套喜欢的界面（SwiftUI，按 [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) 制作），并加入自己会用到的**保存为音频（真 MP3）**功能。解析与下载内核来自开源项目 [**Cloudn**](https://github.com/mengangs/Cloudn)（AGPL-3.0，作者 mengangs），并非本项目从零自研。
 
 | 项 | 值 |
 | --- | --- |
-| 版本 | **2.0.0 (build 1)**，iOS / iPadOS 端 2.0 内核版（完整解析引擎） |
+| 版本 | **2.0.1 (build 3)** |
+| 内核来源 | [Cloudn](https://github.com/mengangs/Cloudn) · AGPL-3.0 · 作者 mengangs |
 | 系统要求 | iOS / iPadOS **17.0+**，同一个 IPA 同时适配 iPhone 与 iPad |
 | 界面框架 | SwiftUI + Observation，无第三方依赖 |
 | 平台覆盖 | 47 视频 + 18 网盘 + 3 工具，共 **68** 个平台 |
 | 包信息 | `com.yunxz.ios` · arm64 · `UIDeviceFamily = 1,2` · 未签名 IPA |
 | 分发方式 | 自签侧载（AltStore / SideStore / Sideloadly / TrollStore） |
 
-### 2.0 内核版：这一版能做什么
+### 能做什么
 
-2.0 把解析与下载内核整个换成 Cloudn 的完整实现，界面仍按 Apple HIG 用 SwiftUI 制作：
+基于 Cloudn 的解析内核，界面按 Apple HIG 用 SwiftUI 重做，并加入自用音频功能：
 
 - **完整解析内核**：内置 CloudnKit，59 个平台专用适配器 + 隐藏 WebView/JS 嗅探；X/Twitter 优先走云析原有 syndication 接口，失败自动回落。
 - **HLS / m3u8**：master playlist、分片并发下载、AES-128 解密、TS 重封装 MP4。
@@ -104,19 +107,18 @@ https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altsto
 
 | 文档 | 内容 |
 | --- | --- |
-| [`ios/README.md`](ios/README.md) | iOS 端完整说明：能力矩阵、链路、存储位置、平台清单、设计 token、构建与发版 |
-| [`ios/docs/ARCHITECTURE.md`](ios/docs/ARCHITECTURE.md) | 技术架构、数据流、状态管理、已踩过的坑 |
-| [`ios/docs/DESIGN_REVIEW.md`](ios/docs/DESIGN_REVIEW.md) | HIG 审查报告，含实测对比度与逐条修复记录 |
+| [`ios/README.md`](ios/README.md) | iOS 端完整说明：能力矩阵、解析链路、存储位置、平台清单、设计 token、构建与发版 |
+| [`ios/docs/HIG_REVIEW_2.0.md`](ios/docs/HIG_REVIEW_2.0.md) | Apple HIG 审查报告，含逐条改进与平台规范取舍 |
 
 ### 发版
 
 IPA 由 [iOS 打包工作流](.github/workflows/ios.yml)在 GitHub 的 macOS runner 上编译，标签用 `ios-v*` 前缀，与 macOS 的 `v*` 版本线互不影响；标签必须严格等于 `ios-v` + `MARKETING_VERSION`，否则第一步即报错退出。
 
 ```bash
-git tag ios-v2.0.0 && git push origin ios-v2.0.0
+git tag ios-v2.0.1 && git push origin ios-v2.0.1
 ```
 
-产物：`YunX-Z-iOS-ios-v2.0.0.ipa` + `SHA256SUMS.txt` + `altstore.json`（同步到 `main:ios/altstore.json` 供 AltStore 长期引用）。
+产物：`YunX-Z-iOS-ios-v2.0.1.ipa` + `SHA256SUMS.txt` + `altstore.json`（同步到 `main:ios/altstore.json` 供 AltStore 长期引用）。
 
 ## 构建
 

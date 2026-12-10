@@ -19,7 +19,7 @@
 - 构建源码：`48caf53fc3decbfe47478072365963be7785b9eb`。该提交随已发布版本标签保留，用于对应安装包的实际构建来源。
 - [macOS 原生构建](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/actions/runs/46335645485)：Apple Silicon 与 Intel 各 104 项测试，103 通过、0 失败、1 项可选线上测试跳过。Mac 钥匙串兼容与往返测试已执行。
 - 两种架构均完成 DMG / PKG 打包；打包应用连续启动检查通过，启动截图已核对。
-- [发布文件](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/v1.3.5-beta1)：两种架构安装包、启动截图与 SHA256SUMS；六项文件摘要与 GitHub 发布资产摘要一致。
+- [发布文件](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/v1.3.6-beta1)：两种架构安装包、启动截图与 SHA256SUMS；六项文件摘要与 GitHub 发布资产摘要一致。
 - X 公开帖子解析与 MP4 CDN 数据读取经独立线上测试通过；离线用例覆盖链接识别、媒体选择、清晰度、图集、错误响应和 Cookie 隔离。
 
 ## 自动化覆盖
