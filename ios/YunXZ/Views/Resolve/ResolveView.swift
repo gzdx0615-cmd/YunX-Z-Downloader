@@ -470,7 +470,7 @@ struct ResolveView: View {
         let active = app.downloads.activeCount
         let done = app.downloads.items.filter { $0.status == .completed }.count
         return VStack(alignment: .leading, spacing: Space.lg) {
-            PageHeading(eyebrow: "YunX · 解析工作台", title: "把链接交给云析",
+            PageHeading(eyebrow: "云析 · 解析工作台", title: "把链接交给云析",
                         subtitle: "网盘分享、短视频、GitHub、磁力 — 粘贴即可")
             HStack(spacing: 0) {
                 MetricBlock(value: "\(active)", label: "进行中", tint: active > 0 ? Color.statusActive : nil)

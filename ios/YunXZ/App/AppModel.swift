@@ -5,7 +5,7 @@ import Observation
 import SwiftUI
 import UIKit
 
-enum AppTab: Hashable { case resolve, downloads, me }
+enum AppTab: Hashable, CaseIterable { case resolve, downloads, me, tools }
 
 struct Toast: Identifiable, Equatable {
     let id = UUID()

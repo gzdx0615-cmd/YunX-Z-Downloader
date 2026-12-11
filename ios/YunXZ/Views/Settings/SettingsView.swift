@@ -165,16 +165,10 @@ struct SettingsView: View {
                         .disabled(cacheCleared)
                     }
 
-                    Section {
+                    Section("关于云析") {
                         NavigationLink("关于云析") { AboutView() }
-                        NavigationLink("开源许可") { LicenseView() }
-                        Link(destination: URL(string: "https://github.com/gzdx0615-cmd/YunX-Z-Downloader/blob/main/ios/PRIVACY.md")!) {
-                            HStack {
-                                Text("隐私政策").foregroundStyle(Color.ink)
-                                Spacer()
-                                IconView(.share, size: 14).foregroundStyle(Color.ink3)
-                            }
-                        }
+                        NavigationLink("隐私政策") { PrivacyView() }
+                        NavigationLink("开源许可与致谢") { LicenseView() }
                     }
             }
             .listRowBackground(Color.surface)
@@ -347,7 +341,7 @@ struct UpdateSheet: View {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(AppModel.currentVersion).font(.cardTitle).foregroundStyle(Color.ink3)
                 IconView(.chevronRight, size: 14).foregroundStyle(Color.ink3)
-                Text(release.tag).font(.pageTitle).foregroundStyle(Color.ink)
+                Text(release.tag).font(.title2.weight(.bold)).foregroundStyle(Color.ink)
                 if release.isPrerelease {
                     Text("预发布")
                         .font(.caption.weight(.semibold))
@@ -378,8 +372,8 @@ struct UpdateSheet: View {
     }
 
     private func downloadFromGitHub() {
-        let name = URL(string: release.ipaURL)?.lastPathComponent ?? "Cloudn.ipa"
-        app.downloadGitHubFile(url: release.ipaURL, name: name.isEmpty ? "Cloudn.ipa" : name, size: release.ipaSize > 0 ? release.ipaSize : -1)
+        let name = URL(string: release.ipaURL)?.lastPathComponent ?? "YunX-Z.ipa"
+        app.downloadGitHubFile(url: release.ipaURL, name: name.isEmpty ? "YunX-Z.ipa" : name, size: release.ipaSize > 0 ? release.ipaSize : -1)
         app.selectedTab = .downloads
         dismiss()
     }
@@ -412,13 +406,12 @@ struct AboutView: View {
                 VStack(spacing: 12) {
                     Image("Logo")
                         .resizable()
-                        .frame(width: 96, height: 96)
+                        .frame(width: 84, height: 84)
                         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                        .overlay { RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Color.hairline, lineWidth: 1) }
-                    Text("云析 YunX-Z").font(.pageTitle).foregroundStyle(Color.ink)
+                    Text("云析 YunX-Z").font(.title3.weight(.semibold)).foregroundStyle(Color.ink)
                     Text("版本 \(version)").font(.figures).foregroundStyle(Color.ink3)
-                    Text("粘贴分享链接，浏览并高速下载网盘文件与短视频。")
-                        .font(.subheadline)
+                    Text("一套按 Apple HIG 用 SwiftUI 重做界面的个人练手项目：解析与下载内核来自 Cloudn，另加入自用的真 MP3 保存。")
+                        .font(.footnote)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(Color.ink2)
                 }
@@ -449,42 +442,53 @@ struct AboutView: View {
 struct LicenseView: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("云析 以 GNU Affero General Public License v3.0（AGPL-3.0）发布。")
-                    .font(.cardTitle)
-                    .foregroundStyle(Color.ink)
-                Text("""
-                iOS 端的解析与下载内核（CloudnKit）、界面与功能实现源自开源项目 Cloudn\
-                （https://github.com/mengangs/Cloudn，AGPL-3.0），作者 mengangs。\
-                云析 iOS 是在它基础上按个人喜好重做界面、并加入自用音频保存功能的练手项目；\
-                依照 AGPL-3.0，完整源代码同样以 AGPL-3.0 开放。
+            VStack(alignment: .leading, spacing: Space.lg) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("开源许可与致谢")
+                        .font(.title3.weight(.semibold)).foregroundStyle(Color.ink)
+                    Text("云析 YunX-Z 以 GNU AGPL v3.0 开放源代码。下面是本项目所用开源组件与上游致谢。")
+                        .font(.footnote).foregroundStyle(Color.ink2)
+                }
 
-                部分网盘与视频平台的协议实现还参考了开源项目 YunX（https://github.com/CYQawa/YunX，AGPL-3.0）。
+                VStack(alignment: .leading, spacing: 6) {
+                    Label("本项目许可证", glyph: .doc)
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
+                    Text("GNU Affero General Public License v3.0（AGPL-3.0）。完整条款见 gnu.org/licenses/agpl-3.0.html。")
+                        .font(.footnote).foregroundStyle(Color.ink2)
+                }
+                .card(padding: Space.md)
 
-                其他视频平台的解析分别参考了：ParseHub（https://github.com/z-mio/ParseHub，MIT License，Copyright (c) 2024 梓澪）、\
-                parse-video（https://github.com/wujunwei928/parse-video，MIT License，Copyright (c) 2022 wujunwei928）、\
-                yt-dlp（https://github.com/yt-dlp/yt-dlp，Unlicense / 公有领域）。\
-                YouTube 签名求解脚本取自 yt-dlp-ejs（Unlicense），其中打包了 meriyah（ISC License）与 astring（MIT License）。
+                VStack(alignment: .leading, spacing: Space.md) {
+                    Text("上游与依赖致谢").font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
+                    credit("解析与下载内核", "CloudnKit 源自开源项目 Cloudn（github.com/mengangs/Cloudn，AGPL-3.0，作者 mengangs）。云析在其基础上重做界面并加入自用音频保存功能。")
+                    credit("网盘 / 视频协议", "部分实现参考 YunX（github.com/CYQawa/YunX，AGPL-3.0）。")
+                    credit("视频解析", "ParseHub（MIT，© 2024 梓澪）、parse-video（MIT，© 2022 wujunwei928）、yt-dlp（Unlicense / 公有领域）。")
+                    credit("YouTube 签名", "yt-dlp-ejs（Unlicense），内含 meriyah（ISC）与 astring（MIT）。")
+                    credit("平台图标", "改绘自 Arcticons（CC BY-SA 4.0）；部分实心图标取自 Simple Icons（CC0 1.0）。各平台名称与标识归其所有者所有。")
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .card(padding: Space.md)
 
-                平台图标改绘自 Arcticons（https://github.com/Arcticons-Team/Arcticons，CC BY-SA 4.0），\
-                115、光鸭云盘、蓝奏云、蓝奏云优享版、AcFun 及后来新增平台的图标为本项目按同一规格绘制，同样以 CC BY-SA 4.0 提供。\
-                实心平台图标中，百度、哔哩哔哩、抖音、快手、微博、小红书、Pixiv、GitHub 取自 Simple Icons（https://simpleicons.org，CC0 1.0），\
-                其余由本项目在上述线性图标基础上绘制（CC BY-SA 4.0）；\
-                各平台名称与标识归其所有者，仅用于标明来源。
-
-                标题字体为思源宋体（Noto Serif SC，SIL Open Font License 1.1）的子集，许可文本随应用一同分发。
-
-                本程序不提供任何担保。详见源代码仓库中的 LICENSE 文件或 https://www.gnu.org/licenses/agpl-3.0.html。
-                """)
-                .font(.callout)
-                .foregroundStyle(Color.ink2)
-                .textSelection(.enabled)
+                Text("本程序按「原样」提供，不提供任何担保。")
+                    .font(.caption).foregroundStyle(Color.ink3)
             }
-            .padding()
+            .padding(.horizontal, Space.lg)
+            .padding(.vertical, Space.md)
+            .readableWidth()
         }
+        .scrollContentBackground(.hidden)
         .background(Color.paper)
-        .navigationTitle("开源许可")
+        .navigationTitle("开源许可与致谢")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func credit(_ title: String, _ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).font(.footnote.weight(.semibold)).foregroundStyle(Color.clayInk)
+            Text(text).font(.caption).foregroundStyle(Color.ink2)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .textSelection(.enabled)
     }
 }
 

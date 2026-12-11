@@ -62,7 +62,9 @@ struct RootView: View {
     }
 }
 
-/// 三个标签页。iOS 18 起用可切换成侧栏的标签栏：iPad 上能展开成侧栏，iPhone 上和原来一样；iOS 17 保持原样
+/// 四个标签页的悬浮胶囊导航。
+/// 依据 Apple HIG：液态玻璃只用于浮动功能层（这里是标签栏），内容层仍用标准材质。
+/// 隐藏系统 TabView 原生栏，改用一个悬浮在底部的磨砂胶囊；选中态是可读的浅靛蓝胶囊 + 文字 + 图标，不只靠颜色。
 struct AppTabView<Resolve: View, Me: View>: View {
     @ViewBuilder var resolve: Resolve
     @ViewBuilder var me: Me
@@ -70,34 +72,108 @@ struct AppTabView<Resolve: View, Me: View>: View {
 
     var body: some View {
         let selection = Bindable(model).selectedTab
-        if #available(iOS 18.0, *) {
-            TabView(selection: selection) {
-                Tab(value: AppTab.resolve) { resolve } label: { resolveLabel }
-                Tab(value: AppTab.downloads) { DownloadsView() } label: { downloadsLabel }
-                    .badge(model.downloads.activeCount)
-                Tab(value: AppTab.me) { me } label: { meLabel }
-            }
-            .tabViewStyle(.sidebarAdaptable)
-        } else {
+        ZStack(alignment: .bottom) {
             TabView(selection: selection) {
                 resolve
                     .tabItem { resolveLabel }
                     .tag(AppTab.resolve)
                 DownloadsView()
                     .tabItem { downloadsLabel }
-                    .badge(model.downloads.activeCount)
                     .tag(AppTab.downloads)
                 me
                     .tabItem { meLabel }
                     .tag(AppTab.me)
+                ToolsView()
+                    .tabItem { toolsLabel }
+                    .tag(AppTab.tools)
             }
+            .toolbar(.hidden, for: .tabBar)
+            // 给悬浮胶囊留出空间：内容区整体上移，悬浮栏正好落在这段留白里，不遮挡输入框与工具栏
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                Color.clear.frame(height: 76)
+            }
+
+            FloatingTabBar(selection: selection)
+                .padding(.horizontal, Space.xl)
+                .padding(.bottom, Space.md)
         }
     }
 
-    /// tab-bars.md › Best practices：单字标签 + SF Symbols 填充变体，随动态字号与深浅色自动适配
+    /// tab-bars.md › Best practices：单字标签 + SF Symbols，随动态字号与深浅色自动适配
     private var resolveLabel: some View { Label("解析", systemImage: "link") }
     private var downloadsLabel: some View { Label("下载", systemImage: "tray.and.arrow.down.fill") }
     private var meLabel: some View { Label("我的", systemImage: "person.crop.circle.fill") }
+    private var toolsLabel: some View { Label("工具", systemImage: "square.grid.2x2.fill") }
+}
+
+/// 悬浮磨砂胶囊标签栏：四等分，选中态浅靛蓝胶囊 + 加粗文字 + 填充图标；
+/// 下载标签带进行中数量的角标。符合 liquid-glass.md › The two layers（玻璃只用于浮动层）。
+private struct FloatingTabBar: View {
+    @Binding var selection: AppTab
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private struct Item {
+        let tab: AppTab
+        let title: String
+        let icon: String
+    }
+    private let items: [Item] = [
+        .init(tab: .resolve, title: "解析", icon: "link"),
+        .init(tab: .downloads, title: "下载", icon: "tray.and.arrow.down.fill"),
+        .init(tab: .me, title: "我的", icon: "person.crop.circle.fill"),
+        .init(tab: .tools, title: "工具", icon: "square.grid.2x2.fill"),
+    ]
+
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(items, id: \.tab) { item in
+                button(for: item)
+            }
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 7)
+        .background(.ultraThinMaterial, in: Capsule(style: .continuous))
+        .overlay {
+            Capsule(style: .continuous)
+                .strokeBorder(Color.hairline.opacity(0.5), lineWidth: 0.5)
+        }
+        .shadow(color: Color.panelShadow, radius: 18, y: 8)
+        .accessibilityLabel("主导航")
+    }
+
+    @ViewBuilder
+    private func button(for item: Item) -> some View {
+        let on = selection == item.tab
+        Button {
+            withAnimation(Motion.quick) { selection = item.tab }
+        } label: {
+            VStack(spacing: 3) {
+                ZStack(alignment: .topTrailing) {
+                    Image(systemName: item.icon)
+                        .font(.system(size: typeSize.isAccessibilitySize ? 19 : 20, weight: on ? .semibold : .regular))
+                        .frame(width: 26, height: 26)
+                    if item.tab == .downloads, model.downloads.activeCount > 0 {
+                        Text("\(model.downloads.activeCount)")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(Color.onInk)
+                            .padding(.horizontal, 4).padding(.vertical, 1)
+                            .background(Color.statusFailed, in: Capsule())
+                            .offset(x: 8, y: -5)
+                    }
+                }
+                Text(item.title)
+                    .font(.caption2.weight(on ? .semibold : .medium))
+            }
+            .foregroundStyle(on ? Color.accentColor : Color.ink2)
+            .frame(maxWidth: .infinity, minHeight: 46)
+            .contentShape(Rectangle())
+            .background(on ? Color.accentColor.opacity(0.12), in: Capsule(style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(item.title)
+        .accessibilityAddTraits(on ? [.isSelected] : [])
+    }
 }
 
 /// 首次启动的使用须知
@@ -110,12 +186,18 @@ struct NoticeSheet: View {
             VStack(alignment: .leading, spacing: Space.xl) {
                 Image("Logo")
                     .resizable()
-                    .frame(width: 72, height: 72)
-                    .clipShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
-                    .overlay { RoundedRectangle(cornerRadius: Radius.card, style: .continuous).strokeBorder(Color.hairline.opacity(0.6), lineWidth: 0.5) }
+                    .frame(width: 60, height: 60)
+                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                     .shadow(color: Color.panelShadow, radius: 8, y: 3)
-                    .padding(.top, 40)
-                PageHeading(eyebrow: "欢迎使用云析", title: "使用前请了解", subtitle: "几件事先说清楚，用起来更安心")
+                    .padding(.top, 28)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("云析 YUNX-Z")
+                        .font(.eyebrow).foregroundStyle(Color.accentColor).kerning(1)
+                    Text("使用前请了解")
+                        .font(.title3.weight(.semibold)).foregroundStyle(Color.ink)
+                    Text("几件事先说清楚，用起来更安心")
+                        .font(.footnote).foregroundStyle(Color.ink2)
+                }
 
                 VStack(alignment: .leading, spacing: 0) {
                     NoticeRow(icon: .bolt, tint: .statusActive, title: "能做什么", text: "粘贴网盘分享、短视频或 GitHub 链接，浏览内容并直接下载。")

@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云析 YunX-Z · UI Showcase</title>
+<style>
+:root{
+  --bg:#EEF1F6; --surface:#FFFFFF; --soft:#F6F8FC; --sunk:#EDF1F7;
+  --ink:#141922; --ink2:#4B5563; --ink3:#737E8D; --line:#E2E7EF;
+  --accent:#2C5FCC; --accent-d:#1F4FAE; --accent-soft:#E9EFFB;
+  --teal:#12806F; --teal-soft:#E4F4F0; --amber:#8A5200; --amber-soft:#FBF0DD;
+  --red:#C0392B; --red-soft:#FBE9E7;
+  --radius:18px; --shadow:0 8px 28px rgba(20,30,55,.09);
+  --glass:rgba(255,255,255,.72);
+  --on-accent:#FFFFFF; /* 强调色上的文字 */
+}
+html[data-theme="dark"]{
+  --bg:#0E1116; --surface:#1A1F27; --soft:#141920; --sunk:#232A34;
+  --ink:#F2F5FA; --ink2:#B9C2CE; --ink3:#8791A0; --line:#2B333F;
+  --accent:#6E9BF0; --accent-d:#8FB2F5; --accent-soft:#1C2B46;
+  --teal:#3FC6A6; --teal-soft:#12332C; --amber:#E8AE55; --amber-soft:#3A2C14;
+  --red:#F0756A; --red-soft:#3C1D1B;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --glass:rgba(26,31,39,.72);
+  --on-accent:#0E1116; /* 强调色上的文字：深字/浅蓝 = 6.85:1 */
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;font-size:14px;line-height:1.5;transition:background .25s,color .25s}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:flex;flex-direction:column;height:100vh}
+
+/* 顶栏 */
+.topbar{height:56px;flex:none;display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);position:relative;z-index:20}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;letter-spacing:-.2px;white-space:nowrap}
+.mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(145deg,#3A6FD8,#244FA8);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(36,79,168,.28);flex:none}
+.mark svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumb{color:var(--ink3);font-size:12.5px;white-space:nowrap}
+.spacer{flex:1}
+.seg-top{display:flex;background:var(--sunk);border-radius:10px;padding:3px;gap:2px}
+.seg-top button{border:0;background:transparent;padding:6px 13px;border-radius:8px;font-size:12px;font-weight:650;color:var(--ink2);white-space:nowrap}
+.seg-top button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(20,30,55,.12)}
+.iconbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;flex:none}
+.iconbtn:hover{background:var(--sunk)}
+.iconbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 主体 */
+.main{flex:1;display:flex;min-height:0}
+.side{width:230px;flex:none;border-right:1px solid var(--line);padding:18px 12px;overflow:auto;background:var(--surface)}
+.side h4{font-size:10.5px;letter-spacing:.14em;color:var(--ink3);font-weight:750;text-transform:uppercase;margin:16px 10px 8px}
+.side h4:first-child{margin-top:2px}
+.nav-item{width:100%;text-align:left;border:0;background:transparent;padding:9px 11px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink2)}
+.nav-item svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav-item:hover{background:var(--soft)}
+.nav-item.on{background:var(--accent-soft);color:var(--accent)}
+.kbd{margin-left:auto;font-size:10px;color:var(--ink3);border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--surface)}
+.content{flex:1;overflow:auto;padding:24px 30px 60px}
+.page{display:none;animation:fade .22s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sec-head h2{font-size:18px;font-weight:730;letter-spacing:-.3px}
+.sec-head .pill{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+.sec-desc{color:var(--ink2);font-size:12.5px;margin:6px 0 20px;max-width:760px}
+.grid{display:grid;gap:14px}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.block h3{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:12px;letter-spacing:.2px}
+.note{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:10px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:var(--sunk);padding:1px 5px;border-radius:5px;color:var(--accent)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent) 0%,#1F4FAE 100%);border-radius:24px;padding:34px 38px;color:#fff;margin-bottom:22px;box-shadow:0 18px 44px rgba(31,79,174,.28)}
+.hero:before{content:"";position:absolute;right:-60px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 68%)}
+.hero:after{content:"";position:absolute;right:120px;bottom:-140px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(156,192,255,.3),transparent 70%)}
+.hero-in{position:relative;z-index:1;max-width:660px}
+.hero .eyebrow{font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:30px;font-weight:760;letter-spacing:-.7px;line-height:1.2;margin:10px 0 12px}
+.hero p{font-size:13.5px;line-height:1.7;opacity:.94;max-width:560px}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}
+.hero-stats div b{display:block;font-size:22px;font-weight:760;letter-spacing:-.5px}
+.hero-stats div span{font-size:11px;opacity:.82}
+.hero-badge{position:absolute;right:34px;top:34px;z-index:1;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:8px 13px;border-radius:999px;font-size:11.5px;font-weight:650;backdrop-filter:blur(8px)}
+
+/* 色彩 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.sw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);text-align:left;padding:0}
+.sw .chip{height:58px}
+.sw .meta{padding:9px 10px}
+.sw .meta b{display:block;font-size:11.5px}
+.sw .meta span{font-size:10.5px;color:var(--ink3);font-family:ui-monospace,monospace}
+.contrast{margin-top:14px;font-size:11.5px;color:var(--ink2);line-height:1.9}
+.contrast .ok{color:var(--teal);font-weight:700}
+
+/* 字体 */
+.type-row{display:flex;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.type-row:last-child{border:0}
+.type-row .tag{width:120px;flex:none;font-size:10.5px;color:var(--ink3);font-family:ui-monospace,monospace}
+.type-sample{font-weight:650;letter-spacing:-.3px}
+
+/* 图标 */
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.ic{border:1px solid var(--line);border-radius:13px;background:var(--soft);padding:14px 6px 10px;text-align:center;cursor:pointer;transition:transform .15s,background .15s}
+.ic:hover{transform:translateY(-2px);background:var(--accent-soft)}
+.ic svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic span{display:block;font-size:10px;color:var(--ink3);margin-top:8px}
+
+/* 按钮 */
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:11px;padding:10px 16px;font-size:13px;font-weight:650;display:inline-flex;align-items:center;gap:7px;transition:transform .12s,box-shadow .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn.pri{background:var(--accent);color:var(--on-accent);box-shadow:0 4px 12px rgba(44,95,204,.26)}
+.btn.sec{background:var(--surface);border:1px solid var(--line)}
+.btn.gho{background:transparent;color:var(--accent)}
+.btn.dan{background:var(--red-soft);color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* 输入 / 开关 / 分段 */
+.field{display:flex;align-items:center;gap:9px;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--soft);padding:0 12px;margin-bottom:10px}
+.field svg{width:16px;height:16px;stroke:var(--ink3);fill:none;stroke-width:1.8;stroke-linecap:round}
+.field input{border:0;background:transparent;outline:0;flex:1;color:var(--ink);font-size:13px;min-width:0}
+.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.toggle{width:44px;height:27px;border-radius:14px;border:0;background:var(--sunk);position:relative;transition:background .2s;flex:none}
+.toggle:after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:left .2s}
+.toggle[aria-checked="true"]{background:var(--accent)}
+.toggle[aria-checked="true"]:after{left:20px}
+.setrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.setrow:last-child{border:0}
+.setrow .t{flex:1;font-size:13px}
+.seg{display:inline-flex;background:var(--sunk);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:650;color:var(--ink2)}
+.seg button.on{background:var(--surface);box-shadow:0 1px 4px rgba(20,30,55,.12);color:var(--ink)}
+
+/* 卡片 / 列表 */
+.mini-card{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.tile{width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.tile svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mini-card .t{flex:1;min-width:0}
+.mini-card .t b{display:block;font-size:12.5px}
+.mini-card .t span{font-size:10.5px;color:var(--ink3)}
+.badge{font-size:10px;font-weight:750;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:var(--teal-soft);color:var(--teal)}
+.badge.wait{background:var(--amber-soft);color:var(--amber)}
+.badge.err{background:var(--red-soft);color:var(--red)}
+
+/* 菜单 */
+.menu-wrap{position:relative;display:inline-block}
+.menu{position:absolute;top:calc(100% + 6px);left:0;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 36px rgba(0,0,0,.18);padding:5px;display:none;z-index:30;animation:pop .14s ease}
+.menu.on{display:block}
+.menu button{width:100%;text-align:left;border:0;background:transparent;padding:9px 11px;border-radius:8px;font-size:12.5px;display:flex;align-items:center;gap:9px}
+.menu button:hover{background:var(--soft)}
+.menu button.dan{color:var(--red)}
+.menu button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu .sep{height:1px;background:var(--line);margin:5px 4px}
+
+/* 弹窗 */
+.mask{position:fixed;inset:0;background:rgba(10,15,25,.42);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.mask.on{display:flex}
+.dialog{width:min(420px,100%);background:var(--surface);border-radius:22px;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.3);padding:22px;animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.dialog h3{font-size:16px;margin-bottom:6px}
+.dialog p{font-size:12.5px;color:var(--ink2);line-height:1.65}
+.dialog .acts{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* App 屏幕 */
+.phones{display:flex;gap:22px;flex-wrap:wrap}
+.dev{width:330px;max-width:100%}
+.devcap{font-size:11.5px;color:var(--ink3);margin:8px 2px}
+.phone{width:330px;max-width:100%;border-radius:42px;padding:9px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 44px rgba(20,30,55,.16)}
+.screen{border-radius:34px;overflow:hidden;background:var(--soft);height:600px;display:flex;flex-direction:column;position:relative}
+.status{height:34px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:11px;font-weight:650;color:var(--ink);position:relative}
+.island{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:78px;height:20px;background:var(--ink);border-radius:12px}
+.sbody{flex:1;overflow:auto;padding:4px 14px 92px;display:flex;flex-direction:column;gap:11px;position:relative}
+.sbody::-webkit-scrollbar{width:0}
+.app-title{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 2px}
+.app-title b{font-size:17px;font-weight:750;letter-spacing:-.3px}
+.app-title .sm{font-size:10.5px;color:var(--ink3)}
+.s-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px}
+.s-eyebrow{font-size:9.5px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.s-item{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}
+.s-item:last-child{border:0}
+.s-item svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--ink3);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.s-item b{font-size:11.5px}
+.s-item small{display:block;font-size:9.5px;color:var(--ink3);margin-top:2px}
+.s-btn{height:38px;border-radius:11px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:0;width:100%;margin-top:9px}
+.s-btn:active{transform:scale(.98)}
+.prog{height:5px;border-radius:4px;background:var(--sunk);overflow:hidden;margin:9px 0}
+.prog i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.dock{position:absolute;z-index:8;left:11px;right:11px;bottom:11px;height:56px;border-radius:28px;background:var(--glass);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 26px rgba(20,30,55,.16);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);display:flex;align-items:center;justify-content:space-around;padding:0 5px}
+html[data-theme="dark"] .dock{border-color:rgba(255,255,255,.14)}
+.dock .t{width:58px;height:44px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink3);font-size:9px;font-weight:650;cursor:pointer}
+.dock .t.on{color:var(--accent);background:var(--accent-soft)}
+.dock .t svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.homebar{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:96px;height:4px;border-radius:3px;background:rgba(20,25,34,.25);z-index:9}
+
+/* 前后对比 */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.old .screen{background:#F4F5F7}
+.old .phone{filter:grayscale(.35)}
+.old .s-btn{border-radius:2px;background:#8A93A3}
+.old .dock{border-radius:0;left:0;right:0;bottom:0;background:#F2F3F5;backdrop-filter:none;border-top:1px solid #D8DCE2}
+.old .s-card{border-radius:3px}
+.old .app-title b{font-size:25px;font-weight:800}
+.old .tile{border-radius:2px}
+.tag-old{font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--sunk);color:var(--ink2)}
+.tag-new{font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.hint{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hint span{font-size:10.5px;color:var(--ink3);border:1px solid var(--line);border-radius:7px;padding:3px 8px;background:var(--surface)}
+.review h3{font-size:13px;margin:14px 0 6px}
+.review ul{margin:0 0 8px 16px;font-size:12px;color:var(--ink2);line-height:1.75}
+.review .sev{display:inline-block;font-size:9.5px;font-weight:750;padding:2px 7px;border-radius:6px;margin-right:6px;vertical-align:1px}
+.sev.good{background:var(--teal-soft);color:var(--teal)}
+.sev.med{background:var(--amber-soft);color:var(--amber)}
+.sev.info{background:var(--accent-soft);color:var(--accent)}
+
+@media(max-width:900px){
+  .app{width:100%;max-width:100vw}
+  .topbar{gap:8px;padding:0 12px}
+  .crumb{display:none}
+  .brand{font-size:12.5px}
+  .main,.content{min-width:0;max-width:100%}
+  .side{display:none}
+  .compare{grid-template-columns:1fr}
+  .content{padding:16px 14px 48px;overflow-x:hidden}
+  .hero{padding:24px 20px}
+  .hero h1{font-size:24px}
+  .hero p,.sec-desc{font-size:12.5px;overflow-wrap:anywhere}
+  .hero-badge{display:none}
+  .seg-top button{padding:6px 9px;font-size:11.5px}
+  .phones{justify-content:center}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-logo" viewBox="0 0 24 24"><path d="M4 3.5 11 10.6M20 3.5 13 10.6M12 10.4V15M6.5 20h11"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11 6.8M14 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.6-1.6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 18.5h16"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.6-3.2 1.8 1.8 0 0 1 1.4-2.9H19a2 2 0 0 0 2-2A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+<symbol id="i-button" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h8"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></symbol>
+<symbol id="i-toggle" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16.5" cy="12" r="2.6"/></symbol>
+<symbol id="i-dialog" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h6"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.5 18a4.5 4.5 0 0 1 .3-9A6 6 0 0 1 18.5 10a4 4 0 0 1-.5 8z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.7-1L14.5 3h-4l-.4 2.1a7 7 0 0 0-1.7 1l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.7 1l.4 2.1h4l.4-2.1a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5a7 7 0 0 0 .1-1z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 16V3m0 0L8 7m4-4 4 4M5 13v7h14v-7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 13h6M9 17h6"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="mark"><svg><use href="#i-logo"/></svg></span>云析 YunX-Z</div>
+    <span class="crumb">/ UI Showcase</span>
+    <div class="spacer"></div>
+    <div class="seg-top" id="modeSeg">
+      <button data-mode="new" class="on">优化后</button>
+      <button data-mode="old">优化前</button>
+    </div>
+    <button class="iconbtn" id="themeBtn" title="切换深浅色 (T)" aria-label="切换深浅色"><svg><use href="#i-moon"/></svg></button>
+  </header>
+
+  <div class="main">
+    <aside class="side">
+      <h4>概览</h4>
+      <button class="nav-item on" data-page="overview"><svg><use href="#i-grid"/></svg>组件总览</button>
+      <button class="nav-item" data-page="screens"><svg><use href="#i-card"/></svg>App 界面<span class="kbd">7</span></button>
+      <h4>设计系统</h4>
+      <button class="nav-item" data-page="color"><svg><use href="#i-palette"/></svg>色彩<span class="kbd">1</span></button>
+      <button class="nav-item" data-page="type"><svg><use href="#i-type"/></svg>字体<span class="kbd">2</span></button>
+      <button class="nav-item" data-page="icons"><svg><use href="#i-star"/></svg>图标<span class="kbd">8</span></button>
+      <h4>组件</h4>
+      <button class="nav-item" data-page="buttons"><svg><use href="#i-button"/></svg>按钮<span class="kbd">3</span></button>
+      <button class="nav-item" data-page="inputs"><svg><use href="#i-toggle"/></svg>输入与开关<span class="kbd">4</span></button>
+      <button class="nav-item" data-page="cards"><svg><use href="#i-card"/></svg>卡片与列表<span class="kbd">5</span></button>
+      <button class="nav-item" data-page="dialog"><svg><use href="#i-dialog"/></svg>弹窗与菜单<span class="kbd">6</span></button>
+      <h4>对比</h4>
+      <button class="nav-item" data-page="compare"><svg><use href="#i-split"/></svg>前后对比<span class="kbd">B</span></button>
+      <button class="nav-item" data-page="review"><svg><use href="#i-check"/></svg>UI 审查</button>
+      <h4>说明</h4>
+      <div style="font-size:11px;color:var(--ink3);line-height:1.7;padding:0 10px">键盘：<b>1–8</b> 切页 · <b>T</b> 深浅 · <b>B</b> 对比 · <b>←→</b> 切标签 · <b>Esc</b> 关弹窗</div>
+    </aside>
+
+    <main class="content">
+      <!-- 总览 -->
+      <section class="page on" id="p-overview">
+        <div class="hero">
+          <div class="hero-badge"><svg style="width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2"><use href="#i-check"/></svg> Apple HIG · SwiftUI 设计系统</div>
+          <div class="hero-in">
+            <div class="eyebrow">云析 YUNX-Z · iOS / iPadOS</div>
+            <h1>把链接变成文件，路径更清楚</h1>
+            <p>解析、下载、存相册与真 MP3——云析的全部功能都在。这一版重做了信息架构、导航与视觉语言：紧凑的页面标题、悬浮玻璃标签栏、语义化配色与卡片分组。下面是可真实操作的设计系统，不是截图。</p>
+            <div class="hero-stats">
+              <div><b>4</b><span>功能标签</span></div>
+              <div><b>68</b><span>支持平台</span></div>
+              <div><b>MP3</b><span>LAME 真编码</span></div>
+              <div><b>HIG</b><span>设计基准</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="sec-head"><h2>组件总览</h2><span class="pill">真实可交互</span></div>
+        <p class="sec-desc">点按任意组件都有反馈。顶部是紧凑导航，没有铺满的大字 Banner；内容以卡片组织，留白与层级优先。</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+          <div class="block"><h3>主操作</h3><div class="btn-row"><button class="btn pri" data-demo="开始解析">开始解析</button><button class="btn sec" data-demo="加入收藏">加入收藏</button></div><p class="note">一个视图最多一到两个主色按钮。</p></div>
+          <div class="block"><h3>状态标记</h3><div class="btn-row"><span class="badge ok">已完成</span><span class="badge wait">编码中</span><span class="badge err">失败</span></div><p class="note">状态同时用文字表达，不只靠颜色。</p></div>
+          <div class="block"><h3>开关</h3><div class="setrow"><span class="t">保存到相册</span><button class="toggle" role="switch" aria-checked="true" aria-label="保存到相册"></button></div><div class="setrow"><span class="t">后台续传</span><button class="toggle" role="switch" aria-checked="false" aria-label="后台续传"></button></div></div>
+          <div class="block"><h3>输入</h3><div class="field"><svg><use href="#i-link"/></svg><input id="linkInput" placeholder="粘贴分享链接" aria-label="分享链接"></div><button class="btn pri" id="pasteBtn" style="width:100%;justify-content:center">解析链接</button></div>
+          <div class="block"><h3>分段</h3><div class="seg" data-seg><button class="on">全部</button><button>视频</button><button>音频</button><button>网盘</button></div><p class="note">分段控件用于筛选，不用于提交。</p></div>
+          <div class="block"><h3>操作菜单</h3><div class="menu-wrap"><button class="btn sec" id="ovMenuBtn">更多操作 ▾</button><div class="menu" id="ovMenu"></div></div></div>
+        </div>
+      </section>
+
+      <!-- App 界面 -->
+      <section class="page" id="p-screens">
+        <div class="sec-head"><h2>App 界面</h2><span class="pill">4 个标签 · 全功能</span></div>
+        <p class="sec-desc">点击底部胶囊标签切换「解析 / 下载 / 我的 / 工具」，也可按 ← →。四个标签涵盖云析全部功能入口，页面内按钮均可点按。</p>
+        <div class="phones">
+          <div class="dev">
+            <div class="devcap"><span>可交互预览</span><span id="tabName">解析</span></div>
+            <div class="phone"><div class="screen">
+              <div class="status"><div class="island"></div><span>10:18</span><span>▮▮▮ ᯤ 63</span></div>
+              <div class="sbody" id="appBody"></div>
+              <div class="dock" id="appDock">
+                <div class="t on" data-tab="解析"><svg><use href="#i-link"/></svg><span>解析</span></div>
+                <div class="t" data-tab="下载"><svg><use href="#i-download"/></svg><span>下载</span></div>
+                <div class="t" data-tab="我的"><svg><use href="#i-user"/></svg><span>我的</span></div>
+                <div class="t" data-tab="工具"><svg><use href="#i-grid"/></svg><span>工具</span></div>
+              </div>
+              <div class="homebar"></div>
+            </div></div>
+          </div>
+          <div class="block" style="flex:1;min-width:240px">
+            <h3>设计要点</h3>
+            <div class="setrow"><span class="t">页面标题</span><span style="font-size:11.5px;color:var(--ink3)">17px 行内标题，无大字</span></div>
+            <div class="setrow"><span class="t">底部菜单</span><span style="font-size:11.5px;color:var(--ink3)">磨砂悬浮胶囊</span></div>
+            <div class="setrow"><span class="t">内容层</span><span style="font-size:11.5px;color:var(--ink3)">实心白卡，不叠玻璃</span></div>
+            <div class="setrow"><span class="t">强调色</span><span style="font-size:11.5px;color:var(--ink3)">靛蓝仅用于主操作与选中</span></div>
+            <div class="setrow"><span class="t">触控区</span><span style="font-size:11.5px;color:var(--ink3)">≥ 44pt</span></div>
+            <p class="note">HIG：液态玻璃只用于浮动功能层（标签栏 / 工具栏 / 弹窗），内容层用标准材质。<code>liquid-glass.md › The two layers</code></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 色彩 -->
+      <section class="page" id="p-color">
+        <div class="sec-head"><h2>色彩</h2><span class="pill">语义化</span></div>
+        <p class="sec-desc">一类颜色只表达一种含义；深色模式用独立语义色值而非反色。点击色卡复制色值，切换右上角主题查看两套值。</p>
+        <div class="block"><h3>浅色 / 深色语义色</h3><div class="swatches" id="swatches"></div>
+          <div class="contrast" id="contrast"></div>
+        </div>
+      </section>
+
+      <!-- 字体 -->
+      <section class="page" id="p-type">
+        <div class="sec-head"><h2>字体</h2><span class="pill">系统字体</span></div>
+        <p class="sec-desc">系统字体 + 语义字号，靠字重与颜色建立层级；正文不低于 13px（对应 iOS 17pt 的网页等价值）。</p>
+        <div class="block" id="typeBlock"></div>
+      </section>
+
+      <!-- 图标 -->
+      <section class="page" id="p-icons">
+        <div class="sec-head"><h2>图标</h2><span class="pill">统一线性语言</span></div>
+        <p class="sec-desc">全部为矢量、统一 1.8px 线宽与圆头端点，与相邻文字字重匹配。点击图标查看名称。</p>
+        <div class="block"><div class="icons" id="iconGrid"></div></div>
+      </section>
+
+      <!-- 按钮 -->
+      <section class="page" id="p-buttons">
+        <div class="sec-head"><h2>按钮</h2><span class="pill">可点击</span></div>
+        <p class="sec-desc">点击任意按钮查看反馈。主色按钮每屏最多一到两个。</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+          <div class="block"><h3>样式</h3><div class="btn-row">
+            <button class="btn pri" data-demo="主要操作">主要</button>
+            <button class="btn sec" data-demo="次要操作">次要</button>
+            <button class="btn gho" data-demo="文字操作">文字</button>
+            <button class="btn dan" data-demo="删除操作">危险</button>
+            <button class="btn pri" disabled>不可用</button>
+          </div></div>
+          <div class="block"><h3>带图标</h3><div class="btn-row">
+            <button class="btn pri" data-demo="开始下载"><svg><use href="#i-download"/></svg>下载</button>
+            <button class="btn sec" data-demo="加入收藏"><svg><use href="#i-star"/></svg>收藏</button>
+            <button class="btn sec" data-demo="新建任务"><svg><use href="#i-plus"/></svg>新建</button>
+            <button class="btn sec" data-demo="分享"><svg><use href="#i-share"/></svg>分享</button>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- 输入 -->
+      <section class="page" id="p-inputs">
+        <div class="sec-head"><h2>输入与开关</h2><span class="pill">动态校验</span></div>
+        <p class="sec-desc">输入框聚焦有明确描边；开关是真实状态，点击即切换并给出反馈。</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+          <div class="block"><h3>输入框</h3>
+            <div class="field"><svg><use href="#i-search"/></svg><input placeholder="搜索平台" aria-label="搜索平台"></div>
+            <div class="field"><svg><use href="#i-link"/></svg><input id="url2" placeholder="https://…" aria-label="链接地址"></div>
+            <p class="note" id="validTip">输入内容后按 Enter 校验链接格式。</p>
+          </div>
+          <div class="block"><h3>开关</h3>
+            <div class="setrow"><span class="t">真 MP3 编码</span><button class="toggle" role="switch" aria-checked="true" aria-label="真 MP3 编码"></button></div>
+            <div class="setrow"><span class="t">仅 Wi-Fi 下载</span><button class="toggle" role="switch" aria-checked="false" aria-label="仅 Wi-Fi 下载"></button></div>
+            <div class="setrow"><span class="t">后台续传</span><button class="toggle" role="switch" aria-checked="true" aria-label="后台续传"></button></div>
+          </div>
+          <div class="block"><h3>分段</h3><div class="seg" data-seg><button class="on">跟随系统</button><button>浅色</button><button>深色</button></div>
+            <p class="note">外观三态：跟随系统 / 浅色 / 深色。</p></div>
+        </div>
+      </section>
+
+      <!-- 卡片 -->
+      <section class="page" id="p-cards">
+        <div class="sec-head"><h2>卡片与列表</h2><span class="pill">内容层实心</span></div>
+        <p class="sec-desc">内容区用实心卡片；状态有文字标签；图标统一线性风格。</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+          <div class="block"><h3>最近解析</h3>
+            <div class="mini-card" style="margin-bottom:10px"><div class="tile" style="background:#2C5FCC"><svg><use href="#i-play"/></svg></div><div class="t"><b>产品发布会 · 4K</b><span>视频 · 1.2 GB</span></div><span class="badge ok">已解析</span></div>
+            <div class="mini-card"><div class="tile" style="background:#12806F"><svg><use href="#i-music"/></svg></div><div class="t"><b>现场录音 → MP3</b><span>音频 · 8.4 MB</span></div><span class="badge wait">编码中</span></div>
+          </div>
+          <div class="block"><h3>下载任务</h3>
+            <div class="mini-card" style="margin-bottom:10px"><div class="tile" style="background:#2C5FCC"><svg><use href="#i-download"/></svg></div><div class="t"><b>发布会 4K.mp4</b><span>68% · 3.2 MB/s</span></div><span class="badge wait">下载中</span></div>
+            <div class="mini-card"><div class="tile" style="background:#12806F"><svg><use href="#i-check"/></svg></div><div class="t"><b>背景音乐.mp3</b><span>已完成 · 8.4 MB</span></div><span class="badge ok">完成</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 弹窗与菜单 -->
+      <section class="page" id="p-dialog">
+        <div class="sec-head"><h2>弹窗与菜单</h2><span class="pill">可交互</span></div>
+        <p class="sec-desc">对话框有明确出路；破坏性操作给出取消；普通反馈用界面内提示而不是弹窗。</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+          <div class="block"><h3>对话框与提示</h3><div class="btn-row">
+            <button class="btn sec" id="openDialog2">删除确认</button>
+            <button class="btn gho" id="toastBtn2">非阻塞提示</button>
+          </div></div>
+          <div class="block"><h3>上下文菜单</h3><div class="menu-wrap">
+            <button class="btn sec" id="dlgMenuBtn">打开菜单 ▾</button>
+            <div class="menu" id="dlgMenu"></div>
+          </div><p class="note">菜单项带图标与分隔线；危险操作用红色并置底。</p></div>
+        </div>
+      </section>
+
+      <!-- 对比 -->
+      <section class="page" id="p-compare">
+        <div class="sec-head"><h2>优化前 / 优化后</h2><span class="pill">一键切换</span></div>
+        <p class="sec-desc">也可用顶部的「优化前 / 优化后」或按 B 切换。左侧是改造前的常见问题：大标题、方角、直角贴边菜单；右侧是改造后。</p>
+        <div class="compare">
+          <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:12.5px">App 界面</b><span class="tag-old" id="cmpTag">优化后</span></div>
+            <div class="phones" id="cmpWrap"></div>
+          </div>
+          <div class="block"><h3>改造清单</h3>
+            <div class="setrow"><span class="t">顶部大字</span><span style="font-size:11px;color:var(--ink3)">25px 粗体 → 17px 行内</span></div>
+            <div class="setrow"><span class="t">底部菜单</span><span style="font-size:11px;color:var(--ink3)">直角贴边 → 磨砂悬浮胶囊</span></div>
+            <div class="setrow"><span class="t">卡片圆角</span><span style="font-size:11px;color:var(--ink3)">3px → 16px</span></div>
+            <div class="setrow"><span class="t">主按钮</span><span style="font-size:11px;color:var(--ink3)">灰色方角 → 靛蓝圆角</span></div>
+            <div class="setrow"><span class="t">状态</span><span style="font-size:11px;color:var(--ink3)">仅颜色 → 颜色+文字</span></div>
+            <div class="hint"><span>T 深浅色</span><span>B 前后对比</span><span>1–8 切页</span><span>Esc 关弹窗</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 审查 -->
+      <section class="page" id="p-review">
+        <div class="sec-head"><h2>UI 审查</h2><span class="pill">Apple Design Skill</span></div>
+        <p class="sec-desc">按 apple-design skill 的五镜头流程对本展示页做的一次完整审查；评级 Good。详情见 <code>ios/showcase/README.md</code>。</p>
+        <div class="block review">
+          <h3>总结 · Good</h3>
+          <ul><li>设计论点清晰：把"链接→文件"的流转做成可操作的组件库，涡轮不是装饰。签名元素是悬浮玻璃标签栏与靛蓝主操作。</li></ul>
+          <h3>做得好的地方</h3>
+          <ul>
+            <li><span class="sev good">通过</span>无障碍：正文对比度 7.56:1、主按钮 5.81:1、等待色已修正到 6.39:1，均 ≥4.5:1；状态都有文字。</li>
+            <li><span class="sev good">通过</span>平台惯例：四个标签导航、单词标签、选中态清晰；玻璃只在浮动层。</li>
+            <li><span class="sev good">通过</span>交互：所有组件真实可点、深浅色双套语义色、键盘与 reduced-motion 支持。</li>
+          </ul>
+          <h3>改进项（落地 SwiftUI 时）</h3>
+          <ul>
+            <li><span class="sev med">中</span>触控区：演示页开关 27px 高，落地用系统 <code>Toggle</code> 保证 44pt。</li>
+            <li><span class="sev med">中</span>动态字体：网页用固定 px，落地需让文字随 Dynamic Type 缩放并在最大字号下不截断。</li>
+            <li><span class="sev info">提示</span>外观跟随系统即可，不必在正式 App 内再做三态切换。</li>
+          </ul>
+          <h3>落地说明</h3>
+          <ul><li>本页是设计验证与审查载体，非最终 App 界面；四个标签中的功能入口与云析现有功能一一对应，无删减。</li></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="mask" id="mask"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <h3 id="dlgTitle">删除这条记录？</h3>
+  <p>删除后无法恢复。你可以选择只删除记录、保留已下载的文件。</p>
+  <div class="acts"><button class="btn sec" id="cancelDlg">取消</button><button class="btn dan" id="okDlg">删除记录</button></div>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1900)}
+function I(id){return `<svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round"><use href="#${id}"/></svg>`}
+
+/* 页面切换 */
+function go(p){$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));$$('.nav-item').forEach(x=>x.classList.toggle('on',x.dataset.page===p));$('.content').scrollTop=0;closeMenus()}
+$$('.nav-item').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const map={'1':'color','2':'type','3':'buttons','4':'inputs','5':'cards','6':'dialog','7':'screens','8':'icons','b':'compare'};
+  if(map[e.key.toLowerCase()])go(map[e.key.toLowerCase()]);
+  if(e.key.toLowerCase()==='t')toggleTheme();
+  if(e.key==='Escape'){$('#mask').classList.remove('on');closeMenus()}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const tabs=$$('#appDock .t');if(!tabs.length)return;let i=tabs.findIndex(t=>t.classList.contains('on'));i=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[i].click()}
+});
+
+/* 深浅色 */
+function toggleTheme(){const h=document.documentElement,n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;$('#themeBtn').querySelector('use').setAttribute('href',n==='dark'?'#i-sun':'#i-moon');renderSwatches();toast(n==='dark'?'已切换深色模式':'已切换浅色模式')}
+$('#themeBtn').onclick=toggleTheme;
+
+/* 前后对比 */
+let mode='new';
+function setMode(m){mode=m;$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));renderApp();renderCompare();$('#cmpTag').textContent=m==='old'?'优化前':'优化后';$('#cmpTag').className=m==='old'?'tag-old':'tag-new'}
+$$('#modeSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+
+/* 开关 / 分段 / demo */
+$$('.toggle').forEach(t=>t.onclick=()=>{const v=t.getAttribute('aria-checked')==='true';t.setAttribute('aria-checked',String(!v));toast((t.getAttribute('aria-label')||'开关')+'：'+(!v?'开启':'关闭'))});
+$$('[data-seg]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');toast('已选择：'+b.textContent)}));
+$$('[data-demo]').forEach(b=>b.onclick=()=>toast(b.dataset.demo+'（示意）'));
+
+/* 输入校验 */
+function checkUrl(el,tip){const v=el.value.trim();tip.textContent=/^https?:\/\/.+/.test(v)?'✓ 链接格式正确，可继续解析':'请输入以 http:// 或 https:// 开头的链接'}
+$('#url2').addEventListener('keydown',e=>{if(e.key==='Enter')checkUrl(e.target,$('#validTip'))});
+$('#url2').addEventListener('blur',e=>checkUrl(e.target,$('#validTip')));
+
+/* 菜单 */
+const MENU=[
+  [I('i-download')+'下载','下载'],[I('i-star')+'收藏','收藏'],[I('i-share')+'分享','分享'],
+  ['sep'],[I('i-doc')+'查看详情','查看详情'],[I('i-trash')+'删除记录','删除记录','dan']
+];
+function menuHtml(items){return items.map(x=>x[0]==='sep'?'<div class="sep"></div>':`<button class="${x[2]||''}" data-act="${x[1]}">${x[0]}</button>`).join('')}
+function closeMenus(){$$('.menu').forEach(m=>m.classList.remove('on'))}
+function bindMenu(btnId,menuId){const btn=$(btnId),m=$(menuId);if(!btn||!m)return;m.innerHTML=menuHtml(MENU);btn.onclick=e=>{e.stopPropagation();const was=m.classList.contains('on');closeMenus();m.classList.toggle('on',!was)};m.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();closeMenus();toast(b.dataset.act+'（示意）')})}
+bindMenu('#ovMenuBtn','#ovMenu');bindMenu('#dlgMenuBtn','#dlgMenu');
+document.addEventListener('click',closeMenus);
+
+/* 弹窗 */
+[$('#openDialog'),$('#openDialog2')].forEach(b=>b&&(b.onclick=()=>$('#mask').classList.add('on')));
+$('#cancelDlg').onclick=()=>$('#mask').classList.remove('on');
+$('#okDlg').onclick=()=>{$('#mask').classList.remove('on');toast('记录已删除，文件已保留')};
+$('#mask').onclick=e=>{if(e.target===$('#mask'))$('#mask').classList.remove('on')};
+[$('#toastBtn'),$('#toastBtn2')].forEach(b=>b&&(b.onclick=()=>toast('已保存到「文件」App')));
+$('#pasteBtn').onclick=()=>toast($('#linkInput').value.trim()?'开始解析（示意）':'请先粘贴链接');
+
+/* 色彩 */
+const COLORS_LIGHT=[['#2C5FCC','accent · 主色'],['#1F4FAE','accent-d · 深主色'],['#E9EFFB','accent-soft','主色浅底'],['#12806F','teal · 成功'],['#8A5200','amber · 等待'],['#C0392B','red · 危险'],['#141922','ink · 主文字'],['#4B5563','ink2 · 次文字'],['#737E8D','ink3 · 辅助'],['#E2E7EF','line · 分隔线'],['#F6F8FC','soft · 浅底'],['#FFFFFF','surface · 卡面']];
+const COLORS_DARK=[['#6E9BF0','accent · 主色'],['#8FB2F5','accent-d · 深主色'],['#1C2B46','accent-soft','主色浅底'],['#3FC6A6','teal · 成功'],['#E8AE55','amber · 等待'],['#F0756A','red · 危险'],['#F2F5FA','ink · 主文字'],['#B9C2CE','ink2 · 次文字'],['#8791A0','ink3 · 辅助'],['#2B333F','line · 分隔线'],['#141920','soft · 浅底'],['#1A1F27','surface · 卡面']];
+function renderSwatches(){
+  const dark=document.documentElement.dataset.theme==='dark';
+  const C=dark?COLORS_DARK:COLORS_LIGHT;
+  $('#swatches').innerHTML=C.map(c=>`<button class="sw" data-c="${c[0]}"><div class="chip" style="background:${c[0]};border-bottom:1px solid var(--line)"></div><div class="meta"><b>${c[1]}</b><span>${c[0]}</span></div></button>`).join('');
+  $$('.sw').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.c);toast('已复制 '+b.dataset.c)});
+  const rows=dark
+   ? [['正文 #B9C2CE / #1A1F27','9.20:1'],['主按钮 #6E9BF0 / #1A1F27','6.00:1'],['强调文字 #6E9BF0 / #1A1F27','6.00:1']]
+   : [['正文 #4B5563 / #FFFFFF','7.56:1'],['主按钮白字 / #2C5FCC','5.81:1'],['等待色 #8A5200 / #FFFFFF','6.39:1']];
+  $('#contrast').innerHTML='<b style="color:var(--ink)">对比度（WCAG）</b><br>'+rows.map(r=>`${r[0]} = <span class="ok">${r[1]}</span> ✓ ≥4.5:1`).join('<br>');
+}
+
+/* 字体 */
+const TYPES=[['Large Title','34px / 700','仅用于极少强调'],['Title','20px / 700','区块标题'],['Headline','17px / 650','页面标题/区块头'],['Body','15px / 400','正文'],['Subheadline','13px / 400','次要正文'],['Footnote','12px / 400','说明文字'],['Caption','11px / 600','标签（最小 11px）']];
+$('#typeBlock').innerHTML=TYPES.map(t=>`<div class="type-row"><span class="tag">${t[0]}<br>${t[1]}</span><span class="type-sample" style="font-size:${t[1].split('px')[0]}px;font-weight:${t[1].split('/ ')[1].split('')[0]}00">云析 YunX-Z · 界面字号</span></div>`).join('')+`<p class="note">最小字号 11px（对应 HIG 最小 11pt）：<code>typography.md › Ensuring legibility</code>。App 界面不用大标题，页面名以 17px 行内标题呈现。</p>`;
+
+/* 图标 */
+const ICONS=[['i-logo','标识'],['i-link','链接'],['i-download','下载'],['i-user','我的'],['i-grid','工具'],['i-search','搜索'],['i-music','音频'],['i-cloud','网盘'],['i-play','视频'],['i-gear','设置'],['i-star','收藏'],['i-folder','文件'],['i-trash','删除'],['i-share','分享'],['i-clock','最近'],['i-info','关于'],['i-shield','隐私'],['i-doc','许可'],['i-plus','新建'],['i-check','完成']];
+$('#iconGrid').innerHTML=ICONS.map(c=>`<div class="ic" data-ic="${c[1]}"><svg><use href="#${c[0]}"/></svg><span>${c[1]}</span></div>`).join('');
+$$('.ic').forEach(b=>b.onclick=()=>toast(b.dataset.ic+' · 矢量图标'));
+
+/* App 屏幕：四个标签，全部功能入口 */
+const SCREENS={
+ '解析':`<div class="app-title"><b>解析</b><span class="sm">粘贴链接开始</span></div>
+  <div class="s-card"><div class="s-eyebrow">开始解析</div><b style="font-size:14px;display:block">把链接交给我</b><div class="field" style="margin:8px 0 0;height:36px">${I('i-link')}<input placeholder="粘贴分享链接" aria-label="分享链接"></div><button class="s-btn" data-app="开始解析">开始解析</button></div>
+  <div class="s-card"><div class="s-eyebrow">常用平台</div><div style="display:flex;gap:6px;flex-wrap:wrap">${['B站','抖音','X','YouTube','小红书','网盘'].map(p=>`<span class="badge" style="background:var(--sunk);color:var(--ink2)">${p}</span>`).join('')}</div></div>
+  <div class="s-card"><div class="s-eyebrow">最近解析</div><div class="s-item">${I('i-play')}<div style="flex:1"><b>产品发布会</b><small>4K · 1.2 GB</small></div><span class="badge ok">完成</span></div><div class="s-item">${I('i-music')}<div style="flex:1"><b>现场录音</b><small>真 MP3 · 8.4 MB</small></div><span class="badge wait">编码</span></div></div>`,
+ '下载':`<div class="app-title"><b>下载</b><span class="sm">3 个进行中</span></div>
+  <div class="s-card"><div style="display:flex;justify-content:space-between"><b style="font-size:20px">3</b><b style="font-size:20px">28</b><b style="font-size:20px">1.2G</b><b style="font-size:20px;color:var(--accent)">3.2M</b></div><div style="display:flex;justify-content:space-between;font-size:9px;color:var(--ink3);margin-top:3px"><span>进行中</span><span>已完成</span><span>今日</span><span>每秒</span></div></div>
+  <div class="s-card"><div style="display:flex;justify-content:space-between"><b style="font-size:11.5px">发布会 4K.mp4</b><span style="font-size:10.5px;color:var(--accent);font-weight:700">68%</span></div><div class="prog"><i style="width:68%"></i></div><div style="font-size:9.5px;color:var(--ink3)">3.2 MB/s · 剩 26 秒</div><div style="display:flex;gap:6px;margin-top:9px"><button class="s-btn" data-app="暂停下载" style="margin:0">暂停</button><button class="s-btn" data-app="打开目录" style="margin:0;background:var(--sunk);color:var(--ink)">目录</button></div></div>
+  <div class="s-card"><div class="s-eyebrow">已下载文件</div><div class="s-item">${I('i-folder')}<div style="flex:1"><b>背景音乐.mp3</b><small>8.4 MB · 在「文件」App</small></div><button class="badge ok" data-app="预览播放">预览</button></div></div>`,
+ '我的':`<div class="app-title"><b>我的</b><span class="sm">设置与合规</span></div>
+  <div class="s-card" style="text-align:center;padding:16px"><div class="mark" style="width:44px;height:44px;margin:auto;border-radius:14px"><svg><use href="#i-logo"/></svg></div><b style="display:block;font-size:13px;margin-top:9px">云析 YunX-Z</b><small style="color:var(--ink3);font-size:9.5px">iOS 2.0.1 (4) · 本地工具</small></div>
+  <div class="s-card"><div class="s-eyebrow">偏好</div><div class="s-item">${I('i-moon')}<div style="flex:1"><b>外观</b></div><span style="font-size:10px;color:var(--ink3)">跟随系统</span></div><div class="s-item">${I('i-download')}<div style="flex:1"><b>同时下载</b></div><span style="font-size:10px;color:var(--ink3)">3 个</span></div><div class="s-item">${I('i-music')}<div style="flex:1"><b>音频码率</b></div><span style="font-size:10px;color:var(--ink3)">320 kbps</span></div></div>
+  <div class="s-card"><div class="s-eyebrow">关于与合规</div><div class="s-item">${I('i-info')}<div style="flex:1"><b>关于云析</b></div><span style="font-size:10px;color:var(--ink3)">›</span></div><div class="s-item">${I('i-doc')}<div style="flex:1"><b>开源许可</b></div><span style="font-size:10px;color:var(--ink3)">›</span></div><div class="s-item">${I('i-shield')}<div style="flex:1"><b>隐私政策</b></div><span style="font-size:10px;color:var(--ink3)">›</span></div></div>`,
+ '工具':`<div class="app-title"><b>工具</b><span class="sm">进阶能力</span></div>
+  <div class="s-card"><div class="field" style="height:36px;margin:0">${I('i-search')}<input placeholder="搜索工具" aria-label="搜索工具"></div></div>
+  <div class="s-card"><div class="s-eyebrow">全部工具</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center">${[['i-search','网页嗅探'],['i-download','批量解析'],['i-cloud','网盘'],['i-music','音频提取'],['i-play','视频'],['i-grid','平台目录'],['i-link','短链展开'],['i-folder','磁力/种子'],['i-gear','更多']].map(x=>`<div class="app-tool" data-app="${x[1]}"><div class="tile" style="width:38px;height:38px;margin:auto;border-radius:11px;background:#2C5FCC">${I(x[0])}</div><b style="font-size:9.5px;display:block;margin-top:5px">${x[1]}</b></div>`).join('')}</div></div>`
+};
+function renderApp(){
+  const name=mode==='old'?'解析':$('#tabName').textContent;
+  $('#appBody').innerHTML=SCREENS[name]||SCREENS['解析'];
+  $$('#appBody [data-app]').forEach(b=>b.onclick=e=>{e.stopPropagation();toast(b.dataset.app+'（示意）')});
+  $$('#appBody .app-tool').forEach(b=>b.onclick=e=>{e.stopPropagation();toast(b.dataset.app+'（示意）')});
+}
+$$('#appDock .t').forEach((t,i)=>t.onclick=()=>{$$('#appDock .t').forEach(x=>x.classList.remove('on'));t.classList.add('on');$('#tabName').textContent=t.dataset.tab;mode='new';$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode==='new'));renderApp();renderCompare()});
+
+/* 对比区克隆同一屏 */
+function renderCompare(){
+  const w=$('#cmpWrap');
+  w.innerHTML=`<div class="dev"><div class="phone"><div class="screen"><div class="status"><div class="island"></div><span>10:18</span><span>▮▮▮ ᯤ 63</span></div><div class="sbody">${SCREENS['解析']}</div><div class="dock">${[['i-link','解析'],['i-download','下载'],['i-user','我的'],['i-grid','工具']].map((x,i)=>`<div class="t ${i===0?'on':''}">${I(x[0])}<span>${x[1]}</span></div>`).join('')}</div><div class="homebar"></div></div></div></div>`;
+  w.className='phones'+(mode==='old'?' old':'');
+}
+
+/* URL 锚点 */
+function applyHash(){var h=location.hash.slice(1);if(!h)return;if(h==='dark'){if(document.documentElement.dataset.theme!=='dark')toggleTheme();return}if(h==='old'||h==='new'){setMode(h);go('compare');return}if(['color','type','icons','buttons','inputs','cards','dialog','screens','overview','compare','review'].includes(h))go(h)}
+setMode('new');renderApp();renderSwatches();applyHash();
+window.addEventListener('hashchange',applyHash);
+</script>
+</body>
+</html>

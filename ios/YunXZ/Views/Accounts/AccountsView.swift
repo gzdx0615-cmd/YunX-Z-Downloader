@@ -174,7 +174,7 @@ struct AccountsView: View {
         let driveCount = AccountKind.allCases.filter { $0.isDrive && app.accounts.accounts[$0] != nil }.count
         let videoCount = AccountKind.allCases.filter { !$0.isDrive && app.accounts.accounts[$0] != nil }.count
         return VStack(alignment: .leading, spacing: Space.lg) {
-            PageHeading(eyebrow: "YunX · 账户", title: "我的", subtitle: "凭据只保存在本机钥匙串")
+            PageHeading(eyebrow: "云析 · 账户", title: "我的", subtitle: "凭据只保存在本机钥匙串")
             HStack(spacing: 0) {
                 MetricBlock(value: "\(driveCount)", label: "网盘已登录", tint: driveCount > 0 ? .statusDone : nil)
                 Divider().frame(height: 30)

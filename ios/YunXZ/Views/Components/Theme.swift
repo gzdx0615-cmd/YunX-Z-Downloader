@@ -502,7 +502,8 @@ struct MetricBlock: View {
     }
 }
 
-/// 眉题 + 大标题：替换首屏里"衬线大标题"，用于解析/下载/我的页顶部
+/// 眉题 + 紧凑标题：不用大标题（用户偏好——任何页面都不要顶部大字），
+/// 只做一行眉题 + 一行标题 + 可选副标题，把首屏空间留给可交互内容。
 struct PageHeading: View {
     let eyebrow: String
     let title: String
@@ -515,10 +516,10 @@ struct PageHeading: View {
                 .foregroundStyle(Color.accentColor)
                 .kerning(1)
             Text(title)
-                .font(.largeTitle.weight(.bold))
+                .font(.title3.weight(.semibold))
                 .foregroundStyle(Color.ink)
             if let subtitle {
-                Text(subtitle).font(.subheadline).foregroundStyle(Color.ink2)
+                Text(subtitle).font(.footnote).foregroundStyle(Color.ink2)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
