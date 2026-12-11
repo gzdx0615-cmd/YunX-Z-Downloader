@@ -215,6 +215,7 @@ struct GitHubDirectoryView: View {
                             NavigationLink {
                                 GitHubDirectoryView(owner: owner, repo: repo, ref: ref, path: entry.path)
                                     .navigationTitle(entry.name)
+                                    .navigationBarTitleDisplayMode(.inline)
                             } label: { row(entry) }
                         } else {
                             row(entry)

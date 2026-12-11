@@ -246,6 +246,7 @@ struct DownloadsView: View {
             .readableWidth()
             .background(Color.paper)
             .navigationTitle("下载")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if selecting {
