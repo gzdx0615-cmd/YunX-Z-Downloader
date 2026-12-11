@@ -60,36 +60,54 @@ YunX-Z 是一款持续完善的 macOS 下载工具，由 [gzdx0615-cmd](https://
 
 粘贴一个链接，剩下的交给云析：**解析直链、真实下载、存入相册与「文件」、随时打开**。
 
-这套 iOS 端是拿来**练手**的：用真实项目测试 skill、给自己换一套喜欢的界面（SwiftUI，按 [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) 制作），并加入自己会用到的**保存为音频（真 MP3）**功能。解析与下载内核来自开源项目 [**Cloudn**](https://github.com/mengangs/Cloudn)（AGPL-3.0，作者 mengangs），并非本项目从零自研。
+这套 iOS 端是拿来练手的：用真实项目测试 skill、给自己换一套喜欢的界面（SwiftUI，按 Apple Human Interface Guidelines 制作），并加入自己会用到的**保存为音频（真 MP3）**功能。解析与下载内核来自开源项目 Cloudn（AGPL-3.0，作者 mengangs），并非本项目从零自研。
+
+### 相对于原作者（Cloudn）改了什么
+
+解析与下载内核沿用 [Cloudn](https://github.com/mengangs/Cloudn)（AGPL-3.0，作者 mengangs），作为本地 SPM 包 `CloudnKit` 引入；**下面这些是本项目在内核之上做的改动**，不是原作者的作品：
+
+| 层面 | 变更 | 具体内容 |
+| --- | --- | --- |
+| 界面架构 | **整体重做** | 用 SwiftUI 按 Apple HIG 从零重排全部页面：4 个标签收为 **3 个**（解析 / 下载 / 我的），原「平台」独立标签并入解析页的渐进披露入口；解析结果由独立页面改为 **sheet**（带拖拽指示器），输入框与结果保持同一上下文 |
+| 设计语言 | 新增「传输控制台」 | 签名元素 `StatusRail` 状态轨 + `MetricBlock` 指标块 + `PageHeading` 页眉。解析页改为「控制台首屏」（进行中 / 已完成 / 收藏三指标 + 编号三步开始 + 收藏两列网格 + 支持平台默认收起 + 最近记录状态轨）；下载页改为「传输概览」四指标 + 迷你趋势图 + 任务卡状态轨；账户页加页眉与网盘 / 视频平台行状态轨。卡片、列表行、间距、信息密度、留白节奏、功能入口与组织顺序全部重排 |
+| 视觉系统 | **重新配色与排版** | 系统语义色 + 靛蓝强调色（浅 `#2C5FCC` / 深 `#9CC0FF`），五种主题色与自定义色；修正次级 / 三级文字的自定义动态色对比度（浅 6.77:1 / 5.35:1，深 8.56:1 / 6.37:1）；SF Pro 语义字号 + 等宽数字，移除内置衬线字体；40 个界面图标全部映射 SF Symbols；8pt 网格、圆角刻度、真弹簧入场动效 |
+| 无障碍 | 补齐 HIG 要求 | 深色模式三态（默认跟随系统）、Dynamic Type 全档位、44pt 最小点击区、图标按钮 `accessibilityLabel`、状态用「文字 + 图标」双通道、`reduceMotion` 自动降级、iPad `readableWidth(720)`、iOS 18 可展开侧栏标签栏 |
+| 新增功能 | **LAME 真 MP3** | 每个能解析出媒体的结果都可「仅保存音频」：`AVAssetExportSession` 抽完整音轨（含人声与背景声，不做人声分离）→ **LAME 真实编码为 MP3**，可选 128 / 192 / 320 kbps。iOS 内置编码器只提供 AAC，因此不是改后缀 |
+| 新增功能 | X / Twitter 优先链路 | `YunXXParser` 让 X 公开帖子优先走云析原有的 syndication 接口，失败自动回落 CloudnKit；不向媒体 CDN 转发账号 Cookie |
+| 新增功能 | 文件与相册闭环 | 真实落盘 `Documents/Downloads`；`UIFileSharingEnabled` + `LSSupportsOpeningDocumentsInPlace` 让「文件」App 可见；`QLPreviewController` App 内预览 / 播放、`ShareLink` 导出；`PHPhotoLibrary` 仅「添加」权限写入相册，失败写明原因并可手动补存 |
+| 新增功能 | 记录与清理策略 | 解析记录、下载记录、收藏（`history.json` / `bookmarks.json`，上限 30 条）单条删 / 全清；删除任务时明确询问「保留文件 / 连文件一起删」，不会悄悄删文件 |
+| 新增功能 | 系统级扩展 | 分享扩展 `YunXZShare`（其它 App 分享链接 → `yunxz://resolve`）、Live Activity / 灵动岛小组件 `YunXZWidget`、首启须知与更新提示、`URLSession` background session 后台续传、完成通知汇总 |
+| 工程与标识 | 本地化改造 | Bundle ID `com.yunxz.ios`、同心圆 App 图标、简体中文界面、3 个 target；SwiftUI + Observation，**无第三方界面依赖** |
+| 打包与发版 | 新增 | GitHub Actions 在 macOS runner 编译未签名 IPA、生成 `altstore.json` 侧载源、标签版本护栏；新增 `scripts/validate-ipa.sh` 校验 `Info.plist` 必备字段，**修复了自签报 `MissingBundleExecutable` 的坏包** |
+
+**保留自 Cloudn、未改动的部分**：59 个平台专用适配器与隐藏 `WKWebView` / JS 嗅探、35 个网盘 / 上传源；HLS / m3u8 的 master playlist、分片并发、AES-128 解密与 TS / fMP4 重封装；`DownloadEngine` 的分片传输、断点续传与任务持久化；网盘浏览 / 转存 / 上传、Keychain 登录态；GitHub、Torrent（磁力 / BT：DHT、tracker、`ut_metadata`、分片 SHA1）与 HTTP / JSON 基础能力；多画质、合集与批量解析。
+
+### 支持什么功能（2.0.1 / build 4）
+
+| 类别 | 能力 |
+| --- | --- |
+| 链接解析 | 从整段分享文案抽 URL（长域名优先匹配）；媒体直链跟随重定向直接用；网页媒体嗅探 `og:video` / `twitter:player:stream` / `<video>` / `<source>` / 内嵌 JSON；68 个平台目录（47 视频图集 + 18 网盘 + 3 工具）；X 公开帖子走云析原接口；需要 JS 挑战的平台由隐藏 WebView 处理；必要时提供「网页嗅探」兜底 |
+| 真实下载 | `URLSessionDownloadTask` 传输并落盘，进度来自真实字节数；暂停 / 续传（`cancel(byProducingResumeData:)`，拿不到续传数据则重下）；**默认并发 3，可在设置里调 1–5**，其余排队；附带 `User-Agent` / `Referer` 绕过防盗链；HLS 分片并发下载后合并；磁力 / BT 走内核 Torrent 模块；后台 session 续传普通文件 |
+| 保存与打开 | 文件名取服务端建议名并清洗非法字符、截断、重名加序号；「文件」App › 我的 iPhone › 云析 可见；App 内「已下载文件」用 QuickLook 预览 / 播放，右滑导出到 iCloud 或其它 App；视频 / 图片按设置写入相册（仅「添加」权限） |
+| 音频 | 「仅保存音频」→ 抽完整音轨 → LAME 编码为**真 MP3**（128 / 192 / 320 kbps），不进相册，留在「文件」 |
+| 记录与清理 | 解析记录单条删 / 全清；下载记录左滑删、清空已完成 / 全部；收藏两列网格；删除时「保留文件 / 连文件一起删」二选一 |
+| 界面与系统 | 3 标签导航、sheet 结果页、浅色 / 深色 / 跟随系统三态、五种强调色、Dynamic Type、SF Symbols、状态轨与指标块、iPad 通用（`UIDeviceFamily = 1,2`）、iOS 17.0+ |
+| 扩展 | 分享扩展接收外部链接、Live Activity / 灵动岛显示下载进度、首启须知、更新提示、通知汇总 |
 
 | 项 | 值 |
 | --- | --- |
-| 版本 | **2.0.1 (build 3)** |
+| 版本 | **2.0.1（build 4）** |
 | 内核来源 | [Cloudn](https://github.com/mengangs/Cloudn) · AGPL-3.0 · 作者 mengangs |
 | 系统要求 | iOS / iPadOS **17.0+**，同一个 IPA 同时适配 iPhone 与 iPad |
 | 界面框架 | SwiftUI + Observation，无第三方依赖 |
-| 平台覆盖 | 47 视频 + 18 网盘 + 3 工具，共 **68** 个平台 |
-| 包信息 | `com.yunxz.ios` · arm64 · `UIDeviceFamily = 1,2` · 未签名 IPA |
+| 平台覆盖 | 47 视频 / 图集 + 18 网盘 + 3 工具，共 **68** 个平台目录 |
+| 工程结构 | 3 个 target：`YunXZ` / `YunXZShare` / `YunXZWidget` |
+| 包信息 | `com.yunxz.ios` · arm64 · 约 9.2 MB（9,183,193 字节）· 未签名 IPA |
 | 分发方式 | 自签侧载（AltStore / SideStore / Sideloadly / TrollStore） |
-
-### 能做什么
-
-基于 Cloudn 的解析内核，界面按 Apple HIG 用 SwiftUI 重做，并加入自用音频功能：
-
-- **完整解析内核**：内置 CloudnKit，59 个平台专用适配器 + 隐藏 WebView/JS 嗅探；X/Twitter 优先走云析原有 syndication 接口，失败自动回落。
-- **HLS / m3u8**：master playlist、分片并发下载、AES-128 解密、TS 重封装 MP4。
-- **网盘与登录态**：网盘浏览/转存/上传，Keychain 保存 Cookie 与账号。
-- **批量 / 多画质 / 合集 / Live Activity**。
-- **真实下载**：`URLSession` 传输，落盘 `Documents/Downloads`；暂停可续传，并发 2。
-- **真实存相册**：视频/图片下载完成后经 `PHPhotoLibrary`（仅「添加」权限）写入；失败会写明原因，可手动补存。
-- **「文件」App 可见**：`UIFileSharingEnabled` + `LSSupportsOpeningDocumentsInPlace`，文件在「我的 iPhone › 云析」下。
-- **App 内能打开**：「已下载文件」页把磁盘上的每个文件列出来，`QLPreviewController` 预览/播放，右滑导出，左滑删除。
-- **记录能删干净**：解析记录单条删/全清；下载记录左滑删、清空已完成/全部，删除时会问「保留文件还是连文件一起删」。
-- **真正的 MP3**：每个视频平台都可「仅保存音频」，先抽完整音轨再用 **LAME** 真实编码为 MP3（可选码率），不是改后缀。
 
 ### 边界（重要）
 
-能解析的是直链、网页中暴露的媒体（`og:video` / `<video>` / `<source>`）、GitHub raw 与常见 CDN。**抖音 / 小红书 / B 站等分享页、多数网盘分享链接需要登录态或签名，不做破解**——这类链接会明确给出失败原因，而不是假装成功。
+能解析的是直链、网页中暴露的媒体（`og:video` / `<video>` / `<source>`）、GitHub raw 与常见 CDN。**抖音 / 小红书 / B 站等分享页、多数网盘分享链接需要登录态或签名，不做破解**——这类链接会明确给出失败原因，而不是假装成功。凡是它说下载成功的，磁盘上一定有那个文件。
 
 ### 安装
 
@@ -102,12 +120,14 @@ https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altsto
 **直接装 IPA**：从 [iOS 最新版 Release（ios-v2.0.1）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.0.1) 下载 `YunX-Z-iOS-ios-v2.0.1.ipa`，用 Sideloadly 填入自己的 Apple ID 重签安装（免费账号签名 7 天有效）。
 
 > iOS 包标记为 `Pre-release`，不会出现在 Release 列表的「Latest」位置；侧载源因此走仓库固定路径，而非 `releases/latest`（后者会跳过 prerelease 并返回 404）。
+>
+> 早前 `ios-v2.0.0` 的包因 `Info.plist` 缺 `CFBundleExecutable`，自签会报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!` / `MissingBundleExecutable`。该版本已移除，请用 **v2.0.1**；发版流水线现在会运行 `scripts/validate-ipa.sh`，字段缺失即失败，不会再放出这种包。
 
 ### 文档
 
 | 文档 | 内容 |
 | --- | --- |
-| [`ios/README.md`](ios/README.md) | iOS 端完整说明：能力矩阵、解析链路、存储位置、平台清单、设计 token、构建与发版 |
+| [`ios/README.md`](ios/README.md) | iOS 端完整说明：相对 Cloudn 的变更、能力矩阵、解析链路、存储位置、68 平台清单、HIG 设计 token、构建与发版 |
 | [`ios/docs/HIG_REVIEW_2.0.md`](ios/docs/HIG_REVIEW_2.0.md) | Apple HIG 审查报告，含逐条改进与平台规范取舍 |
 
 ### 发版
@@ -137,7 +157,7 @@ git tag ios-v2.0.1 && git push origin ios-v2.0.1
 
 ## 安装包下载
 
-[YunX-Z v1.3.6-beta1 测试版](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/v1.3.6-beta1)：M 系列 Mac 选择 `arm64.dmg`，Intel Mac 选择 `x86_64.dmg`。
+macOS 桌面版安装包请到 [Releases 页](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases) 下载：M 系列 Mac 选择 `arm64.dmg`，Intel Mac 选择 `x86_64.dmg`（`v1.3.6-beta1` 为历史测试版，其标签与发布记录在仓库历史整理时已移除，故不再直链到具体 tag）。
 
 iOS / iPadOS 端为未签名 IPA：从 [iOS 最新版 Release（ios-v2.0.1）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.0.1) 下载 `YunX-Z-iOS-ios-v2.0.1.ipa`，用 AltStore / SideStore / Sideloadly 安装到 iOS 17+ 设备；或在 AltStore 中添加侧载源 `https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altstore.json`。同一个包同时适配 iPhone 与 iPad，校验值见 Release 内的 `SHA256SUMS.txt`。
 
@@ -149,7 +169,7 @@ Linux 可验证 Kotlin/JVM 编译、数据库迁移、下载器与本地桥接�
 Mac 启动界面和钥匙串兼容测试已经 CI 验证；JCEF 登录、JavaFX 解码、Dock/菜单栏实际交互、Gopeed 下载及用户机器上的安装仍需逐项实测。
 各平台线上解析与实际下载需要可用链接，部分需要本人登录账号；本次没有使用用户的账号。
 
-iOS / iPadOS 端在云端 macOS runner 上编译通过（`BUILD SUCCEEDED`），产物为 arm64 未签名 IPA，`UIDeviceFamily` 含 iPhone 与 iPad；2.0 起内置 CloudnKit 解析内核，具备真实解析、下载、HLS 合并、网盘与音频保存能力。由于本地无 Xcode / iOS SDK，真机行为（分享扩展跳转、灵动岛、各平台实际解析结果）仍需装机验证。
+iOS / iPadOS 端在云端 macOS runner 上编译通过（`BUILD SUCCEEDED`），产物为 arm64 未签名 IPA，`UIDeviceFamily` 含 iPhone 与 iPad；2.0 起内置 CloudnKit 解析内核，具备真实解析、下载、HLS 合并、网盘与音频保存能力。当前 `ios-v2.0.1` 的包已用 `scripts/validate-ipa.sh` 校验：主 App、Share / Widget 扩展与 Framework 的 `CFBundleIdentifier` / `CFBundleExecutable` / `CFBundleVersion` 齐全，可执行文件存在，`SHA256SUMS.txt` 与云端构建记录一致。3.0 起界面按 Apple HIG 做「传输控制台」深度重做（3 标签、状态轨、指标块、语义色与无障碍）。由于本地无 Xcode / iOS SDK，真机行为（分享扩展跳转、灵动岛、各平台实际解析结果、深色模式与 Dynamic Type 实机观感）仍需装机验证。
 
 ## 开源协议
 

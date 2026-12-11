@@ -13,13 +13,17 @@
 **粘贴一个链接，剩下的交给云析。**
 解析直链、真实下载、存入相册与「文件」，随时能打开、能导出、能删干净。
 
-<sub>说清楚这个项目的来历：它是拿来**练手**的——用一个真实项目测试 skill、给自己换一套喜欢的界面（按 Apple HIG 用 SwiftUI 重做）；解析与下载内核来自开源项目 [**Cloudn**](https://github.com/mengangs/Cloudn)（AGPL-3.0，作者 mengangs），我在此基础上加了自己会用到的**保存为音频（真 MP3）**功能。所以它不是一个从零自研的产品，而是一次带明确目的的移植与改造。</sub>
+> 这套 iOS 端是拿来练手的：用真实项目测试 skill、给自己换一套喜欢的界面（SwiftUI，按 Apple Human Interface Guidelines 制作），并加入自己会用到的**保存为音频（真 MP3）**功能。解析与下载内核来自开源项目 Cloudn（AGPL-3.0，作者 mengangs），并非本项目从零自研。
+
+<sub>内核仓库：[mengangs/Cloudn](https://github.com/mengangs/Cloudn)（AGPL-3.0）。它不是从零自研的产品，而是一次带明确目的的移植与界面改造；相对原作者改了什么、保留了什么，见 [1.1 节](#11-相对原作者cloudn改了什么)。</sub>
 
 ---
 
 ## 目录
 
 - [1. 这是什么](#1-这是什么)
+  - [1.1 相对原作者（Cloudn）改了什么](#11-相对原作者cloudn改了什么)
+  - [1.2 保留自 Cloudn 的部分](#12-保留自-cloudn-的部分)
 - [2. 能力矩阵](#2-能力矩阵)
 - [3. 边界：做不到什么](#3-边界做不到什么)
 - [4. 界面结构](#4-界面结构)
@@ -49,7 +53,7 @@
 
 它做的事很具体：**把一条链接变成本地文件，并且让用户能明确地知道文件在哪、能打开、能删掉。**
 
-界面里的每一个组件都是真实、可交互的 SwiftUI 视图，状态由 `@Observable` 驱动，**没有用静态图片伪造任何界面效果**；本页的配图是结构示意图（架构、流程、存储位置），不是截图。
+界面里的每一个组件都是真实、可交互的 SwiftUI 视图，状态由 `@Observable` 驱动，**没有用静态图片伪造任何界面效果**；本页的配图是封面与结构示意图（导航、流程、存储位置、分层架构），不是真机截图。
 
 | 项 | 值 |
 | --- | --- |
@@ -58,10 +62,72 @@
 | 系统要求 | iOS / iPadOS 17.0+ |
 | 设备 | iPhone 与 iPad 通用 |
 | 架构 | arm64 |
-| 包体积 | 约 8.7 MB（未签名 IPA；含完整解析内核与 LAME 编码器） |
+| 包体积 | 约 9.2 MB（9,183,193 字节 / 8.8 MiB，未签名 IPA；含完整解析内核与 LAME 编码器） |
 | 内核来源 | [Cloudn](https://github.com/mengangs/Cloudn) · AGPL-3.0 · 作者 mengangs |
 | 签名 | 未签名，需自签侧载 |
 | 语言 | 简体中文界面 |
+
+---
+
+## 1.1 相对原作者（Cloudn）改了什么
+
+解析与下载内核来自 [**Cloudn**](https://github.com/mengangs/Cloudn)（AGPL-3.0，作者 mengangs），以本地 SPM 包 `CloudnKit` 引入。**下面全部是本项目在内核之上做的改动**，不是原作者的作品；App 内「我的 › 开源许可」也做了同样署名。
+
+### A. 界面：按 Apple HIG 真正重做（2.1 → 3.0「传输控制台」）
+
+不是换个配色，而是把布局、卡片、列表行、间距、信息密度、留白节奏、图标、字体、菜单、动效、交互逻辑、功能入口与组织顺序全部重排，**功能完整保留**：
+
+| 维度 | 原状 | 现在 |
+| --- | --- | --- |
+| 导航 | 4 个标签：解析 / 平台 / 下载 / 我的 | **3 个标签**：解析 / 下载 / 我的；原「平台」目录并入解析页，改为首屏一行摘要 + 点开才展开的图标墙（渐进披露），首屏不再被 68 个图标占满 |
+| 结果呈现 | 独立结果页 | **sheet**（带拖拽指示器），输入框与结果在同一上下文，返回即可重新粘贴 |
+| 解析页 | Hero + 输入框 + 图标墙 + 最近记录 | 「控制台首屏」：`PageHeading` 页眉 + **三指标**（进行中 / 已完成 / 收藏）+ 编号「三步开始」+ 收藏两列网格 + 支持平台可展开 + 最近记录带 `StatusRail` 状态轨；链接输入框停在底部，随键盘上移 |
+| 下载页 | 任务列表 | 「传输概览」**四指标**（进行中 / 已完成 / 失败 / 排队）+ 迷你趋势图 + 队列分组 + 每张任务卡左侧 `StatusRail` 状态轨 |
+| 账户页 | 分组列表 | 页眉 + 网盘 / 视频平台账户行状态轨 + 容量显示 + 登录状态标识 |
+| 签名视觉 | — | 新增 `StatusRail`：一条竖向色轨同时表达「排队 / 进行中 / 完成 / 失败」，配合文字与图标，不只靠颜色 |
+
+其余重排：首次启动须知 `NoticeSheet`、更新提示 `UpdateSheet`、危险操作统一 `confirmationDialog` + 二次确认、Toast 通知汇总、可调整高度 sheet 的拖拽指示器、iPad `readableWidth(720)` 居中留白、iOS 18 起 `sidebarAdaptable` 在 iPad 上可展开为侧栏。
+
+### B. 视觉系统：重新配色 + 重新排版
+
+| 项 | 做法 |
+| --- | --- |
+| 颜色 | 背景 / 分隔线 / 状态一律用系统语义色（`systemGroupedBackground`、`secondarySystemGroupedBackground`、`separator`、`systemGreen`、`systemRed`），自动适配深浅色与「增强对比」；强调色改为靛蓝（浅 `#2C5FCC` / 深 `#9CC0FF`），设置里仍可切换墨蓝、苔绿等五种主题色与自定义色 |
+| 对比度 | 系统 `secondaryLabel` 在分组底色上不足 4.5:1，改用可测量的自定义动态色：`ink2` `#4B5563` / `#C7CBD1`（6.77:1 / 8.56:1）、`ink3` `#5B6473` / `#A8B0BC`（5.35:1 / 6.37:1）；实心底上的前景按 WCAG 算出，不写死 |
+| 字体 | 全部 SF Pro 语义字号（`.largeTitle / .title2 / .body / .callout / .footnote / .caption`），移除内置衬线字体；数字 `.monospacedDigit()`，进度和体积不跳动 |
+| 图标 | 40 个界面图标全部映射到 **SF Symbols**，随动态字号、深浅色与减弱动态效果自动适配；平台品牌图标仍用自绘资源 |
+| 间距 / 圆角 | 8pt 网格 `4 / 8 / 12 / 16 / 24 / 32`；卡片 18、瓦片 14、主按钮 14；新增 `Space` / `Radius` / `Motion` 设计令牌 |
+| 动效 | 内容入场用真弹簧 `.spring(response:dampingFraction:)`，60ms 递进延迟；`reduceMotion` 打开时全部降级为静态 |
+| 无障碍 | 点击区不小于 44pt、图标按钮均有 `accessibilityLabel`、状态「文字 + 图标」双通道、Dynamic Type 全档位、深色模式三态（默认跟随系统） |
+
+### C. 本项目新增的功能（原作没有）
+
+- **LAME 真 MP3**：每个能解析出媒体的结果都可「仅保存音频」——`AVAssetExportSession` 抽完整音轨（含人声与背景声，不做人声分离）→ **LAME 真实编码为 MP3**，可选 128 / 192 / 320 kbps。iOS 内置编码器只提供 AAC，所以这不是改后缀。
+- **X / Twitter 优先链路**：`YunXXParser` 让 X 公开帖子先走云析原有的公开 syndication 接口（`cdn.syndication.twimg.com/tweet-result`），不带登录 Cookie；失败自动回落 CloudnKit。
+- **文件与相册闭环**：真实落盘 `Documents/Downloads`；`UIFileSharingEnabled` + `LSSupportsOpeningDocumentsInPlace` 让「文件」App 可见；`QLPreviewController` 在 App 内预览 / 播放，`ShareLink` 导出；`PHPhotoLibrary` 仅「添加」权限写入相册，失败写明原因、可长按手动补存。
+- **记录与清理策略**：解析记录、下载记录、收藏（`history.json` / `bookmarks.json`，上限 30 条）单条删 / 全清；删除任务时明确询问「保留文件 / 连文件一起删」，绝不悄悄删文件。
+- **系统级扩展**：分享扩展 `YunXZShare`（其它 App 分享链接 → `yunxz://resolve`）、Live Activity / 灵动岛小组件 `YunXZWidget`、后台 `URLSession` background session 续传、下载完成通知汇总、首启须知与版本更新提示。
+- **工程与标识**：Bundle ID `com.yunxz.ios`、同心圆 App 图标、简体中文界面、3 个 target；`HeadlessWebExtractor`（隐藏 `WKWebView` + JS 注入处理挑战页）、`MediaTools`、`MP3Encoder` 等 22 个应用层服务文件。
+
+### D. 打包、发版与自签修复
+
+- GitHub Actions 在 macOS runner 上编译未签名 IPA，生成 `altstore.json` 侧载源，标签严格等于 `ios-v` + `MARKETING_VERSION`；
+- 新增 `scripts/validate-ipa.sh`：打包后校验主 App、Share / Widget 扩展与 Framework 的 `CFBundleIdentifier` / `CFBundleExecutable` / `CFBundleVersion` 及可执行文件是否存在，字段缺失即让流水线失败；
+- **修复自签安装报错**：早前 `ios-v2.0.0` 的包 `Info.plist` 漏了 `CFBundleExecutable`，zsign 类签名器会报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!`、安装报 `MissingBundleExecutable`。该坏版本已移除，当前 `ios-v2.0.1` 补齐字段并通过校验。
+
+---
+
+## 1.2 保留自 Cloudn 的部分
+
+以下能力属于 [Cloudn](https://github.com/mengangs/Cloudn)（AGPL-3.0，作者 mengangs），本项目原样接入、未重写：
+
+- `Video/`：59 个平台专用适配器 + 通用页面嗅探（媒体直链、`og:video`、`<video>` / `<source>`、内嵌 JSON）；
+- `Share/`：35 个网盘 / 上传源、下载凭证与续期；
+- `Download/`：`DownloadEngine` 分片传输、断点续传、任务表持久化，HLS / m3u8 的 master playlist、分片并发、AES-128 解密、TS / fMP4 重封装；
+- 网盘浏览 / 转存 / 上传、Keychain 登录态；`GitHub/`、`Torrent/`（磁力 / BT：DHT、tracker、`ut_metadata`、分片 SHA1）、`Support/`（HTTP / JSON）；
+- 多画质、合集、批量解析，以及 68 个平台的识别目录数据。
+
+> 一句话：**内核是 Cloudn 的，界面、音频、文件闭环与工程改造是本项目的。** 边界见 [第 3 节](#3-边界做不到什么)；支持的能力见 [第 2 节能力矩阵](#2-能力矩阵) 与 [第 9 节平台清单](#9-平台覆盖68-个)。
 
 ---
 
@@ -115,16 +181,17 @@
 <img src="docs/images/navigation.png" alt="导航结构" width="100%">
 </div>
 
-顶层是 `TabView` 四个标签（均用于导航，不是动作按钮），每个标签内部一个 `NavigationStack`：
+顶层是 `TabView` **三个标签**（均用于导航，不是动作按钮），每个标签内部一个 `NavigationStack`；iOS 18 起 iPad 上标签栏可展开为侧栏：
 
 | 标签 | 主要内容 | 次级入口 |
 | --- | --- | --- |
-| **解析** | Hero 主视觉、链接输入框、粘贴、开始解析、常用平台横滑、最近解析 | 解析记录（全部）、结果弹层 |
-| **平台** | 68 个平台目录，可搜索、按类型筛选 | 点某个平台 → 回解析页并提示粘贴 |
-| **下载** | 下载队列：排队 / 下载中 / 已暂停 / 已完成 / 失败 | 已下载文件、清空记录 |
-| **我的** | 外观三态、音频说明、开关、存储、记录入口、关于 | 解析记录、已下载文件、关于弹层 |
+| **解析** | 控制台首屏（进行中 / 已完成 / 收藏三指标）、编号「三步开始」、收藏两列网格、支持平台默认收起可展开、最近记录状态轨、底部链接输入框 | 解析记录、从收藏打开、结果 sheet、支持平台图标墙 |
+| **下载** | 传输概览四指标（进行中 / 已完成 / 失败 / 排队）+ 迷你趋势图、队列分组、每张任务卡左侧 `StatusRail` 状态轨 | 已下载文件、清空记录、系统预览、导出 |
+| **我的** | 页眉、网盘 / 视频平台账户行状态轨、外观三态与强调色、音频码率、存储、关于 | 解析记录、已下载文件、登录、开源许可 |
 
-结果不是新页面，而是 **sheet**：解析完成后从底部弹出「解析结果」，选好保存方式再确认下载。这样输入框与结果在同一上下文里，返回即可重新粘贴。
+**与 2.0 的差异**：原「平台」独立标签已并入解析页——68 个平台目录改为首屏一行摘要，点开才展开图标墙（渐进披露），首屏不再被图标占满；下载页标签上会显示进行中任务数角标。
+
+结果不是新页面，而是 **sheet**（带拖拽指示器）：解析完成后从底部弹出「解析结果」，选好保存方式再确认下载。这样输入框与结果在同一上下文里，返回即可重新粘贴。
 
 ---
 
@@ -155,7 +222,7 @@
 > MP3 是真实编码：iOS 内置编码器只提供 AAC，因此接入 LAME 编码器把音轨真实编码为 MP3，不是改后缀。抽取的是**完整音轨**（含人声与背景声），不做人声分离。
 
 **④ 队列下载**
-任务进队列，`DownloadEngine` 用 `URLSessionDownloadTask` 传输，附带 `User-Agent` 与 `Referer`（来源页），绕过部分站点防盗链。同时最多 2 个在跑，其余排队。进度来自真实字节数；写盘做了节流（结构性变更立即写，纯进度最多 1.5 秒写一次）。
+任务进队列，`DownloadEngine` 用 `URLSessionDownloadTask` 传输，附带 `User-Agent` 与 `Referer`（来源页），绕过部分站点防盗链。**默认 3 个任务同时下载（设置里可调 1–5）**，其余排队。进度来自真实字节数；写盘做了节流（结构性变更立即写，纯进度最多 1.5 秒写一次）。
 
 **⑤ 落盘**
 下载完成的临时文件被移到 `Documents/Downloads/`，文件名取自服务端 `suggestedFilename` 或 URL 末段，清洗掉非法字符、截断到 80 字符、重名自动加序号（`名称 2.mp4`）。
@@ -403,7 +470,7 @@ YunX-Z-iOS/
 │   │                         # YunXXParser（X syndication）、MediaTools、下载活动等 22 个文件
 │   ├── Views/                # 按功能分目录：Resolve / Downloads / Settings / Drive /
 │   │                         # Accounts / GitHub / Components，主题在 Components/Theme.swift
-│   └── Assets.xcassets/      # AppIcon（第一版同心圆）/ 平台图标 / 字体
+│   └── Assets.xcassets/      # AppIcon（同心圆）/ 平台品牌图标 / 界面图标
 ├── YunXZShare/               # 分享扩展：外部 App 分享链接 → yunxz://resolve
 ├── YunXZWidget/              # Live Activity：锁屏 / 灵动岛下载进度
 └── Config/                   # Info.plist 与两个扩展的 Info.plist
@@ -452,7 +519,7 @@ https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altsto
 推荐 Sideloadly：把 IPA 拖进去，填自己的 Apple ID，它会自动重签并安装。免费账号签名 **7 天**有效，到期需重签。
 
 > **自签报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!` / 安装报 `MissingBundleExecutable`？**
-> 这是 `ios-v2.0.0` 的包缺少 `CFBundleExecutable` 导致的，换用 **v2.0.1 及以上**即可。校验手上的 IPA：
+> 这是早前 `ios-v2.0.0` 的包缺少 `CFBundleExecutable` 导致的（该版本及其 Release 已移除）；当前 **v2.0.1** 已补齐字段并通过流水线校验，换用即可。校验手上的 IPA：
 >
 > ```bash
 > unzip -p YunX-Z-iOS-ios-v2.0.1.ipa Payload/YunXZ.app/Info.plist \
@@ -496,7 +563,7 @@ zip -qry YunX-Z-iOS.ipa Payload
 | 项 | 位置 | 当前值 |
 | --- | --- | --- |
 | `MARKETING_VERSION` | `YunXZ.xcodeproj/project.pbxproj` | `2.0.1` |
-| `CURRENT_PROJECT_VERSION` | 同上 | `3` |
+| `CURRENT_PROJECT_VERSION` | 同上 | `4` |
 | 发布标签 | Git tag | `ios-v2.0.1` |
 
 标签必须严格等于 `ios-v` + `MARKETING_VERSION`，否则工作流第一步就报错退出（刻意设的护栏）。
@@ -546,8 +613,8 @@ shasum -a 256 YunX-Z-iOS-ios-v2.0.1.ipa
 **Q：「仅保存音频」是把背景音乐分离出来吗？**
 不是。抽取的是**完整音轨**（人声 + 背景声），不做人声分离。
 
-**Q：为什么同时只下 2 个？**
-控制并发，避免弱网下互相拖慢；其余任务自动排队。
+**Q：能同时下几个？**
+默认 3 个，设置里可调 1–5，其余自动排队。限制并发是为了避免弱网下多个任务互相拖慢；调得太高并不保证更快。
 
 **Q：删了下载记录，文件还在吗？**
 看你选哪一档：选「仅删除记录」文件保留，选「删除记录并删除文件」才清磁盘。两个选项都写在弹窗里。
@@ -561,17 +628,19 @@ shasum -a 256 YunX-Z-iOS-ios-v2.0.1.ipa
 
 **已知限制**
 
-- 不内置任何平台的破解逻辑：抖音、小红书、B 站分享页、多数网盘分享链接无法解析。
-- 磁力 / BT 只在目录里占位，没有实现。
+- 不内置任何平台的破解逻辑：抖音、小红书、B 站分享页、多数网盘分享链接需要登录态或签名，无法保证解析；失败会说明原因。
+- 磁力 / BT 由内核 `Torrent` 模块实现（DHT、tracker、`ut_metadata`、分片 SHA1），但依赖网络环境与 peer 可用性，未对各平台逐一实测。
 - 仅简体中文；未做本地化。
 - 后台下载已接入 `URLSession` background session：普通文件切后台由系统续传；m3u8 与分轨视频仍需留在前台。
+- 真机行为（分享扩展跳转、灵动岛、各平台实际解析结果、深色模式与 Dynamic Type 实机观感）仍需在设备上验证。
 
 **后续可能做**
 
 - 各平台分享页的「短链展开 + 页面内媒体兜底」增强；
-- background session 与「下载完成」本地通知；
-- 音频码率已可选（128 / 192 / 320 kbps，LAME 真 MP3）；
-- 解析记录按平台分组、批量重下。
+- 音频与图片批量转码、解析记录按平台分组与批量重下；
+- 跟进上游接口变动，持续维护平台适配器。
+
+已落地、不再列进计划：音频码率可选（128 / 192 / 320 kbps，LAME 真 MP3）、后台 session 与下载完成通知、分享扩展与 Live Activity、HIG 3.0 界面重做。
 
 ---
 
@@ -579,11 +648,12 @@ shasum -a 256 YunX-Z-iOS-ios-v2.0.1.ipa
 
 本目录当前版本为 **`2.0.1`（build 4）**：
 
-- 版本号 `2.0.1`（build `4`）对应 IPA 里真实的 `CFBundleShortVersionString` / `CFBundleVersion`，与安装后「我的 › 关于」里显示的一致；
-- 早前的 iOS 迭代提交已在仓库历史中合并为一次提交，旧的 `ios-v1.0.0` / `ios-v1.0.1` 标签与发布记录已移除；
-- 当前 iOS 发布线：`ios-v2.0.0`（首个内核版）与 `ios-v2.0.1`（补齐分享扩展与 Live Activity，当前最新）。
+- 版本号 `2.0.1`（build `4`）对应 IPA 里真实的 `CFBundleShortVersionString` / `CFBundleVersion`，与安装后「我的 › 关于」里显示的一致；`MARKETING_VERSION` 与 `CURRENT_PROJECT_VERSION` 在 `YunXZ.xcodeproj/project.pbxproj` 中同为 `2.0.1` / `4`。
+- 仓库历史已重写：早前的 iOS 迭代提交合并为一次恢复提交，旧的 `ios-v1.0.3`、`ios-v2.0.0` 标签与发布记录已从远端移除；`ios-v2.0.1` 标签在修复云端 Swift 编译问题后重建，是**当前唯一的 iOS 发布标签**。
+- 当前发布线只有 **`ios-v2.0.1`**：内置 CloudnKit 解析内核、补齐分享扩展与 Live Activity、修复 `Info.plist` 缺 `CFBundleExecutable` 导致的自签失败，界面为 HIG 3.0「传输控制台」深度重做版。
+- 包已通过 `scripts/validate-ipa.sh` 校验（主 App / 扩展 / Framework 的 Bundle ID、可执行文件与版本齐全），`SHA256SUMS.txt` 与云端构建记录一致。
 
-> 之所以要重置，是因为早前版本的下载是「界面演示」而非真实落盘，留着会误导人。现在的版本说什么，就是什么。
+> 之所以要重置，是因为早前版本的下载是「界面演示」而非真实落盘，留着会误导人；`ios-v2.0.0` 又放出过装不上的坏包。现在的版本说什么，就是什么。
 
 ---
 
