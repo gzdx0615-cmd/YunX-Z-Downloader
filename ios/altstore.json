@@ -9,13 +9,13 @@
       "localizedDescription": "云析 YunX-Z 的 iOS / iPadOS 端。这是一个练手项目：用真实项目测试 skill、换一套自己喜欢的界面（SwiftUI，按 Apple Human Interface Guidelines 制作），并加入自用的真 MP3 保存功能。解析与下载内核来自开源项目 Cloudn（github.com/mengangs/Cloudn，AGPL-3.0，作者 mengangs），界面与音频功能是本项目的改造。支持浅色/深色/跟随系统、Dynamic Type 与减弱动态效果，同一份包适配 iPhone 与 iPad，最低 iOS 17.0。需要登录或签名校验的内容不做破解，解析失败会说明原因。",
       "versions": [
         {
-          "version": "2.1.1",
-          "buildVersion": "7",
-          "date": "2026-12-11T06:40:06Z",
+          "version": "2.1.2",
+          "buildVersion": "8",
+          "date": "2026-12-11T06:56:50Z",
           "localizedDescription": "沿用 Cloudn 内核（平台适配器 / 隐藏浏览器 / HLS 合并 / 登录态 / 网盘）；X 优先用云析原解析方式再回落。新增 LAME 真 MP3 编码。界面按 Apple HIG 重做，新增分享扩展与 Live Activity。",
-          "downloadURL": "https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/download/ios-v2.1.1/YunX-Z-iOS-ios-v2.1.1.ipa",
-          "size": 10367353,
-          "sha256": "1518c00e7cf8f49d8535ff66eaaf4340d6962005f60d349b0b62688e671a0f5b",
+          "downloadURL": "https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/download/ios-v2.1.2/YunX-Z-iOS-ios-v2.1.2.ipa",
+          "size": 10369603,
+          "sha256": "54b4a80486c3448c858da11b3747b88a0ca885608fe3de3a33c18a0307cd2060",
           "minOSVersion": "17.0"
         }
       ]
