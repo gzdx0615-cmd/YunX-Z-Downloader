@@ -93,7 +93,13 @@ struct AppTabView<Resolve: View, Me: View>: View {
                 Color.clear.frame(height: 76)
             }
 
+            // push 二级页面时收起悬浮栏：淡出 + 下沉，避免盖住二级页自己的底部操作条。
+            // 整体从最外层移除命中，隐藏后底下的列表/按钮可正常点按。
             FloatingTabBar(selection: selection)
+                .opacity(model.hidesFloatingTabBar ? 0 : 1)
+                .offset(y: model.hidesFloatingTabBar ? 90 : 0)
+                .animation(Motion.quick, value: model.hidesFloatingTabBar)
+                .allowsHitTesting(!model.hidesFloatingTabBar)
                 .padding(.horizontal, Space.xl)
                 .padding(.bottom, Space.md)
         }

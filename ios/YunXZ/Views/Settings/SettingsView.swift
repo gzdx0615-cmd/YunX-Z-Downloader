@@ -185,6 +185,7 @@ struct SettingsView: View {
         .task {
             if let log = Log.fileURL, FileManager.default.fileExists(atPath: log.path) { logFile = log }
         }
+        .hidesFloatingTabBar()
     }
 }
 
@@ -243,6 +244,7 @@ private struct AdaptiveStepper: View {
                 LabeledContent(title, value: value)
             }
         }
+        .hidesFloatingTabBar()
     }
 }
 
@@ -333,6 +335,7 @@ struct UpdateSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("稍后") { dismiss() } }
             }
         }
+        .hidesFloatingTabBar()
     }
 
     /// 1.0.0 → 1.1.0，发布日期与安装包大小
@@ -436,6 +439,7 @@ struct AboutView: View {
         .paperList()
         .navigationTitle("关于")
         .navigationBarTitleDisplayMode(.inline)
+        .hidesFloatingTabBar()
     }
 }
 
@@ -480,6 +484,7 @@ struct LicenseView: View {
         .background(Color.paper)
         .navigationTitle("开源许可与致谢")
         .navigationBarTitleDisplayMode(.inline)
+        .hidesFloatingTabBar()
     }
 
     private func credit(_ title: String, _ text: String) -> some View {
@@ -529,6 +534,7 @@ struct PlatformIconStylePicker: View {
         }
         .padding(.vertical, 4)
         .sensoryFeedback(.selection, trigger: app.settings.platformIconStyle)
+        .hidesFloatingTabBar()
     }
 }
 

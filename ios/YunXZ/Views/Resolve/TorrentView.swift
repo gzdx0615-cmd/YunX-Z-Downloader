@@ -104,6 +104,7 @@ struct TorrentView: View {
             selected = Set(info.visibleFiles.map(\.id))
             app.bookmarks.record(title: info.name, text: target.magnet.uri, source: "磁力链接")
         }
+        .hidesFloatingTabBar()
     }
 
     // MARK: 头部

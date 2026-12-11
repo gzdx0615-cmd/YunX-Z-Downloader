@@ -548,6 +548,24 @@ extension View {
     func appearIn(_ index: Int) -> some View { modifier(AppearIn(index: index)) }
 }
 
+/// 二级页面 push 时收起最外层的悬浮胶囊栏，pop 回去时恢复。
+/// 悬浮栏浮在 TabView 的 ZStack 顶层，若不隐藏会盖住二级页自己的底部操作条。
+/// 用计数而非布尔：多个二级页叠加时，只有全部退出后才恢复悬浮栏。
+private struct FloatingTabBarHider: ViewModifier {
+    @Environment(AppModel.self) private var app
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear { app.floatingBarHideCount += 1 }
+            .onDisappear { app.floatingBarHideCount = max(0, app.floatingBarHideCount - 1) }
+    }
+}
+
+extension View {
+    /// 应用到被 push 的二级页面根节点，收起悬浮标签栏避免遮挡底部按钮。
+    func hidesFloatingTabBar() -> some View { modifier(FloatingTabBarHider()) }
+}
+
 // MARK: - 按钮
 
 /// 主按钮（系统强调色实底）/ 次按钮（抬升背景 + 细线）

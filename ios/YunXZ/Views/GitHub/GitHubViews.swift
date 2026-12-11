@@ -90,6 +90,7 @@ struct GitHubAccountView: View {
             guard repos.isEmpty else { return }
             await load()
         }
+        .hidesFloatingTabBar()
     }
 
     private func load() async {
@@ -174,6 +175,7 @@ struct GitHubRepoView: View {
             if subPath?.hasPrefix("releases") == true { tab = .releases }
             await loadInfo()
         }
+        .hidesFloatingTabBar()
     }
 
     private func loadInfo() async {
@@ -240,6 +242,7 @@ struct GitHubDirectoryView: View {
             guard !loaded else { return }
             await load()
         }
+        .hidesFloatingTabBar()
     }
 
     private func row(_ entry: GitHubEntry) -> some View {
@@ -345,6 +348,7 @@ struct GitHubReleasesView: View {
             guard !loaded else { return }
             await load()
         }
+        .hidesFloatingTabBar()
     }
 
     private func load() async {
@@ -422,6 +426,7 @@ struct GitHubSettingsView: View {
         .navigationTitle("GitHub")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { token = app.settings.githubToken }
+        .hidesFloatingTabBar()
     }
 
     private func mirrorRow(name: String, prefix: String) -> some View {

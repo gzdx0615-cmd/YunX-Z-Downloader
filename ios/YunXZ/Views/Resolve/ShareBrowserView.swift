@@ -99,6 +99,7 @@ struct ShareBrowserView: View {
                   app.accounts.list(kind).first?.updatedAt != loginStamp else { return }
             Task { await model.retry(with: model.pwd) }
         }) { LoginSheet(kind: $0) }
+        .hidesFloatingTabBar()
     }
 
     // MARK: 标题块

@@ -31,6 +31,10 @@ final class AppModel {
     @ObservationIgnored let background: BackgroundTransfers
 
     var selectedTab: AppTab = .resolve
+    /// 悬浮胶囊标签栏的隐藏计数：push 二级页面时 +1，退出 -1；>0 时悬浮栏收起。
+    /// 悬浮栏浮在 TabView 最外层，不收起会盖住二级页自己的底部操作条（如「开始下载」）。
+    var floatingBarHideCount = 0
+    var hidesFloatingTabBar: Bool { floatingBarHideCount > 0 }
     var toast: Toast?
     /// 当前页面底部浮动操作条的高度（按页面登记，取最高的）：轻提示抬到它上方，不盖住主按钮
     var toastLifts: [UUID: CGFloat] = [:]

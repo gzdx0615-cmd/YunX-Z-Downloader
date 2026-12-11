@@ -144,6 +144,7 @@ struct VideoResultView: View {
         .sheet(item: $batchJob) { BatchView(job: $0) }
         .sheet(item: $loginKind) { LoginSheet(kind: $0) }
         .task(id: result.medias.map(\.id)) { await probeAll() }
+        .hidesFloatingTabBar()
     }
 
     /// 该平台的登录已失效：解析结果可能不完整（清晰度受限、拿不到需登录的内容），旁边就是重新登录入口

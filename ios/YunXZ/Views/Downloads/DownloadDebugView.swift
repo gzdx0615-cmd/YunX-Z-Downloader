@@ -52,6 +52,7 @@ struct DownloadDebugView: View {
             guard let item, item.status == .completed, let url = app.downloads.fileURL(item) else { hashTarget = nil; return }
             hashTarget = DownloadsView.isDirectory(url) ? nil : url
         }
+        .hidesFloatingTabBar()
     }
 
     private func content(_ item: DownloadItem) -> some View {

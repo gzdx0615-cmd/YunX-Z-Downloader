@@ -22,6 +22,7 @@ struct MyDriveView: View {
             }
             .background(Color.paper)
         }
+        .hidesFloatingTabBar()
     }
 }
 
@@ -179,6 +180,7 @@ struct DriveFolderView: View {
                 perform("已移动") { try await manager.move([file], to: target) }
             }
         }
+        .hidesFloatingTabBar()
     }
 
     private var namingTitle: String {
@@ -399,6 +401,7 @@ struct DriveFolderPicker: View {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
             }
         }
+        .hidesFloatingTabBar()
     }
 
     private struct PickerLevel: View {
@@ -455,6 +458,7 @@ struct DriveFolderPicker: View {
                 guard !loaded else { return }
                 await load()
             }
+            .hidesFloatingTabBar()
         }
 
         private func load() async {
@@ -494,6 +498,7 @@ struct QuotaBar: View {
             ProgressLine(value: ratio, tint: ratio > 0.9 ? Color.clayInk : nil)
         }
         .padding(.vertical, 4)
+        .hidesFloatingTabBar()
     }
 }
 
@@ -558,5 +563,6 @@ struct UploadRow: View {
                 .accessibilityLabel(failed ? "移除" : "取消上传")
         }
         .padding(.vertical, 4)
+        .hidesFloatingTabBar()
     }
 }
