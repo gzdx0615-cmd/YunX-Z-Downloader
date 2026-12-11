@@ -7,7 +7,7 @@
 # 云析 YunX-Z · iOS / iPadOS
 
 <p>
-<img alt="version" src="https://img.shields.io/badge/version-2.0.1%20(4)-3B54C8"> <img alt="platform" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-000000"> <img alt="swift" src="https://img.shields.io/badge/SwiftUI-%40Observable-6C4BC4"> <img alt="license" src="https://img.shields.io/badge/license-AGPL--3.0-2E7D4F">
+<img alt="version" src="https://img.shields.io/badge/version-2.1.0%20(5)-3B54C8"> <img alt="platform" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-000000"> <img alt="swift" src="https://img.shields.io/badge/SwiftUI-%40Observable-6C4BC4"> <img alt="license" src="https://img.shields.io/badge/license-AGPL--3.0-2E7D4F">
 </p>
 
 **粘贴一个链接，剩下的交给云析。**
@@ -57,7 +57,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 版本 | `2.0.1`（build `4`） |
+| 版本 | `2.1.0`（build `5`） |
 | Bundle ID | `com.yunxz.ios` |
 | 系统要求 | iOS / iPadOS 17.0+ |
 | 设备 | iPhone 与 iPad 通用 |
@@ -181,15 +181,16 @@
 <img src="docs/images/navigation.png" alt="导航结构" width="100%">
 </div>
 
-顶层是 `TabView` **三个标签**（均用于导航，不是动作按钮），每个标签内部一个 `NavigationStack`；iOS 18 起 iPad 上标签栏可展开为侧栏：
+顶层是 `TabView` **四个标签**（解析 / 下载 / 我的 / 工具，均用于导航），原生标签栏隐藏，改为**悬浮磨砂胶囊**导航；选中态是浅靛蓝胶囊 + 图标 + 文字，下载标签带进行中数量角标。每个标签内部一个 `NavigationStack`：
 
 | 标签 | 主要内容 | 次级入口 |
 | --- | --- | --- |
 | **解析** | 控制台首屏（进行中 / 已完成 / 收藏三指标）、编号「三步开始」、收藏两列网格、支持平台默认收起可展开、最近记录状态轨、底部链接输入框 | 解析记录、从收藏打开、结果 sheet、支持平台图标墙 |
 | **下载** | 传输概览四指标（进行中 / 已完成 / 失败 / 排队）+ 迷你趋势图、队列分组、每张任务卡左侧 `StatusRail` 状态轨 | 已下载文件、清空记录、系统预览、导出 |
-| **我的** | 页眉、网盘 / 视频平台账户行状态轨、外观三态与强调色、音频码率、存储、关于 | 解析记录、已下载文件、登录、开源许可 |
+| **我的** | 页眉、网盘 / 视频平台账户行状态轨、外观三态与强调色、音频码率、存储、关于 | 解析记录、已下载文件、登录、关于云析 / 隐私政策 / 开源许可（均为 App 内原生页） |
+| **工具** | 网页嗅探 / 批量解析 / 网盘 / 音频提取 / 视频保存 / 平台目录 / 短链展开 / 磁力种子 / 全部设置九宫格 | 跳解析页粘贴、App 内平台目录、App 内设置 |
 
-**与 2.0 的差异**：原「平台」独立标签已并入解析页——68 个平台目录改为首屏一行摘要，点开才展开图标墙（渐进披露），首屏不再被图标占满；下载页标签上会显示进行中任务数角标。
+**2.1 二次重做**：底部换悬浮磨砂胶囊四标签，新增「工具」页聚合进阶能力；全 App 去掉顶部大字，改紧凑页眉；Logo / AppIcon 换成自有 Y 形标识；关于 / 许可 / 隐私重构为云析品牌页（隐私政策 App 内原生、不再跳外链）。
 
 结果不是新页面，而是 **sheet**（带拖拽指示器）：解析完成后从底部弹出「解析结果」，选好保存方式再确认下载。这样输入框与结果在同一上下文里，返回即可重新粘贴。
 
@@ -402,7 +403,7 @@
 这一节写给想看实现的人。设计审查记录在 [`docs/HIG_REVIEW_2.0.md`](docs/HIG_REVIEW_2.0.md)。2.1 起界面重构为**系统语义色 + SF Pro + SF Symbols + 单一可切换强调色**；3.0 在此基础上做了「传输控制台」深度重做——统一的间距/圆角/动效刻度、语义状态色与 `StatusRail` 状态轨、逐屏重排的信息架构与卡片列表，功能与导航结构不变。
 
 **结构与层级**
-标签栏只做导航，三个标签用 SF Symbols 填充变体；新增内容用 push，临时结果用 sheet，可调整高度的 sheet 带拖拽指示器；危险操作用 `confirmationDialog` / 红色按钮并二次确认。
+标签栏只做导航，四个标签用 SF Symbols 填充变体 + 悬浮胶囊；新增内容用 push，临时结果用 sheet，可调整高度的 sheet 带拖拽指示器；危险操作用 `confirmationDialog` / 红色按钮并二次确认。
 
 **排版**
 全部使用 SF Pro 与系统文本样式：`.largeTitle / .title2 / .body / .callout / .footnote / .caption`。不再加载内置衬线字体；数字用等宽数字（`.monospacedDigit()`），进度和体积不会跳动。
@@ -562,14 +563,14 @@ zip -qry YunX-Z-iOS.ipa Payload
 
 | 项 | 位置 | 当前值 |
 | --- | --- | --- |
-| `MARKETING_VERSION` | `YunXZ.xcodeproj/project.pbxproj` | `2.0.1` |
-| `CURRENT_PROJECT_VERSION` | 同上 | `4` |
-| 发布标签 | Git tag | `ios-v2.0.1` |
+| `MARKETING_VERSION` | `YunXZ.xcodeproj/project.pbxproj` | `2.1.0` |
+| `CURRENT_PROJECT_VERSION` | 同上 | `5` |
+| 发布标签 | Git tag | `ios-v2.1.0` |
 
 标签必须严格等于 `ios-v` + `MARKETING_VERSION`，否则工作流第一步就报错退出（刻意设的护栏）。
 
 ```bash
-git tag ios-v2.0.1 && git push origin ios-v2.0.1
+git tag ios-v2.1.0 && git push origin ios-v2.1.0
 ```
 
 流水线（仓库根 `.github/workflows/ios.yml`，macOS runner，无需本地 Xcode）：

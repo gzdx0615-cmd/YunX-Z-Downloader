@@ -68,21 +68,21 @@ YunX-Z 是一款持续完善的 macOS 下载工具，由 [gzdx0615-cmd](https://
 
 | 层面 | 变更 | 具体内容 |
 | --- | --- | --- |
-| 界面架构 | **整体重做** | 用 SwiftUI 按 Apple HIG 从零重排全部页面：4 个标签收为 **3 个**（解析 / 下载 / 我的），原「平台」独立标签并入解析页的渐进披露入口；解析结果由独立页面改为 **sheet**（带拖拽指示器），输入框与结果保持同一上下文 |
+| 界面架构 | **整体重做（2.1 再升级）** | 用 SwiftUI 按 Apple HIG 从零重排全部页面：底部为**悬浮磨砂胶囊四标签**（解析 / 下载 / 我的 / 工具），选中态浅靛蓝胶囊 + 图标 + 文字 + 角标；新增独立工具页九宫格。解析结果用 **sheet**（带拖拽指示器），输入框与结果保持同一上下文 |
 | 设计语言 | 新增「传输控制台」 | 签名元素 `StatusRail` 状态轨 + `MetricBlock` 指标块 + `PageHeading` 页眉。解析页改为「控制台首屏」（进行中 / 已完成 / 收藏三指标 + 编号三步开始 + 收藏两列网格 + 支持平台默认收起 + 最近记录状态轨）；下载页改为「传输概览」四指标 + 迷你趋势图 + 任务卡状态轨；账户页加页眉与网盘 / 视频平台行状态轨。卡片、列表行、间距、信息密度、留白节奏、功能入口与组织顺序全部重排 |
 | 视觉系统 | **重新配色与排版** | 系统语义色 + 靛蓝强调色（浅 `#2C5FCC` / 深 `#9CC0FF`），五种主题色与自定义色；修正次级 / 三级文字的自定义动态色对比度（浅 6.77:1 / 5.35:1，深 8.56:1 / 6.37:1）；SF Pro 语义字号 + 等宽数字，移除内置衬线字体；40 个界面图标全部映射 SF Symbols；8pt 网格、圆角刻度、真弹簧入场动效 |
-| 无障碍 | 补齐 HIG 要求 | 深色模式三态（默认跟随系统）、Dynamic Type 全档位、44pt 最小点击区、图标按钮 `accessibilityLabel`、状态用「文字 + 图标」双通道、`reduceMotion` 自动降级、iPad `readableWidth(720)`、iOS 18 可展开侧栏标签栏 |
+| 无障碍 | 补齐 HIG 要求 | **所有页面无顶部大字**，改用紧凑页眉，把首屏让给可交互内容；深色模式三态（默认跟随系统）、Dynamic Type 全档位、44pt 最小点击区、图标按钮 `accessibilityLabel`、状态用「文字 + 图标」双通道、`reduceMotion` 自动降级、iPad `readableWidth(720)` |
 | 新增功能 | **LAME 真 MP3** | 每个能解析出媒体的结果都可「仅保存音频」：`AVAssetExportSession` 抽完整音轨（含人声与背景声，不做人声分离）→ **LAME 真实编码为 MP3**，可选 128 / 192 / 320 kbps。iOS 内置编码器只提供 AAC，因此不是改后缀 |
 | 新增功能 | X / Twitter 优先链路 | `YunXXParser` 让 X 公开帖子优先走云析原有的 syndication 接口，失败自动回落 CloudnKit；不向媒体 CDN 转发账号 Cookie |
 | 新增功能 | 文件与相册闭环 | 真实落盘 `Documents/Downloads`；`UIFileSharingEnabled` + `LSSupportsOpeningDocumentsInPlace` 让「文件」App 可见；`QLPreviewController` App 内预览 / 播放、`ShareLink` 导出；`PHPhotoLibrary` 仅「添加」权限写入相册，失败写明原因并可手动补存 |
 | 新增功能 | 记录与清理策略 | 解析记录、下载记录、收藏（`history.json` / `bookmarks.json`，上限 30 条）单条删 / 全清；删除任务时明确询问「保留文件 / 连文件一起删」，不会悄悄删文件 |
 | 新增功能 | 系统级扩展 | 分享扩展 `YunXZShare`（其它 App 分享链接 → `yunxz://resolve`）、Live Activity / 灵动岛小组件 `YunXZWidget`、首启须知与更新提示、`URLSession` background session 后台续传、完成通知汇总 |
-| 工程与标识 | 本地化改造 | Bundle ID `com.yunxz.ios`、同心圆 App 图标、简体中文界面、3 个 target；SwiftUI + Observation，**无第三方界面依赖** |
+| 工程与标识 | 本地化改造 | Bundle ID `com.yunxz.ios`、**自有 Y 形品牌标识**（Logo 与 AppIcon 不再使用与原作字节级相同的图片）、简体中文界面、3 个 target；SwiftUI + Observation，**无第三方界面依赖** |
 | 打包与发版 | 新增 | GitHub Actions 在 macOS runner 编译未签名 IPA、生成 `altstore.json` 侧载源、标签版本护栏；新增 `scripts/validate-ipa.sh` 校验 `Info.plist` 必备字段，**修复了自签报 `MissingBundleExecutable` 的坏包** |
 
 **保留自 Cloudn、未改动的部分**：59 个平台专用适配器与隐藏 `WKWebView` / JS 嗅探、35 个网盘 / 上传源；HLS / m3u8 的 master playlist、分片并发、AES-128 解密与 TS / fMP4 重封装；`DownloadEngine` 的分片传输、断点续传与任务持久化；网盘浏览 / 转存 / 上传、Keychain 登录态；GitHub、Torrent（磁力 / BT：DHT、tracker、`ut_metadata`、分片 SHA1）与 HTTP / JSON 基础能力；多画质、合集与批量解析。
 
-### 支持什么功能（2.0.1 / build 4）
+### 支持什么功能（2.1.0 / build 5）
 
 | 类别 | 能力 |
 | --- | --- |
@@ -91,12 +91,12 @@ YunX-Z 是一款持续完善的 macOS 下载工具，由 [gzdx0615-cmd](https://
 | 保存与打开 | 文件名取服务端建议名并清洗非法字符、截断、重名加序号；「文件」App › 我的 iPhone › 云析 可见；App 内「已下载文件」用 QuickLook 预览 / 播放，右滑导出到 iCloud 或其它 App；视频 / 图片按设置写入相册（仅「添加」权限） |
 | 音频 | 「仅保存音频」→ 抽完整音轨 → LAME 编码为**真 MP3**（128 / 192 / 320 kbps），不进相册，留在「文件」 |
 | 记录与清理 | 解析记录单条删 / 全清；下载记录左滑删、清空已完成 / 全部；收藏两列网格；删除时「保留文件 / 连文件一起删」二选一 |
-| 界面与系统 | 3 标签导航、sheet 结果页、浅色 / 深色 / 跟随系统三态、五种强调色、Dynamic Type、SF Symbols、状态轨与指标块、iPad 通用（`UIDeviceFamily = 1,2`）、iOS 17.0+ |
+| 界面与系统 | **悬浮磨砂胶囊四标签导航**（解析 / 下载 / 我的 / 工具）、工具页九宫格、**全页面无顶部大字**、sheet 结果页、浅色 / 深色 / 跟随系统三态、五种强调色、Dynamic Type、SF Symbols、状态轨与指标块、iPad 通用（`UIDeviceFamily = 1,2`）、iOS 17.0+ |
 | 扩展 | 分享扩展接收外部链接、Live Activity / 灵动岛显示下载进度、首启须知、更新提示、通知汇总 |
 
 | 项 | 值 |
 | --- | --- |
-| 版本 | **2.0.1（build 4）** |
+| 版本 | **2.1.0（build 5）** |
 | 内核来源 | [Cloudn](https://github.com/mengangs/Cloudn) · AGPL-3.0 · 作者 mengangs |
 | 系统要求 | iOS / iPadOS **17.0+**，同一个 IPA 同时适配 iPhone 与 iPad |
 | 界面框架 | SwiftUI + Observation，无第三方依赖 |

@@ -168,7 +168,7 @@ private struct FloatingTabBar: View {
             .foregroundStyle(on ? Color.accentColor : Color.ink2)
             .frame(maxWidth: .infinity, minHeight: 46)
             .contentShape(Rectangle())
-            .background(on ? Color.accentColor.opacity(0.12), in: Capsule(style: .continuous))
+            .background(on ? Color.accentColor.opacity(0.12) : Color.clear, in: Capsule(style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(item.title)
