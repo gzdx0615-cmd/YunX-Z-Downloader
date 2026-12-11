@@ -7,7 +7,7 @@
 # 云析 YunX-Z · iOS / iPadOS
 
 <p>
-<img alt="version" src="https://img.shields.io/badge/version-2.1.1%20(7)-3B54C8"> <img alt="platform" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-000000"> <img alt="swift" src="https://img.shields.io/badge/SwiftUI-%40Observable-6C4BC4"> <img alt="license" src="https://img.shields.io/badge/license-AGPL--3.0-2E7D4F">
+<img alt="version" src="https://img.shields.io/badge/version-2.1.2%20(8)-3B54C8"> <img alt="platform" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-000000"> <img alt="swift" src="https://img.shields.io/badge/SwiftUI-%40Observable-6C4BC4"> <img alt="license" src="https://img.shields.io/badge/license-AGPL--3.0-2E7D4F">
 </p>
 
 **粘贴一个链接，剩下的交给云析。**
@@ -57,7 +57,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 版本 | `2.1.1`（build `7`） |
+| 版本 | `2.1.2`（build `8`） |
 | Bundle ID | `com.yunxz.ios` |
 | 系统要求 | iOS / iPadOS 17.0+ |
 | 设备 | iPhone 与 iPad 通用 |
@@ -113,7 +113,7 @@
 
 - GitHub Actions 在 macOS runner 上编译未签名 IPA，生成 `altstore.json` 侧载源，标签严格等于 `ios-v` + `MARKETING_VERSION`；
 - 新增 `scripts/validate-ipa.sh`：打包后校验主 App、Share / Widget 扩展与 Framework 的 `CFBundleIdentifier` / `CFBundleExecutable` / `CFBundleVersion` 及可执行文件是否存在，字段缺失即让流水线失败；
-- **修复自签安装报错**：早前 `ios-v2.0.0` 的包 `Info.plist` 漏了 `CFBundleExecutable`，zsign 类签名器会报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!`、安装报 `MissingBundleExecutable`。该坏版本已移除，当前 `ios-v2.1.1` 补齐字段并通过校验。
+- **修复自签安装报错**：早前 `ios-v2.0.0` 的包 `Info.plist` 漏了 `CFBundleExecutable`，zsign 类签名器会报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!`、安装报 `MissingBundleExecutable`。该坏版本已移除，当前 `ios-v2.1.2` 补齐字段并通过校验。
 
 ---
 
@@ -515,15 +515,15 @@ https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altsto
 
 ### 方式二：直接装 IPA
 
-从 [iOS 最新版 Release（ios-v2.1.1）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.1.1) 下载 `YunX-Z-iOS-ios-v2.1.1.ipa`，用 **Sideloadly / AltStore / SideStore / TrollStore** 安装。
+从 [iOS 最新版 Release（ios-v2.1.2）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.1.2) 下载 `YunX-Z-iOS-ios-v2.1.2.ipa`，用 **Sideloadly / AltStore / SideStore / TrollStore** 安装。
 
 推荐 Sideloadly：把 IPA 拖进去，填自己的 Apple ID，它会自动重签并安装。免费账号签名 **7 天**有效，到期需重签。
 
 > **自签报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!` / 安装报 `MissingBundleExecutable`？**
-> 这是早前 `ios-v2.0.0` 的包缺少 `CFBundleExecutable` 导致的（该版本及其 Release 已移除）；当前 **v2.1.1** 已补齐字段并通过流水线校验，换用即可。校验手上的 IPA：
+> 这是早前 `ios-v2.0.0` 的包缺少 `CFBundleExecutable` 导致的（该版本及其 Release 已移除）；当前 **v2.1.2** 已补齐字段并通过流水线校验，换用即可。校验手上的 IPA：
 >
 > ```bash
-> unzip -p YunX-Z-iOS-ios-v2.1.1.ipa Payload/YunXZ.app/Info.plist \
+> unzip -p YunX-Z-iOS-ios-v2.1.2.ipa Payload/YunXZ.app/Info.plist \
 >   | plutil -extract CFBundleExecutable raw -o -
 > # 应输出 YunXZ
 > ```
@@ -563,14 +563,14 @@ zip -qry YunX-Z-iOS.ipa Payload
 
 | 项 | 位置 | 当前值 |
 | --- | --- | --- |
-| `MARKETING_VERSION` | `YunXZ.xcodeproj/project.pbxproj` | `2.1.1` |
+| `MARKETING_VERSION` | `YunXZ.xcodeproj/project.pbxproj` | `2.1.2` |
 | `CURRENT_PROJECT_VERSION` | 同上 | `5` |
-| 发布标签 | Git tag | `ios-v2.1.1` |
+| 发布标签 | Git tag | `ios-v2.1.2` |
 
 标签必须严格等于 `ios-v` + `MARKETING_VERSION`，否则工作流第一步就报错退出（刻意设的护栏）。
 
 ```bash
-git tag ios-v2.1.1 && git push origin ios-v2.1.1
+git tag ios-v2.1.2 && git push origin ios-v2.1.2
 ```
 
 流水线（仓库根 `.github/workflows/ios.yml`，macOS runner，无需本地 Xcode）：
@@ -586,12 +586,12 @@ git tag ios-v2.1.1 && git push origin ios-v2.1.1
 | Publish release | 创建/更新 Release（prerelease） |
 | Sync altstore source | 把 `altstore.json` 同步到 `main:ios/altstore.json`，commit 带 `[skip ci]` |
 
-产物：`YunX-Z-iOS-ios-v2.1.1.ipa` + `SHA256SUMS.txt` + `altstore.json`。
+产物：`YunX-Z-iOS-ios-v2.1.2.ipa` + `SHA256SUMS.txt` + `altstore.json`。
 
 校验下载：
 
 ```bash
-shasum -a 256 YunX-Z-iOS-ios-v2.1.1.ipa
+shasum -a 256 YunX-Z-iOS-ios-v2.1.2.ipa
 # 与 Release 里的 SHA256SUMS.txt 比对
 ```
 
@@ -647,11 +647,11 @@ shasum -a 256 YunX-Z-iOS-ios-v2.1.1.ipa
 
 ## 18. 版本与历史说明
 
-本目录当前版本为 **`2.1.1`（build 7）**：
+本目录当前版本为 **`2.1.2`（build 8）**：
 
-- 版本号 `2.1.1`（build `7`）对应 IPA 里真实的 `CFBundleShortVersionString` / `CFBundleVersion`，与安装后「我的 › 关于」里显示的一致；`MARKETING_VERSION` 与 `CURRENT_PROJECT_VERSION` 在 `YunXZ.xcodeproj/project.pbxproj` 中同为 `2.1.1` / `7`。
-- 仓库历史已重写：早前的 iOS 迭代提交合并为一次恢复提交，旧的 `ios-v1.0.3`、`ios-v2.0.0` 标签与发布记录已从远端移除；`ios-v2.0.1`（HIG 3.0 传输控制台版）与 `ios-v2.1.1`（悬浮胶囊四标签二次重做版）为当前 iOS 发布标签，最新为 **`ios-v2.1.1`**。
-- 当前最新版 **`ios-v2.1.1`**（build 7）：在 HIG 3.0 基础上做二次全 UI 重做——悬浮磨砂胶囊四标签（解析 / 下载 / 我的 / 工具）、工具页九宫格、全页面无顶部大字、自有 Y 形 Logo / AppIcon、关于 / 许可 / 隐私重构为云析品牌页（隐私政策 App 内原生，不再跳外链）。本次修复悬浮栏在 push 二级页面时遮挡底部操作按钮的问题：进入解析结果 / 网盘 / GitHub / 设置等页面时胶囊栏自动淡出下沉，返回后恢复。内置 CloudnKit 解析内核、分享扩展与 Live Activity，自签校验通过。
+- 版本号 `2.1.2`（build `8`）对应 IPA 里真实的 `CFBundleShortVersionString` / `CFBundleVersion`，与安装后「我的 › 关于」里显示的一致；`MARKETING_VERSION` 与 `CURRENT_PROJECT_VERSION` 在 `YunXZ.xcodeproj/project.pbxproj` 中同为 `2.1.2` / `8`。
+- 仓库历史已重写：早前的 iOS 迭代提交合并为一次恢复提交，旧的 `ios-v1.0.3`、`ios-v2.0.0` 标签与发布记录已从远端移除；`ios-v2.0.1`（HIG 3.0 传输控制台版）与 `ios-v2.1.2`（悬浮胶囊四标签二次重做版）为当前 iOS 发布标签，最新为 **`ios-v2.1.2`**。
+- 当前最新版 **`ios-v2.1.2`**（build 8）：在 HIG 3.0 基础上做二次全 UI 重做——悬浮磨砂胶囊四标签（解析 / 下载 / 我的 / 工具）、工具页九宫格、全页面无顶部大字、自有 Y 形 Logo / AppIcon、关于 / 许可 / 隐私重构为云析品牌页（隐私政策 App 内原生，不再跳外链）。本次修复悬浮栏在 push 二级页面时遮挡底部操作按钮的问题：进入解析结果 / 网盘 / GitHub / 设置等页面时胶囊栏自动淡出下沉，返回后恢复；下载页与 GitHub 目录页补齐紧凑导航标题，全页面无顶部大字。内置 CloudnKit 解析内核、分享扩展与 Live Activity，自签校验通过。
 - 包已通过 `scripts/validate-ipa.sh` 校验（主 App / 扩展 / Framework 的 Bundle ID、可执行文件与版本齐全），`SHA256SUMS.txt` 与云端构建记录一致。
 
 > 之所以要重置，是因为早前版本的下载是「界面演示」而非真实落盘，留着会误导人；`ios-v2.0.0` 又放出过装不上的坏包。现在的版本说什么，就是什么。

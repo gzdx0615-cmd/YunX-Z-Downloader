@@ -82,7 +82,7 @@ YunX-Z 是一款持续完善的 macOS 下载工具，由 [gzdx0615-cmd](https://
 
 **保留自 Cloudn、未改动的部分**：59 个平台专用适配器与隐藏 `WKWebView` / JS 嗅探、35 个网盘 / 上传源；HLS / m3u8 的 master playlist、分片并发、AES-128 解密与 TS / fMP4 重封装；`DownloadEngine` 的分片传输、断点续传与任务持久化；网盘浏览 / 转存 / 上传、Keychain 登录态；GitHub、Torrent（磁力 / BT：DHT、tracker、`ut_metadata`、分片 SHA1）与 HTTP / JSON 基础能力；多画质、合集与批量解析。
 
-### 支持什么功能（2.1.1 / build 7）
+### 支持什么功能（2.1.2 / build 8）
 
 | 类别 | 能力 |
 | --- | --- |
@@ -96,7 +96,7 @@ YunX-Z 是一款持续完善的 macOS 下载工具，由 [gzdx0615-cmd](https://
 
 | 项 | 值 |
 | --- | --- |
-| 版本 | **2.1.1（build 7）** |
+| 版本 | **2.1.2（build 8）** |
 | 内核来源 | [Cloudn](https://github.com/mengangs/Cloudn) · AGPL-3.0 · 作者 mengangs |
 | 系统要求 | iOS / iPadOS **17.0+**，同一个 IPA 同时适配 iPhone 与 iPad |
 | 界面框架 | SwiftUI + Observation，无第三方依赖 |
@@ -117,11 +117,11 @@ YunX-Z 是一款持续完善的 macOS 下载工具，由 [gzdx0615-cmd](https://
 https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altstore.json
 ```
 
-**直接装 IPA**：从 [iOS 最新版 Release（ios-v2.1.1）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.1.1) 下载 `YunX-Z-iOS-ios-v2.1.1.ipa`，用 Sideloadly 填入自己的 Apple ID 重签安装（免费账号签名 7 天有效）。
+**直接装 IPA**：从 [iOS 最新版 Release（ios-v2.1.2）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.1.2) 下载 `YunX-Z-iOS-ios-v2.1.2.ipa`，用 Sideloadly 填入自己的 Apple ID 重签安装（免费账号签名 7 天有效）。
 
 > iOS 包标记为 `Pre-release`，不会出现在 Release 列表的「Latest」位置；侧载源因此走仓库固定路径，而非 `releases/latest`（后者会跳过 prerelease 并返回 404）。
 >
-> 早前 `ios-v2.0.0` 的包因 `Info.plist` 缺 `CFBundleExecutable`，自签会报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!` / `MissingBundleExecutable`。该版本已移除，请用 **v2.1.1**；发版流水线现在会运行 `scripts/validate-ipa.sh`，字段缺失即失败，不会再放出这种包。
+> 早前 `ios-v2.0.0` 的包因 `Info.plist` 缺 `CFBundleExecutable`，自签会报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!` / `MissingBundleExecutable`。该版本已移除，请用 **v2.1.2**；发版流水线现在会运行 `scripts/validate-ipa.sh`，字段缺失即失败，不会再放出这种包。
 
 ### 文档
 
@@ -135,10 +135,10 @@ https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altsto
 IPA 由 [iOS 打包工作流](.github/workflows/ios.yml)在 GitHub 的 macOS runner 上编译，标签用 `ios-v*` 前缀，与 macOS 的 `v*` 版本线互不影响；标签必须严格等于 `ios-v` + `MARKETING_VERSION`，否则第一步即报错退出。
 
 ```bash
-git tag ios-v2.1.1 && git push origin ios-v2.1.1
+git tag ios-v2.1.2 && git push origin ios-v2.1.2
 ```
 
-产物：`YunX-Z-iOS-ios-v2.1.1.ipa` + `SHA256SUMS.txt` + `altstore.json`（同步到 `main:ios/altstore.json` 供 AltStore 长期引用）。
+产物：`YunX-Z-iOS-ios-v2.1.2.ipa` + `SHA256SUMS.txt` + `altstore.json`（同步到 `main:ios/altstore.json` 供 AltStore 长期引用）。
 
 ## 构建
 
@@ -159,7 +159,7 @@ git tag ios-v2.1.1 && git push origin ios-v2.1.1
 
 macOS 桌面版安装包请到 [Releases 页](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases) 下载：M 系列 Mac 选择 `arm64.dmg`，Intel Mac 选择 `x86_64.dmg`（`v1.3.6-beta1` 为历史测试版，其标签与发布记录在仓库历史整理时已移除，故不再直链到具体 tag）。
 
-iOS / iPadOS 端为未签名 IPA：从 [iOS 最新版 Release（ios-v2.1.1）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.1.1) 下载 `YunX-Z-iOS-ios-v2.1.1.ipa`，用 AltStore / SideStore / Sideloadly 安装到 iOS 17+ 设备；或在 AltStore 中添加侧载源 `https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altstore.json`。同一个包同时适配 iPhone 与 iPad，校验值见 Release 内的 `SHA256SUMS.txt`。
+iOS / iPadOS 端为未签名 IPA：从 [iOS 最新版 Release（ios-v2.1.2）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.1.2) 下载 `YunX-Z-iOS-ios-v2.1.2.ipa`，用 AltStore / SideStore / Sideloadly 安装到 iOS 17+ 设备；或在 AltStore 中添加侧载源 `https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altstore.json`。同一个包同时适配 iPhone 与 iPad，校验值见 Release 内的 `SHA256SUMS.txt`。
 
 2026-11-30 的两种 Mac 架构构建均完成原生测试、从 DMG 安装和启动检查。系统读取的图标在 128 像素画布上为 102 像素，对照 Finder 的 104 像素，比例检查通过。截图、图标报告与 SHA-256 随 Release 提供；X 公开视频解析及视频数据读取另经线上测试。
 
@@ -169,7 +169,7 @@ Linux 可验证 Kotlin/JVM 编译、数据库迁移、下载器与本地桥接�
 Mac 启动界面和钥匙串兼容测试已经 CI 验证；JCEF 登录、JavaFX 解码、Dock/菜单栏实际交互、Gopeed 下载及用户机器上的安装仍需逐项实测。
 各平台线上解析与实际下载需要可用链接，部分需要本人登录账号；本次没有使用用户的账号。
 
-iOS / iPadOS 端在云端 macOS runner 上编译通过（`BUILD SUCCEEDED`），产物为 arm64 未签名 IPA，`UIDeviceFamily = [1,2]` 同时含 iPhone 与 iPad。当前 `ios-v2.1.1`（build 7）已用 `scripts/validate-ipa.sh` 校验：主 App、Share / Widget 扩展的 `CFBundleIdentifier` / `CFBundleExecutable` / `CFBundleVersion` 齐全，可执行文件存在，SHA256 与云端构建记录完全一致（`1518c00e…0f5b`）。2.1 是 Apple HIG 二次全 UI 重做版：**悬浮磨砂胶囊四标签**（解析 / 下载 / 我的 / 工具）、工具页九宫格、**全页面无顶部大字**、自有 Y 形 Logo / AppIcon、关于 / 许可 / 隐私重构为云析品牌页（隐私政策 App 内原生）。解析内核沿用 CloudnKit，具备真实解析、下载、HLS 合并、网盘与 LAME 真 MP3 能力。由于本地无 Xcode / iOS SDK，真机行为（分享扩展跳转、灵动岛、各平台实际解析结果、深色模式与 Dynamic Type 实机观感）仍需装机验证。
+iOS / iPadOS 端在云端 macOS runner 上编译通过（`BUILD SUCCEEDED`），产物为 arm64 未签名 IPA，`UIDeviceFamily = [1,2]` 同时含 iPhone 与 iPad。当前 `ios-v2.1.2`（build 8）已用 `scripts/validate-ipa.sh` 校验：主 App、Share / Widget 扩展的 `CFBundleIdentifier` / `CFBundleExecutable` / `CFBundleVersion` 齐全，可执行文件存在，SHA256 与云端构建记录完全一致（`54b4a804…2060`）。2.1 是 Apple HIG 二次全 UI 重做版：**悬浮磨砂胶囊四标签**（解析 / 下载 / 我的 / 工具）、工具页九宫格、**全页面无顶部大字**、自有 Y 形 Logo / AppIcon、关于 / 许可 / 隐私重构为云析品牌页（隐私政策 App 内原生）。解析内核沿用 CloudnKit，具备真实解析、下载、HLS 合并、网盘与 LAME 真 MP3 能力。由于本地无 Xcode / iOS SDK，真机行为（分享扩展跳转、灵动岛、各平台实际解析结果、深色模式与 Dynamic Type 实机观感）仍需装机验证。
 
 ## 开源协议
 
