@@ -79,14 +79,14 @@
 
 | 维度 | 原状 | 现在 |
 | --- | --- | --- |
-| 导航 | 4 个标签：解析 / 平台 / 下载 / 我的 | **3 个标签**：解析 / 下载 / 我的；原「平台」目录并入解析页，改为首屏一行摘要 + 点开才展开的图标墙（渐进披露），首屏不再被 68 个图标占满 |
+| 导航 | 4 个标签：解析 / 平台 / 下载 / 我的 | **悬浮磨砂胶囊 4 标签**：解析 / 下载 / 我的 / 工具（选中态浅靛蓝胶囊 + 图标 + 文字 + 角标）。工具页聚合网页嗅探 / 批量 / 网盘 / 音频 / 视频 / 平台目录 / 短链 / 磁力 / 设置；解析页保留支持平台渐进披露 |
 | 结果呈现 | 独立结果页 | **sheet**（带拖拽指示器），输入框与结果在同一上下文，返回即可重新粘贴 |
 | 解析页 | Hero + 输入框 + 图标墙 + 最近记录 | 「控制台首屏」：`PageHeading` 页眉 + **三指标**（进行中 / 已完成 / 收藏）+ 编号「三步开始」+ 收藏两列网格 + 支持平台可展开 + 最近记录带 `StatusRail` 状态轨；链接输入框停在底部，随键盘上移 |
 | 下载页 | 任务列表 | 「传输概览」**四指标**（进行中 / 已完成 / 失败 / 排队）+ 迷你趋势图 + 队列分组 + 每张任务卡左侧 `StatusRail` 状态轨 |
 | 账户页 | 分组列表 | 页眉 + 网盘 / 视频平台账户行状态轨 + 容量显示 + 登录状态标识 |
 | 签名视觉 | — | 新增 `StatusRail`：一条竖向色轨同时表达「排队 / 进行中 / 完成 / 失败」，配合文字与图标，不只靠颜色 |
 
-其余重排：首次启动须知 `NoticeSheet`、更新提示 `UpdateSheet`、危险操作统一 `confirmationDialog` + 二次确认、Toast 通知汇总、可调整高度 sheet 的拖拽指示器、iPad `readableWidth(720)` 居中留白、iOS 18 起 `sidebarAdaptable` 在 iPad 上可展开为侧栏。
+其余重排：**全页面去掉顶部大字，改紧凑页眉**（`PageHeading` 用 `title3`）；首次启动须知 `NoticeSheet`、更新提示 `UpdateSheet`、危险操作统一 `confirmationDialog` + 二次确认、Toast 通知汇总、可调整高度 sheet 的拖拽指示器、iPad `readableWidth(720)` 居中留白。
 
 ### B. 视觉系统：重新配色 + 重新排版
 
@@ -94,7 +94,7 @@
 | --- | --- |
 | 颜色 | 背景 / 分隔线 / 状态一律用系统语义色（`systemGroupedBackground`、`secondarySystemGroupedBackground`、`separator`、`systemGreen`、`systemRed`），自动适配深浅色与「增强对比」；强调色改为靛蓝（浅 `#2C5FCC` / 深 `#9CC0FF`），设置里仍可切换墨蓝、苔绿等五种主题色与自定义色 |
 | 对比度 | 系统 `secondaryLabel` 在分组底色上不足 4.5:1，改用可测量的自定义动态色：`ink2` `#4B5563` / `#C7CBD1`（6.77:1 / 8.56:1）、`ink3` `#5B6473` / `#A8B0BC`（5.35:1 / 6.37:1）；实心底上的前景按 WCAG 算出，不写死 |
-| 字体 | 全部 SF Pro 语义字号（`.largeTitle / .title2 / .body / .callout / .footnote / .caption`），移除内置衬线字体；数字 `.monospacedDigit()`，进度和体积不跳动 |
+| 字体 | 全部 SF Pro 语义字号（`.title3 / .title2 / .body / .callout / .footnote / .caption`），**不用顶部大字**、移除内置衬线字体；数字 `.monospacedDigit()`，进度和体积不跳动 |
 | 图标 | 40 个界面图标全部映射到 **SF Symbols**，随动态字号、深浅色与减弱动态效果自动适配；平台品牌图标仍用自绘资源 |
 | 间距 / 圆角 | 8pt 网格 `4 / 8 / 12 / 16 / 24 / 32`；卡片 18、瓦片 14、主按钮 14；新增 `Space` / `Radius` / `Motion` 设计令牌 |
 | 动效 | 内容入场用真弹簧 `.spring(response:dampingFraction:)`，60ms 递进延迟；`reduceMotion` 打开时全部降级为静态 |
@@ -107,13 +107,13 @@
 - **文件与相册闭环**：真实落盘 `Documents/Downloads`；`UIFileSharingEnabled` + `LSSupportsOpeningDocumentsInPlace` 让「文件」App 可见；`QLPreviewController` 在 App 内预览 / 播放，`ShareLink` 导出；`PHPhotoLibrary` 仅「添加」权限写入相册，失败写明原因、可长按手动补存。
 - **记录与清理策略**：解析记录、下载记录、收藏（`history.json` / `bookmarks.json`，上限 30 条）单条删 / 全清；删除任务时明确询问「保留文件 / 连文件一起删」，绝不悄悄删文件。
 - **系统级扩展**：分享扩展 `YunXZShare`（其它 App 分享链接 → `yunxz://resolve`）、Live Activity / 灵动岛小组件 `YunXZWidget`、后台 `URLSession` background session 续传、下载完成通知汇总、首启须知与版本更新提示。
-- **工程与标识**：Bundle ID `com.yunxz.ios`、同心圆 App 图标、简体中文界面、3 个 target；`HeadlessWebExtractor`（隐藏 `WKWebView` + JS 注入处理挑战页）、`MediaTools`、`MP3Encoder` 等 22 个应用层服务文件。
+- **工程与标识**：Bundle ID `com.yunxz.ios`、**自有 Y 形 Logo / AppIcon**（不再使用与原作字节级相同的图片）、简体中文界面、3 个 target；`HeadlessWebExtractor`（隐藏 `WKWebView` + JS 注入处理挑战页）、`MediaTools`、`MP3Encoder` 等 22 个应用层服务文件。
 
 ### D. 打包、发版与自签修复
 
 - GitHub Actions 在 macOS runner 上编译未签名 IPA，生成 `altstore.json` 侧载源，标签严格等于 `ios-v` + `MARKETING_VERSION`；
 - 新增 `scripts/validate-ipa.sh`：打包后校验主 App、Share / Widget 扩展与 Framework 的 `CFBundleIdentifier` / `CFBundleExecutable` / `CFBundleVersion` 及可执行文件是否存在，字段缺失即让流水线失败；
-- **修复自签安装报错**：早前 `ios-v2.0.0` 的包 `Info.plist` 漏了 `CFBundleExecutable`，zsign 类签名器会报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!`、安装报 `MissingBundleExecutable`。该坏版本已移除，当前 `ios-v2.0.1` 补齐字段并通过校验。
+- **修复自签安装报错**：早前 `ios-v2.0.0` 的包 `Info.plist` 漏了 `CFBundleExecutable`，zsign 类签名器会报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!`、安装报 `MissingBundleExecutable`。该坏版本已移除，当前 `ios-v2.1.0` 补齐字段并通过校验。
 
 ---
 
@@ -471,7 +471,7 @@ YunX-Z-iOS/
 │   │                         # YunXXParser（X syndication）、MediaTools、下载活动等 22 个文件
 │   ├── Views/                # 按功能分目录：Resolve / Downloads / Settings / Drive /
 │   │                         # Accounts / GitHub / Components，主题在 Components/Theme.swift
-│   └── Assets.xcassets/      # AppIcon（同心圆）/ 平台品牌图标 / 界面图标
+│   └── Assets.xcassets/      # AppIcon（自有 Y 形）/ Logo / 平台品牌图标 / 界面图标
 ├── YunXZShare/               # 分享扩展：外部 App 分享链接 → yunxz://resolve
 ├── YunXZWidget/              # Live Activity：锁屏 / 灵动岛下载进度
 └── Config/                   # Info.plist 与两个扩展的 Info.plist
@@ -515,15 +515,15 @@ https://raw.githubusercontent.com/gzdx0615-cmd/YunX-Z-Downloader/main/ios/altsto
 
 ### 方式二：直接装 IPA
 
-从 [iOS 最新版 Release（ios-v2.0.1）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.0.1) 下载 `YunX-Z-iOS-ios-v2.0.1.ipa`，用 **Sideloadly / AltStore / SideStore / TrollStore** 安装。
+从 [iOS 最新版 Release（ios-v2.1.0）](https://github.com/gzdx0615-cmd/YunX-Z-Downloader/releases/tag/ios-v2.1.0) 下载 `YunX-Z-iOS-ios-v2.1.0.ipa`，用 **Sideloadly / AltStore / SideStore / TrollStore** 安装。
 
 推荐 Sideloadly：把 IPA 拖进去，填自己的 Apple ID，它会自动重签并安装。免费账号签名 **7 天**有效，到期需重签。
 
 > **自签报 `Can't Get BundleID, BundleVersion, or BundleExecute in Info.plist!` / 安装报 `MissingBundleExecutable`？**
-> 这是早前 `ios-v2.0.0` 的包缺少 `CFBundleExecutable` 导致的（该版本及其 Release 已移除）；当前 **v2.0.1** 已补齐字段并通过流水线校验，换用即可。校验手上的 IPA：
+> 这是早前 `ios-v2.0.0` 的包缺少 `CFBundleExecutable` 导致的（该版本及其 Release 已移除）；当前 **v2.1.0** 已补齐字段并通过流水线校验，换用即可。校验手上的 IPA：
 >
 > ```bash
-> unzip -p YunX-Z-iOS-ios-v2.0.1.ipa Payload/YunXZ.app/Info.plist \
+> unzip -p YunX-Z-iOS-ios-v2.1.0.ipa Payload/YunXZ.app/Info.plist \
 >   | plutil -extract CFBundleExecutable raw -o -
 > # 应输出 YunXZ
 > ```
@@ -586,12 +586,12 @@ git tag ios-v2.1.0 && git push origin ios-v2.1.0
 | Publish release | 创建/更新 Release（prerelease） |
 | Sync altstore source | 把 `altstore.json` 同步到 `main:ios/altstore.json`，commit 带 `[skip ci]` |
 
-产物：`YunX-Z-iOS-ios-v2.0.1.ipa` + `SHA256SUMS.txt` + `altstore.json`。
+产物：`YunX-Z-iOS-ios-v2.1.0.ipa` + `SHA256SUMS.txt` + `altstore.json`。
 
 校验下载：
 
 ```bash
-shasum -a 256 YunX-Z-iOS-ios-v2.0.1.ipa
+shasum -a 256 YunX-Z-iOS-ios-v2.1.0.ipa
 # 与 Release 里的 SHA256SUMS.txt 比对
 ```
 
@@ -647,11 +647,11 @@ shasum -a 256 YunX-Z-iOS-ios-v2.0.1.ipa
 
 ## 18. 版本与历史说明
 
-本目录当前版本为 **`2.0.1`（build 4）**：
+本目录当前版本为 **`2.1.0`（build 5）**：
 
-- 版本号 `2.0.1`（build `4`）对应 IPA 里真实的 `CFBundleShortVersionString` / `CFBundleVersion`，与安装后「我的 › 关于」里显示的一致；`MARKETING_VERSION` 与 `CURRENT_PROJECT_VERSION` 在 `YunXZ.xcodeproj/project.pbxproj` 中同为 `2.0.1` / `4`。
-- 仓库历史已重写：早前的 iOS 迭代提交合并为一次恢复提交，旧的 `ios-v1.0.3`、`ios-v2.0.0` 标签与发布记录已从远端移除；`ios-v2.0.1` 标签在修复云端 Swift 编译问题后重建，是**当前唯一的 iOS 发布标签**。
-- 当前发布线只有 **`ios-v2.0.1`**：内置 CloudnKit 解析内核、补齐分享扩展与 Live Activity、修复 `Info.plist` 缺 `CFBundleExecutable` 导致的自签失败，界面为 HIG 3.0「传输控制台」深度重做版。
+- 版本号 `2.1.0`（build `5`）对应 IPA 里真实的 `CFBundleShortVersionString` / `CFBundleVersion`，与安装后「我的 › 关于」里显示的一致；`MARKETING_VERSION` 与 `CURRENT_PROJECT_VERSION` 在 `YunXZ.xcodeproj/project.pbxproj` 中同为 `2.1.0` / `5`。
+- 仓库历史已重写：早前的 iOS 迭代提交合并为一次恢复提交，旧的 `ios-v1.0.3`、`ios-v2.0.0` 标签与发布记录已从远端移除；`ios-v2.0.1`（HIG 3.0 传输控制台版）与 `ios-v2.1.0`（悬浮胶囊四标签二次重做版）为当前 iOS 发布标签，最新为 **`ios-v2.1.0`**。
+- 当前最新版 **`ios-v2.1.0`**（build 5）：在 HIG 3.0 基础上做二次全 UI 重做——悬浮磨砂胶囊四标签（解析 / 下载 / 我的 / 工具）、工具页九宫格、全页面无顶部大字、自有 Y 形 Logo / AppIcon、关于 / 许可 / 隐私重构为云析品牌页（隐私政策 App 内原生，不再跳外链）。内置 CloudnKit 解析内核、分享扩展与 Live Activity，自签校验通过。
 - 包已通过 `scripts/validate-ipa.sh` 校验（主 App / 扩展 / Framework 的 Bundle ID、可执行文件与版本齐全），`SHA256SUMS.txt` 与云端构建记录一致。
 
 > 之所以要重置，是因为早前版本的下载是「界面演示」而非真实落盘，留着会误导人；`ios-v2.0.0` 又放出过装不上的坏包。现在的版本说什么，就是什么。
