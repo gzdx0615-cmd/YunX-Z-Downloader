@@ -12,15 +12,17 @@ struct MyDriveView: View {
     @State private var quota: DriveQuota?
 
     var body: some View {
-        if let manager = app.resolvers.manager(for: platform) {
-            DriveFolderView(platform: platform, manager: manager, folderId: manager.driveRootId, title: platform.displayName, quota: quota)
-                // 从子文件夹返回时 .task 会再跑一次：取到过就不重复请求
-                .task { if quota == nil { quota = await manager.quota() } }
-        } else {
-            ScrollView {
-                EmptyStateCard(icon: .cloud, title: "暂不支持", detail: "\(platform.displayName)暂不支持文件管理").padding(16)
+        Group {
+            if let manager = app.resolvers.manager(for: platform) {
+                DriveFolderView(platform: platform, manager: manager, folderId: manager.driveRootId, title: platform.displayName, quota: quota)
+                    // 从子文件夹返回时 .task 会再跑一次：取到过就不重复请求
+                    .task { if quota == nil { quota = await manager.quota() } }
+            } else {
+                ScrollView {
+                    EmptyStateCard(icon: .cloud, title: "暂不支持", detail: "\(platform.displayName)暂不支持文件管理").padding(16)
+                }
+                .background(Color.paper)
             }
-            .background(Color.paper)
         }
         .hidesFloatingTabBar()
     }
@@ -401,7 +403,6 @@ struct DriveFolderPicker: View {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
             }
         }
-        .hidesFloatingTabBar()
     }
 
     private struct PickerLevel: View {
@@ -458,7 +459,6 @@ struct DriveFolderPicker: View {
                 guard !loaded else { return }
                 await load()
             }
-            .hidesFloatingTabBar()
         }
 
         private func load() async {
@@ -498,7 +498,6 @@ struct QuotaBar: View {
             ProgressLine(value: ratio, tint: ratio > 0.9 ? Color.clayInk : nil)
         }
         .padding(.vertical, 4)
-        .hidesFloatingTabBar()
     }
 }
 
@@ -563,6 +562,5 @@ struct UploadRow: View {
                 .accessibilityLabel(failed ? "移除" : "取消上传")
         }
         .padding(.vertical, 4)
-        .hidesFloatingTabBar()
     }
 }

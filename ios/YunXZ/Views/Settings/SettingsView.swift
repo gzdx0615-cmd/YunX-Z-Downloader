@@ -244,7 +244,6 @@ private struct AdaptiveStepper: View {
                 LabeledContent(title, value: value)
             }
         }
-        .hidesFloatingTabBar()
     }
 }
 
@@ -335,7 +334,6 @@ struct UpdateSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("稍后") { dismiss() } }
             }
         }
-        .hidesFloatingTabBar()
     }
 
     /// 1.0.0 → 1.1.0，发布日期与安装包大小
@@ -534,7 +532,6 @@ struct PlatformIconStylePicker: View {
         }
         .padding(.vertical, 4)
         .sensoryFeedback(.selection, trigger: app.settings.platformIconStyle)
-        .hidesFloatingTabBar()
     }
 }
 
